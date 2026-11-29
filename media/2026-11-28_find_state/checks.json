@@ -1,0 +1,680 @@
+{
+  "subject": "find_paygap",
+  "counts": {
+    "pass": 134,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 men_ft: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY men_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 men_ft: detailed and profile tables agree",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 men_ft: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 men_ft: U.S. value between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "men_ft: same ACS year",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 women_ft: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY women_ft: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 women_ft: detailed and profile tables agree",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 women_ft: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 women_ft: U.S. value between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "women_ft: same ACS year",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "paygap: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "paygap: cents per dollar plausible (55-110)",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paygap_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
