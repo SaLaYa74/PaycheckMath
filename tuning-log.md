@@ -297,3 +297,13 @@ it) → women's pay per $1 of men's → typical worker pay → home values → i
 
 **Holding:** the bubble and home-value voiced previews wait for the rent story's 7-day number (Mon Nov 30 review).
 Under 1,000 views → shelve voiced Reels (job off, code kept). 1,000+ → one more test, owner approves first.
+
+## 2026-11-29: weekly review (owner: "Apply all")
+
+**Numbers (7 days):** followers 24 → 28. Weekly pay board 49.9K, property tax 18.1K (beat expectations), rent burden
+8.6K, $1M+ homes map 2.3K, pay gap 2.2K (1 day old). Voiced rent story: 148 views, 4.4 s watch at 7 days.
+
+**Changed:** voiced Reels shelved per the agreed rule (2216f67). Three new Find Your State boards (6a5a40b) after
+percapita: minhours (hours at minimum wage for a 2-bedroom, Mon Dec 7), power (EIA home electricity, Wed Dec 9),
+rentwage (hourly pay for a 2-bedroom, Sat Dec 12). Childcare was skipped: DOL's data is county-level and years old.
+**Next:** a Jan 1, 2027 minimum-wage board once the new rates are published (late December); keep 3+ editions queued.
