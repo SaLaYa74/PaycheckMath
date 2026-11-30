@@ -30,7 +30,9 @@ JOBS = [
     # explainer (pm/voiced.py). PREVIEW ONLY until the owner approves; skips until a voice key is added.
     # Owner, Nov 20: "be very selective... one here, one there". Off-board evenings; builds a preview of the next
     # hand-picked story for approval, posts only stories the owner approved (pm/voiced.py APPROVED), max one a week.
-    Job("voice_story", "reel_voice",    (TUE, FRI, SUN), "17:00", live=True, note="Reel: voiced short story (owner-approved only)"),
+    # SHELVED Nov 29 (rule the owner approved Nov 24: "under ~1,000 views at 7 days -> shelve voiced Reels"): the rent
+    # story had 148 views and 4.4 s average watch of 29 s after a week. Code kept in pm/voiced.py; re-enable to test again.
+    # Job("voice_story", "reel_voice",    (TUE, FRI, SUN), "17:00", live=True, note="Reel: voiced short story (owner-approved only)"),
     Job("map_thu",     "reel_map",      (THU,), "17:00", live=True, note="Reel: US map, every state colored by a housing measure"),
     # Nov 14 (owner + Claude, 14-day numbers): Find Your State boards reach 13-16K people each (~28K views, 10-16 saves);
     # every other Reel ~17-88 people, pictures ~7. So: Find Your State three times a week, the monthly BLS rotation
