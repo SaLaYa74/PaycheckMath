@@ -475,3 +475,121 @@ def acs_share(rep, which):
     rep.require(us is not None and min(vals.values()) <= us <= max(vals.values()), f"ACS {year} {which}: U.S. between the states",
                 f"U.S. {us}")
     return year, vals, us
+
+
+# ---------------------------------------------------------------- Nov 29 roundtable: new "your money" boards
+
+EIA_EPM = "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_{}"
+
+
+def _epm(table):
+    """An EIA Electric Power Monthly table: (title, {row name: [values or None]})."""
+    import html as _html
+    import re as _re
+    s = _get(EIA_EPM.format(table)).decode("utf-8", "replace")
+    title, out = "", {}
+    for r in _re.findall(r"<tr[^>]*>(.*?)</tr>", s, _re.S):
+        cells = [_html.unescape(_re.sub(r"<[^>]+>", "", c)).strip()
+                 for c in _re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, _re.S)]
+        if not cells:
+            continue
+        if cells[0].startswith("Table "):
+            title = cells[0]
+        elif cells[0].startswith("by State"):
+            title += " " + cells[0]
+        elif len(cells) >= 3:
+            vals = []
+            for c in cells[1:]:
+                try:
+                    vals.append(float(c.replace(",", "")))
+                except ValueError:
+                    vals.append(None)
+            out[cells[0]] = vals
+    return title, out
+
+
+def electricity_prices(rep):
+    """Residential electricity price by state, year to date, this year and last (cents/kWh), from EIA's Electric
+    Power Monthly Table 5.6.B. Check: every state's price must equal its residential revenue (Table 5.5.B) divided by
+    its residential sales (Table 5.4.B), within rounding. Returns (period label, {fips: (now, year ago)}, (us now, us ago))."""
+    import re as _re
+    t6, price = _epm("5_6_b")
+    t4, sales = _epm("5_4_b")
+    t5, rev = _epm("5_5_b")
+    per = [_re.search(r"Year-to-Date through (\w+ \d{4})", t) for t in (t6, t4, t5)]
+    rep.require(all(per) and len({m.group(1) for m in per}) == 1, "eia: price, sales and revenue cover the same months",
+                f"{[m.group(1) if m else None for m in per]}")
+    if not all(per):
+        raise DataError("EIA tables didn't parse")
+    name = {f: ("District of Columbia" if f == "11" else n) for f, (n, _) in STATES.items()}
+    out = {}
+    for f, n in name.items():
+        p, s_, r_ = price.get(n), sales.get(n), rev.get(n)
+        ok = p and s_ and r_ and p[0] and p[1] and s_[0] and r_[0]
+        if not rep.require(bool(ok), f"eia: {n} residential price, sales and revenue present", f"{p} {s_} {r_}"):
+            continue
+        calc = 100 * r_[0] / s_[0]
+        rep.require(abs(calc - p[0]) <= max(0.15, 0.01 * p[0]), f"eia: {n} price = revenue / sales",
+                    f"published {p[0]} vs revenue/sales {calc:.2f}")
+        rep.require(5 <= p[0] <= 60, f"eia: {n} price plausible", f"{p[0]}")
+        out[f] = (p[0], p[1])
+    us = price.get("U.S. Total")
+    rep.require(len(out) == 51 and bool(us), "eia: 50 states + DC + U.S. total", f"{len(out)} states")
+    return per[0].group(1), out, (us[0], us[1]) if us else (None, None)
+
+
+OOR_STATE = "https://nlihc.org/oor/state/{}"
+OOR_US = "https://nlihc.org/oor"
+
+
+def _oor_page(url):
+    import html as _html
+    import re as _re
+    s = _get(url).decode("utf-8", "replace")
+    x = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", s)))
+    num = lambda pat: (lambda m: float(m.group(1).replace(",", "")) if m else None)(_re.search(pat, x))
+    year = _re.search(r"(\d{4})-OOR-", x) or _re.search(r"Out of Reach (\d{4})", x)
+    return {"wage2": num(r"2-Bedroom Housing Wage \$ ?([\d,]+\.\d\d)"),
+            "fmr2": num(r"2-Bedroom Fair Market Rent \$ ?([\d,]+)/mo"),
+            "minwage": num(r"State Facts Minimum Wage \$ ?([\d.]+)") or num(r"Minimum Wage \$ ?([\d.]+)"),
+            "year": int(year.group(1)) if year else None}
+
+
+def housing_wage(rep):
+    """NLIHC Out of Reach: the hourly wage needed to afford a 2-bedroom at HUD's Fair Market Rent (rent <= 30% of
+    income, 40 hours a week, 52 weeks), by state. Check: every state's published Housing Wage must equal its published
+    2-bedroom Fair Market Rent x 12 / 0.30 / 2,080 hours, to the cent (+/- 2 cents for rounding).
+    Returns (year, {fips: dict(wage2, fmr2, minwage)}, us dict)."""
+    out, years = {}, set()
+    for f, (n, ab) in STATES.items():
+        d = _oor_page(OOR_STATE.format(ab.lower()))
+        ok = d["wage2"] and d["fmr2"]
+        if not rep.require(bool(ok), f"oor: {ab} housing wage and rent found", f"{d}"):
+            continue
+        rep.require(abs(d["fmr2"] * 12 / 0.30 / 2080 - d["wage2"]) <= 0.02, f"oor: {ab} housing wage = rent x 12 / 0.3 / 2080",
+                    f"wage {d['wage2']} vs rent {d['fmr2']}")
+        out[f] = d
+        years.add(d["year"])
+        time.sleep(0.4)
+    rep.require(len(out) == 51 and len(years) == 1 and None not in years, "oor: 50 states + DC from the same edition",
+                f"{len(out)} states, editions {years}")
+    # Second read: NLIHC's main page lists every state's housing wage again ("8 th Highest Housing Wage $39.24 /hr").
+    import html as _html
+    import re as _re
+    x = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", _get(OOR_US).decode("utf-8", "replace"))))
+    main = {m.group(1).strip(): (float(m.group(2)), int(m.group(3).replace(",", ""))) for m in
+            _re.finditer(r"([A-Z][A-Za-z. ]+?) \d+ ?[a-z]{2} Highest Housing Wage \$([\d.]+) /hr Required to afford a 2 "
+                         r"bedroom rental home ([\d,]+) /wk", x)}
+    seen = 0
+    for f, d in out.items():
+        n = "District of Columbia" if f == "11" else STATES[f][0]
+        hit = next((v for k, v in main.items() if k.endswith(n)), None)
+        if hit is not None:
+            seen += 1
+            rep.require(abs(hit[0] - d["wage2"]) < 0.005, f"oor: {STATES[f][1]} main page = state page", f"{hit[0]} vs {d['wage2']}")
+            d["hours"] = hit[1]                    # NLIHC: weekly hours at the minimum wage to afford a 2-bedroom
+            if d["minwage"]:
+                rep.require(abs(d["wage2"] / d["minwage"] * 40 - hit[1]) <= 1.0, f"oor: {STATES[f][1]} hours = wage / min wage x 40",
+                            f"{hit[1]} vs {d['wage2']} / {d['minwage']} x 40")
+    rep.expect(seen >= 40, "oor: main page cross-check covers most states", f"{seen} matched")
+    return (years.pop() if len(years) == 1 else None), out, {"matched": seen}

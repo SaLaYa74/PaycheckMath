@@ -555,7 +555,10 @@ NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home
            "reel_find_proptax": "where the property tax bill is the biggest.",
            "reel_find_percapita": "which state has the highest income per person?",
            "reel_find_earnings": "what the typical worker earns in every state.",
-           "reel_find_paygap": "what women working full-time earn for every $1 men earn."}
+           "reel_find_paygap": "what women working full-time earn for every $1 men earn.",
+           "reel_find_minhours": "how many hours a week at minimum wage it takes to afford a 2-bedroom.",
+           "reel_find_power": "what you pay for electricity in every state.",
+           "reel_find_rentwage": "the hourly pay you need to rent a 2-bedroom."}
 
 
 def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, source, flip, caption_head, us_line,
@@ -764,6 +767,82 @@ def _find_paygap(out_dir, posted=None):
         what="women's full-time pay per $1 of men's", us_val=f"{us_c:.0f}¢")
 
 
+# ---- Nov 29 roundtable (owner: "Apply all"): new "your money" boards so Mon/Wed/Sat don't go idle after Dec 5.
+_OOR = {}
+
+
+def _oor(name, posted):
+    rep = C.Report(name)
+    if "data" not in _OOR:
+        _OOR["data"] = D.housing_wage(rep)
+    else:
+        rep.add("pass", "oor: loaded and checked earlier this run")
+    year, h, meta = _OOR["data"]
+    if year is None or len(h) != 51:
+        raise DataError("NLIHC Out of Reach data failed checks: " + "; ".join(i["detail"] for i in rep.blocked)[:300])
+    if f"oor{year}-reel-{name}" in (posted or {}):
+        raise NoContent(f"{name} already posted for Out of Reach {year}")
+    return rep, year, h
+
+
+OOR_SRC = ("National Low Income Housing Coalition, Out of Reach {}: the hourly wage needed to afford a 2-bedroom rental "
+           "at HUD's Fair Market Rent without spending more than 30% of income (40 hours a week, 52 weeks).")
+
+
+def _find_minhours(out_dir, posted=None):
+    rep, year, h = _oor("find_minhours", posted)
+    rows = [(f, d["hours"]) for f, d in h.items() if d.get("hours")]
+    rep.require(len(rows) == 51, "oor: hours at minimum wage for every state", f"{len(rows)}")
+    rows.sort(key=lambda kv: -kv[1])
+    none = sum(1 for d in h.values() if d["minwage"] and d["minwage"] >= d["wage2"])
+    return _state_board(
+        out_dir, rep, f"oor{year}-reel-find_minhours", "reel_find_minhours", "hours at minimum wage to rent a 2-bedroom",
+        rows, lambda x: f"{x:,.0f} hrs/wk", None, f"Weekly hours at minimum wage to afford a 2-bedroom · {year}",
+        f"NLIHC Out of Reach {year}", True,
+        f"How many hours a week you'd have to work at your state's minimum wage to afford a 2-bedroom rental ({year}) ⏰",
+        f"A full-time job is 40 hours. At minimum wage, a 2-bedroom is affordable in {none} of the 50 states + DC.",
+        OOR_SRC.format(year) + " Hours = that wage ÷ the state minimum wage × 40, as NLIHC publishes it.",
+        "Send this to someone working two jobs.", "#minimumwage #rent", f"minhours-{year}",
+        what="hours a week at minimum wage to afford a 2-bedroom", us_val="")
+
+
+def _find_rentwage(out_dir, posted=None):
+    rep, year, h = _oor("find_rentwage", posted)
+    rows = sorted(((f, d["wage2"]) for f, d in h.items()), key=lambda kv: -kv[1])
+    return _state_board(
+        out_dir, rep, f"oor{year}-reel-find_rentwage", "reel_find_rentwage", "the hourly pay you need to rent a 2-bedroom",
+        rows, lambda x: f"${x:,.2f}/hr", lambda f, v: f"${h[f]['fmr2']:,.0f}/mo", f"Hourly pay needed for a 2-bedroom · {year}",
+        f"NLIHC Out of Reach {year}", True,
+        f"The hourly wage you need to afford a 2-bedroom rental, by state ({year}) 🏠",
+        "That's full-time pay, 40 hours a week, keeping rent at 30% of income.",
+        OOR_SRC.format(year) + " Rent shown under each wage is HUD's 2-bedroom Fair Market Rent.",
+        "Send this to the friend apartment hunting right now.", "#rent #housing", f"rentwage-{year}",
+        what="the hourly pay needed to afford a 2-bedroom", us_val="")
+
+
+def _find_power(out_dir, posted=None):
+    rep = C.Report("find_power")
+    per, e, (us_now, us_ago) = D.electricity_prices(rep)
+    if len(e) != 51 or not rep.ok:
+        raise DataError("EIA electricity data failed checks: " + "; ".join(i["detail"] for i in rep.blocked)[:300])
+    key = f"eia{per.replace(' ', '')}-reel-find_power"
+    if key in (posted or {}):
+        raise NoContent("Electricity board already posted for this EIA release")
+    rows = sorted(((f, v[0]) for f, v in e.items()), key=lambda kv: -kv[1])
+    chg = lambda f, v: f"{(e[f][0] / e[f][1] - 1) * 100:+.0f}%"
+    up = sum(1 for v in e.values() if v[0] > v[1])
+    return _state_board(
+        out_dir, rep, key, "reel_find_power", "what you pay for electricity", rows, lambda x: f"{x:.1f}¢",
+        chg, f"Home electricity, cents per kWh · Jan-{per.split()[0][:3]} {per.split()[1]} · % = vs a year ago",
+        f"EIA, Jan-{per.split()[0][:3]} {per.split()[1]}", True,
+        f"What electricity costs at home, by state (January through {per}) ⚡",
+        f"U.S.: {us_now:.1f}¢ per kWh, {(us_now / us_ago - 1) * 100:+.1f}% from a year ago. Prices are up from a year ago in {up} of 51 (the 50 states + DC).",
+        f"U.S. Energy Information Administration, Electric Power Monthly, Table 5.6.B: average residential price, year to "
+        f"date through {per} (each state checked as revenue ÷ sales).",
+        "Send this to whoever controls the thermostat.", "#electricity #utilities", f"power-{per}",
+        what="the price of home electricity", us_val=f"{us_now:.1f}¢/kWh")
+
+
 # Nov 16: years moved up to keep the promise in Sat Nov 14's caption ("Next: where a home costs the most years of
 # pay"); earnings added at the end. The "Next in the series" teaser follows this order.
 # Nov 24 roundtable (owner: "Apply all"): "your money" topics win (paycheck 49.5K, home salary 29K, rent 28K, years
@@ -771,7 +850,7 @@ def _find_paygap(out_dir, posted=None):
 # caption promised it; then the pay gap (built to start arguments), typical worker pay, home values; income per
 # person (the most abstract) goes last.
 EDITIONS = [_find_rent, _find_home, _find_income, _find_years, _find_owncost, _find_burden, _find_proptax,
-            _find_paygap, _find_earnings, _find_homevalue, _find_percapita]
+            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage]
 SERIES = ["reel" + f.__name__ for f in EDITIONS]
 assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition after the first needs a NEXT_UP teaser"
 
