@@ -1,0 +1,380 @@
+{
+  "subject": "find_earnings",
+  "counts": {
+    "pass": 74,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 earnings: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY earnings: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 earnings: detailed and profile tables agree",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 earnings: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 earnings: U.S. value between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "earnings: same ACS year",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_earnings_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
