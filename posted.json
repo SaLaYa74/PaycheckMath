@@ -369,6 +369,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "acs2025-reel-find_earnings": {
+    "images": 1,
+    "job": "find_state_mon",
+    "media": "reel",
+    "media_id": "18152325661561127",
+    "permalink": "https://www.instagram.com/reel/DgYwGVKoPtX/",
+    "posted_at": "2026-12-01T01:01:52+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "acs2025-reel-find_home": {
     "images": 1,
     "job": "find_state_wed",
