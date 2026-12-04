@@ -548,5 +548,10 @@
     "at": "2026-12-03T06:00-08:00",
     "detail": "No fresh jobs report ahead of CPI right now.",
     "status": "skipped"
+  },
+  "2026-12-04:release": {
+    "at": "2026-12-04T06:00-08:00",
+    "detail": "Overall prices (CPI): BLS never published October 2025 (2025 shutdown), so there's no year-ago month",
+    "status": "skipped"
   }
 }
