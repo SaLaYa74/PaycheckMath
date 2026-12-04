@@ -1,0 +1,390 @@
+{
+  "subject": "map_rent30",
+  "counts": {
+    "pass": 76,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 rent30: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY rent30: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 profile DP04_0141PE is '30.0 to 34.9 percent'",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 profile DP04_0142PE is '35.0 percent or more'",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 rent30: matches the profile table's published % for every state",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 rent30: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 rent30: U.S. between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "map_rent30: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_map_rent30_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
