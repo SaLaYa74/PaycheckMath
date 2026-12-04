@@ -307,3 +307,10 @@ Under 1,000 views → shelve voiced Reels (job off, code kept). 1,000+ → one m
 percapita: minhours (hours at minimum wage for a 2-bedroom, Mon Dec 7), power (EIA home electricity, Wed Dec 9),
 rentwage (hourly pay for a 2-bedroom, Sat Dec 12). Childcare was skipped: DOL's data is county-level and years old.
 **Next:** a Jan 1, 2027 minimum-wage board once the new rates are published (late December); keep 3+ editions queued.
+
+## 2026-12-04: comment replies are live
+Owner published the Meta app (Live) with instagram_business_basic, content_publish, manage_comments and
+manage_insights. Read-only test: the app now reads every comment (rent board 12/12, income 7/7; SharpCharts college
+chart 24/24). Dry run: 1 reply due right now (New Jersey on the property tax board). Replies go out every run via
+pm/comments.py (Find Your State Reels from the last 14 days, one per comment, max 25 a run). The board CTA and
+caption promise a reply again (cfb3b7f). Watch: replies sent (state/replies.json) and follows per profile visit.
