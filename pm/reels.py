@@ -541,8 +541,9 @@ def _find_rent(out_dir, posted=None):
 
 # Nov 10: Meta only lets our (development-mode) app read comments from its testers, so auto-replies can't see real
 # comments yet. Ask for comments without promising a reply; restore the promise once comment access is approved.
-CTA = "Find yours · comment your state"
-COMMENT = "💬 Comment your state: higher or lower than you expected?"
+# Dec 4: the Meta app is Live and can read every comment (12 of 12 on the rent board), so the reply promise is back.
+CTA = "Comment your state · we'll reply with its rank"
+COMMENT = "💬 Comment your state and we'll reply with its rank! Higher or lower than you expected?"
 # The teaser each edition gets in the caption of the one before it. Series order = EDITIONS (SERIES is set below it).
 DAYS = "Monday, Wednesday and Saturday"
 NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home?",
