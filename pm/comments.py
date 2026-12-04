@@ -35,6 +35,11 @@ TEMPLATES = [
     "{state} lands at #{rank} of 51: {value} ({what}).{us}",
 ]
 TAIL = ["", " New state ranking every Mon, Wed & Sat 📊", " Which state should we rank next?"]
+# Dec 4 (owner: "never touching politics, no insults or anything heated. If people are acting inappropriately, there's
+# no need to respond"): skip these comments entirely, and stay out of fan-to-fan threads (comments starting with @).
+SKIP = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|dick|cunt\w*|retard\w*|fag\w*|nigg\w*|whore\w*|slut\w*|kys|"
+                  r"trump\w*|biden\w*|harris|democrat\w*|republican\w*|liberal\w*|conservative\w*|maga|woke|"
+                  r"leftist\w*|libtard\w*|politic\w*|blue states?|red states?|dumb\w*|stupid\w*|idiot\w*|moron\w*)\b", re.I)
 
 
 def states_in(text):
@@ -126,6 +131,8 @@ def run(posted, log=print):
                 continue
             if any(r.get("username", "").lower() == me for r in (c.get("replies") or {}).get("data", [])):
                 replied[cid] = {"key": key, "at": "already replied"}
+                continue
+            if SKIP.search(c.get("text", "")) or c.get("text", "").strip().startswith("@"):
                 continue
             fips = states_in(c.get("text", ""))
             text = reply_text(ranks, fips, cid) if fips else ""
