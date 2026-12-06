@@ -1,0 +1,380 @@
+{
+  "subject": "find_percapita",
+  "counts": {
+    "pass": 74,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 percapita: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY percapita: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 percapita: detailed and profile tables agree",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 percapita: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 percapita: U.S. value between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "percapita: same ACS year",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_percapita_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
