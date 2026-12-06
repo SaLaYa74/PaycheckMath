@@ -559,6 +559,11 @@
     "detail": "Overall prices (CPI): BLS never published October 2025 (2025 shutdown), so there's no year-ago month",
     "status": "skipped"
   },
+  "2026-12-05:find_state": {
+    "at": "2026-12-05T17:00-08:00",
+    "detail": "https://www.instagram.com/reel/DgloGMphl56/",
+    "status": "posted"
+  },
   "2026-12-05:release": {
     "at": "2026-12-05T06:00-08:00",
     "detail": "Overall prices (CPI): BLS never published October 2025 (2025 shutdown), so there's no year-ago month",

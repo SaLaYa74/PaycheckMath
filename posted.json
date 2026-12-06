@@ -429,6 +429,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "acs2025-reel-find_percapita": {
+    "images": 1,
+    "job": "find_state",
+    "media": "reel",
+    "media_id": "18134025388692820",
+    "permalink": "https://www.instagram.com/reel/DgloGMphl56/",
+    "posted_at": "2026-12-06T01:02:06+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "acs2025-reel-find_proptax": {
     "images": 1,
     "job": "find_state_wed",
