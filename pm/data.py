@@ -10,10 +10,12 @@ import csv
 import io
 import json
 import os
+import re
 import subprocess
 import time
 import http.client
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime
 
@@ -631,3 +633,81 @@ def price_parities(rep):
         out[f] = p
     rep.require(len(out) == 51, "bea rpp: 50 states + DC", f"{len(out)}")
     return int(year), out
+
+
+# ------------------------------------------------------------------ Census 2000 (Dec 7: "then vs now")
+# Owner, Dec 7: "Yes, build it" (years of pay to buy the typical home, 2000 vs today). Census 2000 Summary File 3 has
+# the same two measures our ACS boards use: median value of ALL owner-occupied homes (H085, the same universe as ACS
+# B25077) and median household income (P053, income in 1999). Second check, per the two-source rule: each published
+# median must sit inside the bracket where its own distribution table (H084 values, P052 incomes) crosses 50%, and a
+# straight-line estimate within that bracket must land within 3% of it.
+SF3_2000 = "https://api.census.gov/data/2000/dec/sf3"
+
+
+def _sf3(cols, geo):
+    q = urllib.parse.urlencode({"get": ",".join(cols), "for": geo, "key": census_key() or ""})
+    r = json.loads(_get(f"{SF3_2000}?{q}"))
+    head, key = r[0], geo.split(":")[0]
+    return {row[head.index(key)]: {c: row[head.index(c)] for c in cols} for row in r[1:]}
+
+
+def _sf3_brackets(group):
+    """[(variable, low, high)] for a 2000 SF3 dollar-bracket table, parsed from the Census API's own labels."""
+    d = json.loads(_get(f"{SF3_2000}/groups/{group}.json"))["variables"]
+    out = []
+    for k, v in d.items():
+        if not re.fullmatch(group + r"\d{3}", k) or k.endswith("001"):
+            continue
+        lab = v.get("label", "")
+        nums = [int(x.replace(",", "")) for x in re.findall(r"\$([\d,]+)", lab)]
+        if "Less than" in lab:
+            out.append((k, 0, nums[0]))
+        elif "or more" in lab:
+            out.append((k, nums[0], None))
+        else:
+            out.append((k, nums[0], nums[1] + 1))
+    return sorted(out, key=lambda t: t[1])
+
+
+def _median_check(rep, label, median, counts, brackets):
+    total = sum(counts[k] for k, _, _ in brackets)
+    half, cum = total / 2, 0
+    for k, lo, hi in brackets:
+        if cum + counts[k] >= half:
+            inside = lo <= median and (hi is None or median < hi)
+            rep.require(inside, f"2000: {label} median sits in its own distribution's middle bracket",
+                        f"median {median:,} vs bracket {lo:,}-{hi if hi else 'up'}")
+            if hi is not None and counts[k]:
+                est = lo + (half - cum) / counts[k] * (hi - lo)
+                rep.require(abs(est - median) <= 0.03 * median, f"2000: {label} median matches its brackets within 3%",
+                            f"published {median:,}, from brackets {est:,.0f}")
+            return
+        cum += counts[k]
+    rep.require(False, f"2000: {label} distribution adds up", "never reached 50%")
+
+
+def census2000(rep):
+    """({fips: (median home value, median household income in 1999)} for 50 states + DC, (U.S. value, U.S. income))."""
+    vb, ib = _sf3_brackets("H084"), _sf3_brackets("P052")
+    rep.require(len(vb) == 24 and len(ib) == 16, "2000: bracket tables have the expected 24 value / 16 income brackets",
+                f"{len(vb)} / {len(ib)}")
+    cols = ["H085001", "P053001"] + [k for k, _, _ in vb] + [k for k, _, _ in ib]
+    out, us = {}, None
+    for geo in ("state:*", "us:1"):
+        rows = _sf3(cols, geo)
+        for f, r in rows.items():
+            if geo == "state:*" and f not in STATES:
+                continue
+            name = "U.S." if geo == "us:1" else STATES[f][0]
+            val, inc = int(r["H085001"]), int(r["P053001"])
+            rep.require(20_000 <= val <= 400_000 and 20_000 <= inc <= 100_000, f"2000: {name} values plausible",
+                        f"home {val:,}, income {inc:,}")
+            _median_check(rep, f"{name} home value", val, {k: int(r[k]) for k, _, _ in vb}, vb)
+            _median_check(rep, f"{name} household income", inc, {k: int(r[k]) for k, _, _ in ib}, ib)
+            if geo == "us:1":
+                us = (val, inc)
+            else:
+                out[f] = (val, inc)
+    rep.require(len(out) == 51, "2000: all 50 states + DC", f"{len(out)}")
+    rep.require(us is not None, "2000: U.S. totals", "")
+    return out, us

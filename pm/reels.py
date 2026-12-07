@@ -560,16 +560,18 @@ NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home
            "reel_find_minhours": "how many hours a week at minimum wage it takes to afford a 2-bedroom.",
            "reel_find_power": "what you pay for electricity in every state.",
            "reel_find_rentwage": "the hourly pay you need to rent a 2-bedroom.",
+           # Dec 7: then vs now (years of pay for a home, 2000 vs today) goes between rentwage and dollar
+           "reel_find_thennow": "what a home cost in years of pay in 2000 vs. today.",
            "reel_find_dollar": "what $100 is really worth in every state."}
 
 
 def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, source, flip, caption_head, us_line,
-                 method, share, tags, seed, what="", us_val=""):
+                 method, share, tags, seed, what="", us_val="", board_fmt=None, top_label="Highest", bottom_label="Lowest"):
     """rows: [(fips, value)] sorted high → low. Top 10 colored red (flip) or green, bottom 10 the other way.
     what/us_val feed the comment replies (pm/comments.py): '#3 of 51 for <what>, at $X. U.S.: <us_val>'."""
     save_ranks(out_dir, what or hook_line, us_val, [(f, fmt(v)) for f, v in rows])
     hi, lo = (UP_RED, DOWN_GREEN) if flip else (DOWN_GREEN, UP_RED)
-    items = [{"label": D.STATES[f][0], "value_label": fmt(v), "note": note(f, v) if note else "",
+    items = [{"label": D.STATES[f][0], "value_label": (board_fmt or fmt)(v), "note": note(f, v) if note else "",
               "color": hi if k < 10 else (lo if k >= len(rows) - 10 else "#1F2937")} for k, (f, v) in enumerate(rows)]
     mp4, cover = make_reel(out_dir, name, ("Find your state", hook_line), lambda p: L.board(
         "Find Your {hl}", "State", sub, items, source, p=p, hl_color=UP_RED if flip else BLUE, flip=flip, cta=CTA),
@@ -577,7 +579,7 @@ def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, sourc
     medal = ["🥇", "🥈", "🥉", "4.", "5."]
     top = "\n".join(f"{medal[k]} {D.STATES[f][0]}: {fmt(v)}" for k, (f, v) in enumerate(rows[:5]))
     bottom = "\n".join(f"{len(rows) - 2 + k}. {D.STATES[f][0]}: {fmt(v)}" for k, (f, v) in enumerate(rows[-3:]))
-    caption = f"{caption_head}\n\nHighest:\n{top}\n\nLowest:\n{bottom}\n\n{us_line}\n\n{COMMENT}"
+    caption = f"{caption_head}\n\n{top_label}:\n{top}\n\n{bottom_label}:\n{bottom}\n\n{us_line}\n\n{COMMENT}"
     # Jarvis Nov 9: series cliffhanger (conversion test): name the next edition so there's a reason to follow.
     nxt = SERIES[SERIES.index(name) + 1] if name in SERIES[:-1] else None
     follow = (f"👀 Next in the series: {NEXT_UP[nxt]} New state ranking every {DAYS}. Follow so you don't miss it."
@@ -868,6 +870,40 @@ def _find_dollar(out_dir, posted=None):
         what="what $100 really buys", us_val="$100.00")
 
 
+def _find_thennow(out_dir, posted=None):
+    """Dec 7 (owner: "Yes, build it"): years of household income the typical home costs, 2000 vs now, every state,
+    biggest jump first. Census 2000 SF3 (pm/data.py census2000, each median checked against its own brackets) and
+    ACS (checked against the data profile). Each year's ratio uses that year's dollars, so inflation cancels out."""
+    rep, year, got = _acs_edition("find_thennow", posted, ["home", "income"])
+    (home, us_home), (inc, us_inc) = got["home"], got["income"]
+    then, (us_v0, us_i0) = D.census2000(rep)
+    if not rep.ok:
+        raise DataError("Census 2000 checks failed: " + "; ".join(i["detail"] for i in rep.blocked))
+    r = {f: (home[f] / inc[f] - then[f][0] / then[f][1], then[f][0] / then[f][1], home[f] / inc[f]) for f in then}
+    rows = sorted(r.items(), key=lambda kv: -kv[1][0])
+    rep.require(len(rows) == 51, "then vs now: all 50 states + DC", f"{len(rows)}")
+    rep.require(all(1.0 <= v[1] <= 8 and 1.5 <= v[2] <= 12 for _, v in rows), "then vs now: ratios plausible", "")
+    us0, us1 = us_v0 / us_i0, us_home / us_inc
+    cheaper = [D.STATES[f][0] for f, v in rows if v[0] < 0]
+    worse = "Not one state got cheaper." if not cheaper else f"{51 - len(cheaper)} of 51 got harder."
+    return _state_board(
+        out_dir, rep, f"acs{year}-reel-find_thennow", "reel_find_thennow",
+        f"A home cost {us0:.1f} years of pay in 2000. Now {us1:.1f}", rows,
+        lambda v: f"{v[1]:.1f} → {v[2]:.1f} years (+{v[0]:.1f})" if v[0] >= 0 else f"{v[1]:.1f} → {v[2]:.1f} years ({v[0]:.1f})",
+        lambda f, v: f"+{v[0]:.1f} yrs" if v[0] >= 0 else f"{v[0]:.1f} yrs",
+        f"Years of pay to buy the typical home, 2000 → {year}", f"Census 2000 & ACS {year}",
+        True, f"In 2000, the typical home cost {us0:.1f} years of household income. In {year}: {us1:.1f}. {worse} 🏠😬",
+        f"U.S.: {us0:.1f} → {us1:.1f} years (${us_v0:,} home ÷ ${us_i0:,} income in 2000; ${us_home:,.0f} ÷ ${us_inc:,.0f} now). "
+        "Before taxes, spending nothing.",
+        "U.S. Census Bureau. 2000: Census Summary File 3, median value of all owner-occupied homes ÷ median household "
+        "income (income in 1999), each median checked against its own bracket table. " + ACS_SRC.format(year) +
+        " Median home value ÷ median household income. Each year uses that year's dollars, so inflation cancels out.",
+        "Send this to your parents.", "#housing #homebuying", f"thennow-{year}",
+        what="years of pay to buy a home, 2000 vs now", us_val=f"{us0:.1f} → {us1:.1f} years",
+        board_fmt=lambda v: f"{v[1]:.1f}→{v[2]:.1f}", top_label="Biggest jumps",
+        bottom_label="Smallest jumps")
+
+
 # Nov 16: years moved up to keep the promise in Sat Nov 14's caption ("Next: where a home costs the most years of
 # pay"); earnings added at the end. The "Next in the series" teaser follows this order.
 # Nov 24 roundtable (owner: "Apply all"): "your money" topics win (paycheck 49.5K, home salary 29K, rent 28K, years
@@ -875,7 +911,7 @@ def _find_dollar(out_dir, posted=None):
 # caption promised it; then the pay gap (built to start arguments), typical worker pay, home values; income per
 # person (the most abstract) goes last.
 EDITIONS = [_find_rent, _find_home, _find_income, _find_years, _find_owncost, _find_burden, _find_proptax,
-            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_dollar]
+            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_thennow, _find_dollar]
 SERIES = ["reel" + f.__name__ for f in EDITIONS]
 assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition after the first needs a NEXT_UP teaser"
 
