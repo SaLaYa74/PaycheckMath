@@ -67,6 +67,9 @@ def reply_text(ranks, fips_list, comment_id):
         if not r:
             continue
         us = f" U.S.: {ranks['us']}." if ranks.get("us") and i == len(fips_list) - 1 else ""
+        if ranks.get("norank"):   # Dec 7: scatter charts have corners, not ranks: "Florida: $81K pay, $397K home, the squeeze."
+            parts.append(f"{r['state']}: {r['value']}.{us}")
+            continue
         if parts:      # second and third states: short form, the measure was already named
             parts.append(f"{r['state']}: #{r['rank']}, {r['value']}.{us}")
             continue
@@ -77,10 +80,11 @@ def reply_text(ranks, fips_list, comment_id):
     return " ".join(parts) + TAIL[(h >> 12) % len(TAIL)]
 
 
-def save_ranks(out_dir, what, us, rows):
-    """Written by every Find Your State builder: rows = [(fips, value_text)] in rank order (#1 first)."""
+def save_ranks(out_dir, what, us, rows, norank=False):
+    """Written by every Find Your State builder: rows = [(fips, value_text)] in rank order (#1 first).
+    norank=True (scatters): replies give the state's own line, no "#k of 51"."""
     os.makedirs(out_dir, exist_ok=True)
-    data = {"what": what, "us": us,
+    data = {"what": what, "us": us, "norank": norank,
             "rows": [{"fips": f, "state": STATES[f][0], "rank": k + 1, "value": v} for k, (f, v) in enumerate(rows)]}
     with open(os.path.join(out_dir, "ranks.json"), "w") as fh:
         json.dump(data, fh, indent=1)

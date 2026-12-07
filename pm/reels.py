@@ -1009,11 +1009,90 @@ def reel_map(out_dir, posted=None):
     raise NoContent("Every map edition is posted for this ACS year.")
 
 
+# ------------------------------------------------------------------ every state on one chart (Thursdays, Dec 7)
+# Owner, Dec 7: Paycheck Math is "kind of struggling... can we spice it up... maybe throw out a new type of chart"; on the
+# scatter mockup: "I do like the idea... as long as we can just see everyone's state." Thursday maps peaked at 2.3K views
+# (some under 200); SharpCharts' everyone-on-one-chart scatters do 15-43K. So Thursdays: every state as a dot, two
+# numbers people feel, four corners that give the verdict. Every state is on the card, listed by corner in the caption,
+# and "comment your state" replies with its two numbers (ranks.json: states ranked by pay vs home price).
+SCATTER_CTA = "Comment your state · we'll reply with its numbers"
+QUAD = {"far": ("Paycheck goes far", "#16A34A", "🟢"), "cheap": ("Cheap, pays less", "#3B82F6", "🔵"),
+        "costly": ("Pays more, costs more", "#F59E0B", "🟠"), "squeeze": ("The squeeze", "#DC2626", "🔴")}
+
+
+def _scatter_home(out_dir, posted=None):
+    """Typical household income vs typical home price, every state. 'Pay more' / 'cost less' = above / below the U.S.
+    typical (median) household income / home value, both from the same ACS release."""
+    name = "scatter_home"
+    rep, year, got = _acs_edition(name, posted, ["income", "home"])
+    (inc, us_inc), (home, us_home) = got["income"], got["home"]
+    both = [f for f in D.STATES if f in inc and f in home]
+    rep.require(len(both) == 51, f"{name}: all 50 states + DC have income and home value", f"{len(both)}")
+
+    def quad(f):
+        hi_pay, cheap = inc[f] >= us_inc, home[f] <= us_home
+        return "far" if hi_pay and cheap else "costly" if hi_pay else "cheap" if cheap else "squeeze"
+    q = {f: quad(f) for f in both}
+    groups = {k: sorted((f for f in both if q[f] == k), key=lambda f: D.STATES[f][0]) for k in QUAD}
+    rep.require(sum(len(v) for v in groups.values()) == 51, f"{name}: every state in exactly one corner", "")
+    n = len(groups["far"])
+    rep.require(1 <= n <= 25, f"{name}: a sensible number of 'pay more AND cost less' states", f"{n}")
+    if not rep.ok:
+        raise DataError("Scatter checks failed: " + "; ".join(i["detail"] for i in rep.blocked))
+    k_ = lambda v: f"${v / 1e3:,.0f}K"
+    # replies: states ranked by pay ÷ home price (how far a paycheck goes against the typical home)
+    order = sorted(both, key=lambda f: -inc[f] / home[f])
+    save_ranks(out_dir, "paycheck vs home price", f"{k_(us_inc)} pay, {k_(us_home)} home",
+               [(f, f"{k_(inc[f])} typical pay, {k_(home[f])} typical home: {QUAD[q[f]][0]}") for f in order],
+               norank=True)
+    pts = [{"x": inc[f] / 1e3, "y": home[f] / 1e3, "abbr": D.STATES[f][1], "color": QUAD[q[f]][1]} for f in both]
+    st = lambda f: D.STATES[f][0]
+    title = ("Only {hl} State Pays More\nAND Costs Less" if n == 1 else
+             ("Only {hl} States Pay More\nAND Cost Less" if n <= 8 else "{hl} States Pay More\nAND Cost Less"))
+    note = f"Dashed lines = U.S. typical: {k_(us_inc)} household income, {k_(us_home)} home"
+    mp4, cover = make_reel(out_dir, f"reel_{name}", ("Find your state", "Where your paycheck goes furthest"), lambda p: L.scatter(
+        title, str(n), f"Typical income vs typical home price · every state ({year})", pts, "Typical household income →",
+        "Typical home price (cheaper = higher) →", f"Census ACS {year}", (us_inc / 1e3, us_home / 1e3),
+        tuple(QUAD[k][0] for k in ("far", "cheap", "costly", "squeeze")), p=p, flip_y=True,
+        xfmt=lambda v: f"${v:g}K", yfmt=lambda v: f"${v:g}K", r=26, cta=SCATTER_CTA, note=note,
+        hl_color=QUAD["far"][1]), "Find your state", f"{name}-{year}", hold=8.0)
+    lines = []
+    for k in ("far", "squeeze", "costly", "cheap"):
+        label, _, dot = QUAD[k]
+        extra = {"far": " (pay above typical, homes below)", "squeeze": " (pay below typical, homes above)"}.get(k, "")
+        lines.append(f"{dot} {label}{extra}: " + ", ".join(st(f) for f in groups[k]))
+    caption = "\n".join([
+        f"{'Only ' if n <= 8 else ''}{n} state{'s' if n != 1 else ''} pay more than the U.S. typical income AND have "
+        f"cheaper-than-typical homes: {', '.join(st(f) for f in groups['far'])} 🏠💵", "",
+        *[l + "\n" for l in lines],
+        f"U.S. typical: {k_(us_inc)} household income, {k_(us_home)} home ({year}).", "",
+        "💬 Comment your state and we'll reply with its numbers. Would you move? 👇",
+        "📤 Send this to the friend who keeps saying they're moving.",
+        f"🔁 A new state ranking every {DAYS}. Follow so you don't miss yours.", "",
+        "Source: " + ACS_SRC.format(year) + " Median household income (before taxes) and median value of owner-occupied "
+        "homes, every value matched against the Census data profile. Dashed lines = the U.S. medians.",
+        DISCLAIMER, "👉 Follow @paycheck_math", "#moving #housing " + TAGS])
+    return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
+
+
+SCATTER_EDITIONS = [_scatter_home]
+
+
+def reel_scatter(out_dir, posted=None):
+    for edition in SCATTER_EDITIONS:
+        try:
+            return edition(out_dir, posted)
+        except NoContent:
+            continue
+    raise NoContent("Every scatter edition is posted for this ACS year.")
+
+
 BUILDERS = {"reel_mortgage": lambda out_dir, posted=None: reel_mortgage(out_dir),
             "reel_monthly": reel_monthly,
             "reel_find_state": reel_find_state,
             "reel_release": reel_release,
             "reel_map": reel_map,
+            "reel_scatter": reel_scatter,
             "reel_voice": lambda out_dir, posted=None: __import__("pm.voiced", fromlist=["reel_voice"]).reel_voice(out_dir, posted),
             "reel_voice_preview": lambda out_dir, posted=None: __import__("pm.voiced", fromlist=["reel_voice"]).reel_voice(
                 out_dir, posted, previews_only=True)}

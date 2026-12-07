@@ -289,3 +289,101 @@ def usmap(title, highlight, subtitle, ranks, labels, bins, source, tall=True, p=
         body += (f'<div style="align-self:center;margin-top:20px;background:#1F2937;color:#fff;font-family:\'Baloo 2\';'
                  f'font-weight:800;font-size:30px;padding:8px 28px;border-radius:999px">{escape(cta)}</div>')
     return _page(body, tall, source)
+
+
+# ------------------------------------------------------------------ every state on one chart (Dec 7)
+# Owner, Dec 7: Paycheck Math is "struggling... maybe we can throw out a new type of chart". SharpCharts' everyone-on-
+# one-chart scatters are its best format (15-43K views), so the same idea here: every state as a dot, two numbers
+# that matter, four quadrants that tell you the verdict at a glance. Ported from SharpCharts' scatter (layout only).
+def _ticks(lo, hi, n=5):
+    step = (hi - lo) / n
+    mag = 10 ** len(str(int(step))) / 10 if step >= 1 else 1
+    step = next(s * mag for s in (1, 2, 2.5, 5, 10) if s * mag >= step)
+    first = -(-lo // step) * step
+    out, v = [], first
+    while v <= hi + 1e-9:
+        out.append(round(v, 2))
+        v += step
+    return out
+
+
+def _spread(xs, ys, gap=54, limit=30, rounds=200):
+    """Nudge dots apart so none hides another, moving none more than `limit` px from its true spot (layout only)."""
+    ox, oy, xs, ys = list(xs), list(ys), list(xs), list(ys)
+    for _ in range(rounds):
+        moved = False
+        for i in range(len(xs)):
+            for j in range(i + 1, len(xs)):
+                dx, dy = xs[j] - xs[i], ys[j] - ys[i]
+                dist = (dx * dx + dy * dy) ** .5
+                if dist >= gap:
+                    continue
+                if dist < 1e-6:
+                    dx, dy, dist = 1.0, 0.0, 1.0
+                push = (gap - dist) / 2 / dist
+                xs[i] -= dx * push; ys[i] -= dy * push; xs[j] += dx * push; ys[j] += dy * push
+                moved = True
+        for i in range(len(xs)):
+            ddx, ddy = xs[i] - ox[i], ys[i] - oy[i]
+            dd = (ddx * ddx + ddy * ddy) ** .5
+            if dd > limit:
+                xs[i], ys[i] = ox[i] + ddx * limit / dd, oy[i] + ddy * limit / dd
+        if not moved:
+            break
+    return xs, ys
+
+
+def scatter(title, highlight, subtitle, points, xlab, ylab, source, avg, quads, tall=True, p=1.0, hl_color="#16A34A",
+            flip_y=False, xfmt=None, yfmt=None, r=27, cta="", note=""):
+    """Every state as a colored chip. points: [dict(x, y, abbr, color)]. avg: (x, y) dashed lines (e.g. the U.S.).
+    quads: labels (top-right, top-left, bottom-right, bottom-left); top-right is shaded green, bottom-left red.
+    flip_y: low y values on top (e.g. home prices, where cheaper is better)."""
+    W, H, L0, R0, T0, B0 = 960, 1180, 132, 24, 24, 92
+    xfmt, yfmt = xfmt or (lambda v: f"{v:g}"), yfmt or (lambda v: f"{v:g}")
+    xs, ys = [q["x"] for q in points], [q["y"] for q in points]
+    padx = (max(xs) - min(xs)) * .07 or 1
+    dpp = (max(ys) - min(ys)) / (H - T0 - B0 - 170) or .01
+    x0, x1, y0, y1 = min(xs) - padx, max(xs) + padx, min(ys) - 85 * dpp, max(ys) + 85 * dpp
+    X = lambda v: L0 + (v - x0) / (x1 - x0) * (W - L0 - R0)
+    Y = lambda v: T0 + ((v - y0) if flip_y else (y1 - v)) / (y1 - y0) * (H - T0 - B0)
+    ax, ay = X(avg[0]), Y(avg[1])
+    g = [f'<rect x="{ax:.0f}" y="{T0}" width="{W - R0 - ax:.0f}" height="{ay - T0:.0f}" fill="#16A34A" opacity=".10"/>',
+         f'<rect x="{L0}" y="{ay:.0f}" width="{ax - L0:.0f}" height="{H - B0 - ay:.0f}" fill="#DC2626" opacity=".09"/>']
+    for v in _ticks(x0, x1, 4):
+        g.append(f'<line x1="{X(v):.0f}" y1="{T0}" x2="{X(v):.0f}" y2="{H - B0}" stroke="#EDE7DA" stroke-width="2"/>'
+                 f'<text x="{X(v):.0f}" y="{H - B0 + 40}" text-anchor="middle" font-size="28" font-weight="800" fill="#6B7280">{escape(xfmt(v))}</text>')
+    for v in _ticks(y0, y1, 5):
+        g.append(f'<line x1="{L0}" y1="{Y(v):.0f}" x2="{W - R0}" y2="{Y(v):.0f}" stroke="#EDE7DA" stroke-width="2"/>'
+                 f'<text x="{L0 - 12}" y="{Y(v) + 10:.0f}" text-anchor="end" font-size="26" font-weight="800" fill="#6B7280">{escape(yfmt(v))}</text>')
+    g.append(f'<rect x="{L0}" y="{T0}" width="{W - L0 - R0}" height="{H - T0 - B0}" fill="none" stroke="#1F2937" stroke-width="4"/>')
+    g.append(f'<line x1="{ax:.0f}" y1="{T0}" x2="{ax:.0f}" y2="{H - B0}" stroke="#1F2937" stroke-width="3" stroke-dasharray="12 10" opacity=".5"/>'
+             f'<line x1="{L0}" y1="{ay:.0f}" x2="{W - R0}" y2="{ay:.0f}" stroke="#1F2937" stroke-width="3" stroke-dasharray="12 10" opacity=".5"/>')
+    qc = ("#15803D", "#6B7280", "#6B7280", "#DC2626")
+    for (tx, ty, anchor), text, col in zip(((W - R0 - 16, T0 + 42, "end"), (L0 + 16, T0 + 42, "start"),
+                                            (W - R0 - 16, H - B0 - 18, "end"), (L0 + 16, H - B0 - 18, "start")), quads, qc):
+        g.append(f'<text x="{tx}" y="{ty}" text-anchor="{anchor}" font-family="Baloo 2" font-size="34" font-weight="800" '
+                 f'fill="{col}">{escape(text)}</text>')
+    g.append(f'<text x="{(L0 + W - R0) / 2:.0f}" y="{H - 6}" text-anchor="middle" font-size="31" font-weight="800" fill="#1F2937">{escape(xlab)}</text>'
+             f'<text transform="translate(26 {(T0 + H - B0) / 2:.0f}) rotate(-90)" text-anchor="middle" font-size="30" font-weight="800" '
+             f'fill="#1F2937">{escape(ylab)}</text>')
+    cx, cy = (L0 + W - R0) / 2, (T0 + H - B0) / 2
+    pts = sorted(points, key=lambda q: q["abbr"])
+    fx, fy = _spread([X(q["x"]) for q in pts], [Y(q["y"]) for q in pts], gap=2 * r + 2)
+    n = len(pts)
+    for i, q in enumerate(pts):
+        k = max(0.0, min(1.0, (p - i / n * .45) / .55))
+        e = 1 - (1 - k) ** 3
+        px, py = cx + (fx[i] - cx) * e, cy + (fy[i] - cy) * e
+        g.append(f'<g opacity="{min(1, k * 1.8):.2f}"><circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{q["color"]}" '
+                 f'stroke="#1F2937" stroke-width="2.5"/><text x="{px:.1f}" y="{py + 8:.1f}" text-anchor="middle" '
+                 f'font-family="Baloo 2" font-size="23" font-weight="800" fill="#fff">{escape(q["abbr"])}</text></g>')
+    t = escape(title).replace("{hl}", f"<em>{escape(highlight)}</em>").replace("\n", "<br>")
+    nt = (f'<div style="text-align:center;font-size:25px;font-weight:800;color:#6B7280;margin-top:8px">{escape(note)}</div>'
+          if note else "")
+    body = f'''<div class="t" style="--hl:{hl_color};font-size:88px">{t}</div><div class="s">{escape(subtitle)}</div>{nt}
+<div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:0">
+<svg viewBox="0 0 {W} {H}" style="width:100%;height:100%" font-family="Nunito, Arial, sans-serif">{"".join(g)}</svg></div>'''
+    if cta:
+        body += (f'<div style="align-self:center;margin-top:14px;background:#1F2937;color:#fff;font-family:\'Baloo 2\';'
+                 f'font-weight:800;font-size:30px;padding:8px 28px;border-radius:999px">{escape(cta)}</div>')
+    return _page(body, tall, source)

@@ -33,7 +33,11 @@ JOBS = [
     # SHELVED Nov 29 (rule the owner approved Nov 24: "under ~1,000 views at 7 days -> shelve voiced Reels"): the rent
     # story had 148 views and 4.4 s average watch of 29 s after a week. Code kept in pm/voiced.py; re-enable to test again.
     # Job("voice_story", "reel_voice",    (TUE, FRI, SUN), "17:00", live=True, note="Reel: voiced short story (owner-approved only)"),
-    Job("map_thu",     "reel_map",      (THU,), "17:00", live=True, note="Reel: US map, every state colored by a housing measure"),
+    # Dec 7 (owner: "I do like the idea of scatter plot... as long as we can just see everyone's state"): Thursday maps
+    # peaked at 2.3K views (Dec 3's: 161), so Thursdays are now the every-state scatter. Map code kept in pm/reels.py.
+    # Job("map_thu",     "reel_map",      (THU,), "17:00", live=True, note="Reel: US map, every state colored by a housing measure"),
+    Job("scatter_thu", "reel_scatter",  (THU,), "17:00", live=True,
+        note="Reel: every state on one scatter (income vs home price first)"),
     # Nov 14 (owner + Claude, 14-day numbers): Find Your State boards reach 13-16K people each (~28K views, 10-16 saves);
     # every other Reel ~17-88 people, pictures ~7. So: Find Your State three times a week, the monthly BLS rotation
     # trimmed from 6 slots to 2 (still never repeats a format per data month), pictures retired.
