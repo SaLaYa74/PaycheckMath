@@ -593,3 +593,41 @@ def housing_wage(rep):
                             f"{hit[1]} vs {d['wage2']} / {d['minwage']} x 40")
     rep.expect(seen >= 40, "oor: main page cross-check covers most states", f"{seen} matched")
     return (years.pop() if len(years) == 1 else None), out, {"matched": seen}
+
+
+# ---------------- what $100 is really worth (BEA Regional Price Parities) ----------------
+# Dec 7 (Jarvis weekly review): a "your money" Find Your State edition. One free BEA download (no key), two tables in
+# it: the price levels (SARPP, U.S. = 100) and the implicit regional price deflators (SAIRPD). BEA builds the deflator
+# as price level x the national price index / 100, so every state's published deflator must equal that recomputation
+# from its published price level (within 0.02 for rounding). If BEA's two tables disagree for any state, it blocks.
+BEA_RPP_ZIP = "https://apps.bea.gov/regional/zip/SARPP.zip"
+
+
+def price_parities(rep):
+    """Returns (year, {fips: all-items price level, U.S. = 100}) for the newest year in the file."""
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(_get(BEA_RPP_ZIP)))
+
+    def table(prefix, line):
+        name = next(n for n in z.namelist() if n.startswith(prefix + "_STATE") and n.endswith(".csv"))
+        rows = [r for r in csv.DictReader(io.StringIO(z.read(name).decode("latin-1"))) if (r.get("GeoFIPS") or "").strip()]
+        return {r["GeoFIPS"].strip().strip('"')[:2]: r for r in rows if str(r.get("LineCode", "")).strip() == line}
+
+    rpp, irpd = table("SARPP", "1"), table("SAIRPD", "1")
+    years = [k for k in next(iter(rpp.values())) if k.strip().isdigit()]
+    year = max(years, key=int)
+    num = lambda r: float(r[year]) if r and r.get(year, "").strip() not in ("", "(NA)", "(D)") else None
+    us_rpp, us_irpd = num(rpp.get("00")), num(irpd.get("00"))
+    rep.require(us_rpp == 100.0 and us_irpd and 80 <= us_irpd <= 200, f"bea rpp: U.S. = 100 and a national deflator ({year})",
+                f"U.S. price level {us_rpp}, deflator {us_irpd}")
+    out = {}
+    for f, (n, ab) in STATES.items():
+        p, d = num(rpp.get(f)), num(irpd.get(f))
+        if not rep.require(p is not None and d is not None, f"bea rpp: {ab} in both tables", f"{p} / {d}"):
+            continue
+        rep.require(70 <= p <= 130, f"bea rpp: {ab} price level plausible", f"{p}")
+        rep.require(abs(p * us_irpd / 100 - d) <= 0.02, f"bea rpp: {ab} deflator = price level x U.S. deflator",
+                    f"price level {p} x {us_irpd} / 100 = {p * us_irpd / 100:.3f} vs published {d}")
+        out[f] = p
+    rep.require(len(out) == 51, "bea rpp: 50 states + DC", f"{len(out)}")
+    return int(year), out

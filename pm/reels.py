@@ -559,7 +559,8 @@ NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home
            "reel_find_paygap": "what women working full-time earn for every $1 men earn.",
            "reel_find_minhours": "how many hours a week at minimum wage it takes to afford a 2-bedroom.",
            "reel_find_power": "what you pay for electricity in every state.",
-           "reel_find_rentwage": "the hourly pay you need to rent a 2-bedroom."}
+           "reel_find_rentwage": "the hourly pay you need to rent a 2-bedroom.",
+           "reel_find_dollar": "what $100 is really worth in every state."}
 
 
 def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, source, flip, caption_head, us_line,
@@ -844,6 +845,29 @@ def _find_power(out_dir, posted=None):
         what="the price of home electricity", us_val=f"{us_now:.1f}¢/kWh")
 
 
+def _find_dollar(out_dir, posted=None):
+    """Dec 7 (Jarvis weekly review): what $100 really buys in each state, from BEA's price levels (U.S. = 100), checked
+    against BEA's own price deflator table for every state (pm/data.py price_parities). $100 ÷ (price level / 100)."""
+    rep = C.Report("find_dollar")
+    year, p = D.price_parities(rep)
+    if len(p) != 51 or not rep.ok:
+        raise DataError("BEA price parity data failed checks: " + "; ".join(i["detail"] for i in rep.blocked)[:300])
+    key = f"bea{year}-reel-find_dollar"
+    if key in (posted or {}):
+        raise NoContent("$100 board already posted for this BEA year")
+    rows = sorted(((f, 10000 / v) for f, v in p.items()), key=lambda kv: -kv[1])
+    lvl = lambda f, v: "≈ U.S. avg" if round(p[f] - 100) == 0 else f"prices {round(p[f] - 100):+d}%"
+    return _state_board(
+        out_dir, rep, key, "reel_find_dollar", "what $100 really buys", rows, lambda x: f"${x:,.2f}", lvl,
+        f"What $100 buys vs the U.S. average · prices {year}", f"BEA {year}", False,
+        f"What $100 is really worth in every state ({year}) 💵",
+        "Same $100 bill, different prices. Where things cost less, it stretches further; where they cost more, it shrinks.",
+        f"U.S. Bureau of Economic Analysis, Regional Price Parities {year} (all items, U.S. = 100): $100 ÷ the state's "
+        "price level × 100. Each state's price level is checked against BEA's implicit regional price deflator table.",
+        "Send this to the friend who keeps threatening to move.", "#moving #budget", f"dollar-{year}",
+        what="what $100 really buys", us_val="$100.00")
+
+
 # Nov 16: years moved up to keep the promise in Sat Nov 14's caption ("Next: where a home costs the most years of
 # pay"); earnings added at the end. The "Next in the series" teaser follows this order.
 # Nov 24 roundtable (owner: "Apply all"): "your money" topics win (paycheck 49.5K, home salary 29K, rent 28K, years
@@ -851,7 +875,7 @@ def _find_power(out_dir, posted=None):
 # caption promised it; then the pay gap (built to start arguments), typical worker pay, home values; income per
 # person (the most abstract) goes last.
 EDITIONS = [_find_rent, _find_home, _find_income, _find_years, _find_owncost, _find_burden, _find_proptax,
-            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage]
+            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_dollar]
 SERIES = ["reel" + f.__name__ for f in EDITIONS]
 assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition after the first needs a NEXT_UP teaser"
 

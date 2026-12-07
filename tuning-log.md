@@ -314,3 +314,27 @@ manage_insights. Read-only test: the app now reads every comment (rent board 12/
 chart 24/24). Dry run: 1 reply due right now (New Jersey on the property tax board). Replies go out every run via
 pm/comments.py (Find Your State Reels from the last 14 days, one per comment, max 25 a run). The board CTA and
 caption promise a reply again (cfb3b7f). Watch: replies sent (state/replies.json) and follows per profile visit.
+
+## 2026-12-07 (Mon, Jarvis full review)
+
+**Numbers (7 days):** followers 28 → **29**. Reach fell hard: 3.9K account reach this week vs ~18K the week before.
+Boards: earnings (Mon Nov 30) 7,317 views / 3,916 reach / 10.7 s; home values (Wed) 2,546 / 1,422; income per person
+(Sat) **182** / 118 (the abstract-topic flop the Nov 24 reorder expected). Map (Thu, renters paying 30%+) 161 / 119,
+4.5 s. 30-day board average ~5-7K reach vs maps 805 (2 posts: 2,296 and 161). Comment replies: 1 sent (NJ, Dec 4);
+recent boards got 0 comments. BLS Tue/Fri and release-day skip correctly (no new BLS data; October 2025 CPI never
+published because of the 2025 shutdown, so no year-ago month).
+
+**Changed:**
+1. New Find Your State edition `_find_dollar`: "What $100 is really worth in every state" (BEA Regional Price
+   Parities 2024, U.S. = 100; $100 ÷ price level × 100). One free BEA download, no key. Check: BEA's implicit regional
+   price deflator table must equal price level × the U.S. deflator / 100 for every state (±0.02). FRED was not usable
+   as a second source (it now blocks automated downloads; noted for fred_check users). Test build: 165 checks, 0
+   blocking. Hand-checked: California $100 ÷ 1.1072 = $90.32, Mississippi $100 ÷ 0.86953 = $115.00; California's
+   deflator 110.720 × 123.666 / 100 = 136.92 = published 136.924. Queued after rentwage (posts Mon Dec 14).
+   Queue now: minhours (tonight), power (Wed), rentwage (Sat), dollar (Mon Dec 14) = 4 unposted.
+
+**Not changed:** the Thursday map. Two posts are under the 3-post evidence bar. Rule for Thu Dec 10's map: if it is
+under ~1,000 views again, replace map_thu with a fourth weekly board at the next review.
+
+**Watch:** tonight's minimum-wage-hours board (a strong "your money" topic) — does it reverse the slide? Map Dec 10.
+New BEA price parities (2025) are due around mid-December; if the file updates first, the board uses the new year.
