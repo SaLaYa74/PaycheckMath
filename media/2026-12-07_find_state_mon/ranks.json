@@ -1,0 +1,313 @@
+{
+ "what": "hours a week at minimum wage to afford a 2-bedroom",
+ "us": "",
+ "norank": false,
+ "rows": [
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 1,
+   "value": "216 hrs/wk"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 2,
+   "value": "168 hrs/wk"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 3,
+   "value": "165 hrs/wk"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 4,
+   "value": "165 hrs/wk"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 5,
+   "value": "159 hrs/wk"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 6,
+   "value": "150 hrs/wk"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 7,
+   "value": "150 hrs/wk"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 8,
+   "value": "145 hrs/wk"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 9,
+   "value": "143 hrs/wk"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 10,
+   "value": "137 hrs/wk"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 11,
+   "value": "133 hrs/wk"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 12,
+   "value": "130 hrs/wk"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 13,
+   "value": "125 hrs/wk"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 14,
+   "value": "123 hrs/wk"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 15,
+   "value": "121 hrs/wk"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 16,
+   "value": "121 hrs/wk"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 17,
+   "value": "121 hrs/wk"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 18,
+   "value": "120 hrs/wk"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 19,
+   "value": "119 hrs/wk"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 20,
+   "value": "118 hrs/wk"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 21,
+   "value": "115 hrs/wk"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 22,
+   "value": "115 hrs/wk"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 23,
+   "value": "115 hrs/wk"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 24,
+   "value": "111 hrs/wk"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 25,
+   "value": "110 hrs/wk"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 26,
+   "value": "110 hrs/wk"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 27,
+   "value": "110 hrs/wk"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 28,
+   "value": "108 hrs/wk"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 29,
+   "value": "105 hrs/wk"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 30,
+   "value": "101 hrs/wk"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 31,
+   "value": "100 hrs/wk"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 32,
+   "value": "96 hrs/wk"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 33,
+   "value": "94 hrs/wk"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 34,
+   "value": "93 hrs/wk"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 35,
+   "value": "92 hrs/wk"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 36,
+   "value": "90 hrs/wk"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 37,
+   "value": "88 hrs/wk"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 38,
+   "value": "87 hrs/wk"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 39,
+   "value": "87 hrs/wk"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 40,
+   "value": "87 hrs/wk"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 41,
+   "value": "86 hrs/wk"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 42,
+   "value": "86 hrs/wk"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 43,
+   "value": "86 hrs/wk"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 44,
+   "value": "85 hrs/wk"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 45,
+   "value": "84 hrs/wk"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 46,
+   "value": "81 hrs/wk"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 47,
+   "value": "76 hrs/wk"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 48,
+   "value": "74 hrs/wk"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 49,
+   "value": "71 hrs/wk"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 50,
+   "value": "62 hrs/wk"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 51,
+   "value": "59 hrs/wk"
+  }
+ ]
+}

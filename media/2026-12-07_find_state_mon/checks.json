@@ -1,0 +1,1125 @@
+{
+  "subject": "find_minhours",
+  "counts": {
+    "pass": 223,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "oor: AL housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AL housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AK housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AK housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AZ housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AZ housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AR housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AR housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CO housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CO housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CT housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CT housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DE housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DE housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DC housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DC housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: FL housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: FL housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: GA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: GA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: HI housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: HI housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ID housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ID housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IL housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IL housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IN housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IN housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KS housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KS housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KY housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KY housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: LA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: LA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ME housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ME housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MD housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MD housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MI housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MI housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MN housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MN housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MS housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MS housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MO housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MO housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MT housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MT housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NE housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NE housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NV housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NV housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NH housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NH housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NJ housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NJ housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NM housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NM housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NY housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NY housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NC housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NC housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ND housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ND housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OH housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OH housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OK housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OK housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OR housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OR housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: PA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: PA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: RI housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: RI housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SC housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SC housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SD housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SD housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TN housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TN housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TX housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TX housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: UT housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: UT housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VT housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VT housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WA housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WA housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WV housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WV housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WI housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WI housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WY housing wage and rent found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WY housing wage = rent x 12 / 0.3 / 2080",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: 50 states + DC from the same edition",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AL main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AL hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AK main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AK hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AZ main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AZ hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AR main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: AR hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CO main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CO hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CT main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: CT hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DE main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DE hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DC main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: DC hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: FL main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: FL hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: GA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: GA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: HI main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: HI hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ID main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ID hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IL main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IL hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IN main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IN hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: IA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KS main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KS hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KY main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: KY hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: LA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: LA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ME main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ME hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MD main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MD hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MI main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MI hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MN main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MN hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MS main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MS hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MO main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MO hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MT main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: MT hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NE main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NE hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NV main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NV hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NH main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NH hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NJ main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NJ hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NM main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NM hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NY main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NY hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NC main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: NC hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ND main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: ND hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OH main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OH hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OK main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OK hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OR main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: OR hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: PA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: PA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: RI main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: RI hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SC main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SC hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SD main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: SD hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TN main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TN hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TX main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: TX hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: UT main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: UT hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VT main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VT hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: VA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WA main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WA hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WV main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WV hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WI main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WI hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WY main page = state page",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: WY hours = wage / min wage x 40",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: main page cross-check covers most states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "oor: hours at minimum wage for every state",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minhours_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
