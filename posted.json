@@ -489,6 +489,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "oor2026-reel-find_minhours": {
+    "images": 1,
+    "job": "find_state_mon",
+    "media": "reel",
+    "media_id": "18232854319333939",
+    "permalink": "https://www.instagram.com/reel/DgqxuvOJFct/",
+    "posted_at": "2026-12-08T01:02:27+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "story-rentpay-2025": {
     "images": 1,
     "job": "voice_story",
