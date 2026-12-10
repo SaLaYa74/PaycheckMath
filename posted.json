@@ -349,6 +349,16 @@
     "scheduled": "12:00",
     "trial": false
   },
+  "2026-11-reel-release": {
+    "images": 1,
+    "job": "release",
+    "media": "reel",
+    "media_id": "18000729507065277",
+    "permalink": "https://www.instagram.com/reel/DgxdD_3h0gq/",
+    "posted_at": "2026-12-10T15:16:24+00:00",
+    "scheduled": "06:00",
+    "trial": false
+  },
   "acs2025-pic-state_salary": {
     "images": 1,
     "job": "pics_sun",
