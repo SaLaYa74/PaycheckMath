@@ -1,0 +1,240 @@
+{
+  "subject": "release",
+  "counts": {
+    "pass": 46,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Overall prices (CPI): enough history",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Overall prices (CPI): value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Overall prices (CPI): data is current",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Overall prices (CPI): realistic change",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Rent: enough history",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Rent: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Rent: data is current",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Rent: realistic change",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Groceries: enough history",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Groceries: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Groceries: data is current",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Groceries: realistic change",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Regular gas (gallon): enough history",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Regular gas (gallon): value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Regular gas (gallon): data is current",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Regular gas (gallon): realistic change",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Electricity (kWh): enough history",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Electricity (kWh): value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Electricity (kWh): data is current",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Electricity (kWh): realistic change",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Overall prices: same month as the CPI release",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Rent: same month as the CPI release",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Groceries: same month as the CPI release",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Gas: same month as the CPI release",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Electricity: same month as the CPI release",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Overall prices (CPI): year-ago comparison uses the same period",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Rent: year-ago comparison uses the same period",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Groceries: year-ago comparison uses the same period",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Regular gas (gallon): year-ago comparison uses the same period",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Electricity (kWh): year-ago comparison uses the same period",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_release_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
