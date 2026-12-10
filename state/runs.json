@@ -603,5 +603,10 @@
     "at": "2026-12-09T06:00-08:00",
     "detail": "Overall prices (CPI): BLS never published October 2025 (2025 shutdown), so there's no year-ago month",
     "status": "skipped"
+  },
+  "2026-12-10:release": {
+    "at": "2026-12-10T06:00-08:00",
+    "detail": "TypeError: int() can't convert non-string with explicit base",
+    "status": "error"
   }
 }
