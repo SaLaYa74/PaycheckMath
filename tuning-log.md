@@ -338,3 +338,20 @@ under ~1,000 views again, replace map_thu with a fourth weekly board at the next
 
 **Watch:** tonight's minimum-wage-hours board (a strong "your money" topic) — does it reverse the slide? Map Dec 10.
 New BEA price parities (2025) are due around mid-December; if the file updates first, the board uses the new year.
+
+## 2026-12-10 (Thu, Jarvis check-in)
+
+**Numbers (4 days):** followers 29 → **30**. Power-price board (Wed) 10,476 views / 5,156 reach / 7 saves / 12.5 s watch
+(back above 10K after last week's slide); minimum-wage-hours board (Mon) 3,010 / 1,507 / 3 shares; CPI release-day Reel
+(this morning) 30 views. Replies: still 1 sent (NJ, Dec 4); recent boards got 0 comments.
+**Health:** no errors or blocks. The CPI release Reel crash was fixed this morning (93b34a7) and posted.
+**Fixed:** pm/comments.py `find_targets` only looked at Reels whose key had "find_" or "-map_". The new Thursday scatter
+(first post tonight, key `acs2025-reel-scatter_home`) promises "we'll reply with its numbers" and saves a ranks.json,
+but would never have been picked up. Added "-scatter_". Tested with a copy of tonight's ranks.json: the scatter is now
+a target; sample replies "Florida: $81K typical pay, $397K typical home: The squeeze" and Illinois "...Paycheck goes far"
+match the chart. Reply rules unchanged (one per comment, real state names only, the Reel's own numbers, max 25 a run).
+**Test build of tonight's scatter:** 0 blocking checks; all 50 states + DC plotted; cover fits (ND label slightly
+tucked behind PA/TX, still readable). Census API was not answering from this Mac during the run (timeouts), so the live
+hand-check was skipped; the build's own check matches every value against the Census data profile.
+**Watch Mon Dec 14:** tonight's scatter vs the old maps (~800 avg reach) and the boards (~5K); whether it gets replies;
+rentwage (Sat) and the BEA "$100 is worth" board (Mon).
