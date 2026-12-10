@@ -489,6 +489,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "eiaSeptember2026-reel-find_power": {
+    "images": 1,
+    "job": "find_state_wed",
+    "media": "reel",
+    "media_id": "18123024413091050",
+    "permalink": "https://www.instagram.com/reel/Dgv7YSZInue/",
+    "posted_at": "2026-12-10T01:03:03+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "oor2026-reel-find_minhours": {
     "images": 1,
     "job": "find_state_mon",
