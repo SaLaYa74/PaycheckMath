@@ -605,7 +605,7 @@
     "status": "skipped"
   },
   "2026-12-10:release": {
-    "at": "2026-12-10T06:15-08:00",
+    "at": "2026-12-10T06:30-08:00",
     "detail": "TypeError: int() can't convert non-string with explicit base",
     "status": "error"
   }
