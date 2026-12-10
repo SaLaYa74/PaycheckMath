@@ -605,8 +605,8 @@
     "status": "skipped"
   },
   "2026-12-10:release": {
-    "at": "2026-12-10T06:45-08:00",
-    "detail": "RuntimeError: BLS API: REQUEST_NOT_PROCESSED: Request could not be serviced, as the daily threshold for total number of requests allocated to the user with registration key  has been reached.",
+    "at": "2026-12-10T07:00-08:00",
+    "detail": "TypeError: int() can't convert non-string with explicit base",
     "status": "error"
   }
 }
