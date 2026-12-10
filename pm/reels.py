@@ -920,8 +920,8 @@ assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition aft
 # "keep it focused on housing"): a US map Reel every Thursday at 5pm PT, replacing the mortgage-rate Reel (~120 views
 # vs 20-29K for the state rankings). Every state's number is checked (pm/data.py acs_share / acs_states); the map's
 # colors are rank groups of 10, so anyone can find their state at a glance.
-HOT = [("#7F1D1D", "#fff"), ("#DC2626", "#fff"), ("#F97316", "#1F2937"), ("#FDBA74", "#1F2937"), ("#FEF3C7", "#1F2937")]
-COOL = [("#1E3A8A", "#fff"), ("#2563EB", "#fff"), ("#60A5FA", "#1F2937"), ("#93C5FD", "#1F2937"), ("#DBEAFE", "#1F2937")]
+MAP_HOT = [("#7F1D1D", "#fff"), ("#DC2626", "#fff"), ("#F97316", "#1F2937"), ("#FDBA74", "#1F2937"), ("#FEF3C7", "#1F2937")]
+MAP_COOL = [("#1E3A8A", "#fff"), ("#2563EB", "#fff"), ("#60A5FA", "#1F2937"), ("#93C5FD", "#1F2937"), ("#DBEAFE", "#1F2937")]
 MAP_DAYS = "Thursday"
 
 
@@ -932,7 +932,7 @@ def _map_post(out_dir, rep, year, name, vals, us, title, hl, sub, short, full, h
     ranks = {f: k + 1 for k, (f, _) in enumerate(rows)}
     groups = [rows[0:10], rows[10:20], rows[20:30], rows[30:40], rows[40:51]]
     names = ("#1–10", "#11–20", "#21–30", "#31–40", "#41–51")
-    pal = HOT if hot else COOL
+    pal = MAP_HOT if hot else MAP_COOL
     bins = [(pal[k][0], pal[k][1], names[k], f"{short(g[-1][1])}–{short(g[0][1])}") for k, g in enumerate(groups)]
     save_ranks(out_dir, what, us_val, [(f, full(v)) for f, v in rows])
     st = lambda f: D.STATES[f][0]
