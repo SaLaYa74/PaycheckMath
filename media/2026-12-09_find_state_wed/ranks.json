@@ -1,0 +1,313 @@
+{
+ "what": "the price of home electricity",
+ "us": "18.2\u00a2/kWh",
+ "norank": false,
+ "rows": [
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 1,
+   "value": "46.6\u00a2"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 2,
+   "value": "32.4\u00a2"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 3,
+   "value": "30.3\u00a2"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 4,
+   "value": "30.3\u00a2"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 5,
+   "value": "29.2\u00a2"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 6,
+   "value": "29.1\u00a2"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 7,
+   "value": "27.4\u00a2"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 8,
+   "value": "27.4\u00a2"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 9,
+   "value": "27.1\u00a2"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 10,
+   "value": "25.0\u00a2"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 11,
+   "value": "24.1\u00a2"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 12,
+   "value": "24.0\u00a2"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 13,
+   "value": "21.9\u00a2"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 14,
+   "value": "21.3\u00a2"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 15,
+   "value": "21.2\u00a2"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 16,
+   "value": "19.2\u00a2"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 17,
+   "value": "19.1\u00a2"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 18,
+   "value": "18.8\u00a2"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 19,
+   "value": "18.1\u00a2"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 20,
+   "value": "17.0\u00a2"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 21,
+   "value": "17.0\u00a2"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 22,
+   "value": "16.9\u00a2"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 23,
+   "value": "16.5\u00a2"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 24,
+   "value": "16.5\u00a2"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 25,
+   "value": "16.0\u00a2"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 26,
+   "value": "16.0\u00a2"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 27,
+   "value": "15.6\u00a2"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 28,
+   "value": "15.6\u00a2"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 29,
+   "value": "15.5\u00a2"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 30,
+   "value": "15.5\u00a2"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 31,
+   "value": "15.3\u00a2"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 32,
+   "value": "15.3\u00a2"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 33,
+   "value": "15.2\u00a2"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 34,
+   "value": "15.0\u00a2"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 35,
+   "value": "15.0\u00a2"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 36,
+   "value": "14.8\u00a2"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 37,
+   "value": "14.6\u00a2"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 38,
+   "value": "14.5\u00a2"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 39,
+   "value": "14.5\u00a2"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 40,
+   "value": "14.3\u00a2"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 41,
+   "value": "14.1\u00a2"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 42,
+   "value": "14.1\u00a2"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 43,
+   "value": "14.0\u00a2"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 44,
+   "value": "13.8\u00a2"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 45,
+   "value": "13.7\u00a2"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 46,
+   "value": "13.3\u00a2"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 47,
+   "value": "13.3\u00a2"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 48,
+   "value": "13.2\u00a2"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 49,
+   "value": "13.1\u00a2"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 50,
+   "value": "13.0\u00a2"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 51,
+   "value": "12.6\u00a2"
+  }
+ ]
+}

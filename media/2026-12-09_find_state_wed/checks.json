@@ -1,0 +1,865 @@
+{
+  "subject": "find_power",
+  "counts": {
+    "pass": 171,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "eia: price, sales and revenue cover the same months",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Alabama residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Alabama price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Alabama price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Alaska residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Alaska price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Alaska price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Arizona residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Arizona price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Arizona price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Arkansas residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Arkansas price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Arkansas price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: California residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: California price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: California price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Colorado residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Colorado price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Colorado price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Connecticut residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Connecticut price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Connecticut price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Delaware residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Delaware price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Delaware price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: District of Columbia residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: District of Columbia price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: District of Columbia price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Florida residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Florida price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Florida price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Georgia residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Georgia price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Georgia price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Hawaii residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Hawaii price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Hawaii price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Idaho residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Idaho price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Idaho price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Illinois residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Illinois price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Illinois price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Indiana residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Indiana price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Indiana price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Iowa residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Iowa price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Iowa price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Kansas residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Kansas price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Kansas price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Kentucky residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Kentucky price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Kentucky price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Louisiana residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Louisiana price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Louisiana price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Maine residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Maine price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Maine price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Maryland residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Maryland price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Maryland price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Massachusetts residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Massachusetts price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Massachusetts price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Michigan residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Michigan price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Michigan price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Minnesota residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Minnesota price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Minnesota price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Mississippi residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Mississippi price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Mississippi price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Missouri residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Missouri price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Missouri price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Montana residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Montana price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Montana price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Nebraska residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Nebraska price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Nebraska price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Nevada residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Nevada price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Nevada price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Hampshire residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Hampshire price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Hampshire price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Jersey residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Jersey price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Jersey price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Mexico residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Mexico price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New Mexico price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New York residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New York price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: New York price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: North Carolina residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: North Carolina price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: North Carolina price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: North Dakota residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: North Dakota price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: North Dakota price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Ohio residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Ohio price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Ohio price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Oklahoma residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Oklahoma price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Oklahoma price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Oregon residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Oregon price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Oregon price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Pennsylvania residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Pennsylvania price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Pennsylvania price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Rhode Island residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Rhode Island price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Rhode Island price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: South Carolina residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: South Carolina price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: South Carolina price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: South Dakota residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: South Dakota price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: South Dakota price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Tennessee residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Tennessee price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Tennessee price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Texas residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Texas price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Texas price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Utah residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Utah price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Utah price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Vermont residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Vermont price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Vermont price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Virginia residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Virginia price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Virginia price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Washington residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Washington price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Washington price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: West Virginia residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: West Virginia price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: West Virginia price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Wisconsin residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Wisconsin price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Wisconsin price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Wyoming residential price, sales and revenue present",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Wyoming price = revenue / sales",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: Wyoming price plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "eia: 50 states + DC + U.S. total",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_power_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
