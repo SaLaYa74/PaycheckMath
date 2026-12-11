@@ -613,5 +613,10 @@
     "at": "2026-12-10T17:00-08:00",
     "detail": "https://www.instagram.com/reel/DgygDiWKlBs/",
     "status": "posted"
+  },
+  "2026-12-11:release": {
+    "at": "2026-12-11T06:00-08:00",
+    "detail": "No fresh jobs report ahead of CPI right now.",
+    "status": "skipped"
   }
 }
