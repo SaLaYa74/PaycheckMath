@@ -499,6 +499,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "acs2025-reel-scatter_home": {
+    "images": 1,
+    "job": "scatter_thu",
+    "media": "reel",
+    "media_id": "18134335628303459",
+    "permalink": "https://www.instagram.com/reel/DgygDiWKlBs/",
+    "posted_at": "2026-12-11T01:02:00+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "eiaSeptember2026-reel-find_power": {
     "images": 1,
     "job": "find_state_wed",
