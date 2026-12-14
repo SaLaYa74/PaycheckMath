@@ -545,7 +545,7 @@ def _find_rent(out_dir, posted=None):
 CTA = "Comment your state · we'll reply with its rank"
 COMMENT = "💬 Comment your state and we'll reply with its rank! Higher or lower than you expected?"
 # The teaser each edition gets in the caption of the one before it. Series order = EDITIONS (SERIES is set below it).
-DAYS = "Monday, Wednesday and Saturday"
+DAYS = "Monday, Wednesday and Sunday"   # Dec 14: Saturday board moved to Sunday
 NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home?",
            "reel_find_income": "which state has the highest household income?",
            "reel_find_years": "where a home costs the most years of pay.",
@@ -562,7 +562,8 @@ NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home
            "reel_find_rentwage": "the hourly pay you need to rent a 2-bedroom.",
            # Dec 7: then vs now (years of pay for a home, 2000 vs today) goes between rentwage and dollar
            "reel_find_thennow": "what a home cost in years of pay in 2000 vs. today.",
-           "reel_find_dollar": "what $100 is really worth in every state."}
+           "reel_find_dollar": "what $100 is really worth in every state.",
+           "reel_find_sixfig": "how many households make six figures in every state."}
 
 
 def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, source, flip, caption_head, us_line,
@@ -870,6 +871,24 @@ def _find_dollar(out_dir, posted=None):
         what="what $100 really buys", us_val="$100.00")
 
 
+def _find_sixfig(out_dir, posted=None):
+    """Dec 14 (Jarvis weekly review): share of households making $100K+ a year, every state. Census income bins,
+    every state matched against the data profile's three published $100K+ bins (pm/data.py SHARES 'sixfig')."""
+    rep, year, v, us = _share_edition("find_sixfig", "sixfig", posted)
+    rows = sorted(v.items(), key=lambda kv: -kv[1])
+    top = D.STATES[rows[0][0]][0].rstrip(".")   # "D.C." would end the sentence with ".."
+    return _state_board(
+        out_dir, rep, f"acs{year}-reel-find_sixfig", "reel_find_sixfig", "households making six figures", rows,
+        lambda x: f"{x:.1f}%", None, f"Share of households making $100K+ a year · {year}", f"Census ACS {year}",
+        False, f"How many households make six figures in every state ({year}) 💵",
+        f"U.S.: {us:.1f}% of households make $100,000 or more a year (household income before taxes, everyone in the "
+        "home combined).",
+        ACS_SRC.format(year) + " Household income in the past 12 months: households with $100,000 or more ÷ all "
+        "households. Matches the Census data profile for every state.",
+        f"Send this to someone in {top}.", "#salary #income", f"sixfig-{year}",
+        what="the share of households making six figures", us_val=f"{us:.1f}%")
+
+
 def _find_thennow(out_dir, posted=None):
     """Dec 7 (owner: "Yes, build it"): years of household income the typical home costs, 2000 vs now, every state,
     biggest jump first. Census 2000 SF3 (pm/data.py census2000, each median checked against its own brackets) and
@@ -911,7 +930,8 @@ def _find_thennow(out_dir, posted=None):
 # caption promised it; then the pay gap (built to start arguments), typical worker pay, home values; income per
 # person (the most abstract) goes last.
 EDITIONS = [_find_rent, _find_home, _find_income, _find_years, _find_owncost, _find_burden, _find_proptax,
-            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_thennow, _find_dollar]
+            _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_thennow, _find_dollar,
+            _find_sixfig]   # Dec 14 (Jarvis): six-figure households queued after dollar
 SERIES = ["reel" + f.__name__ for f in EDITIONS]
 assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition after the first needs a NEXT_UP teaser"
 
@@ -1111,7 +1131,65 @@ def _scatter_home(out_dir, posted=None):
     return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
 
 
-SCATTER_EDITIONS = [_scatter_home]
+def _scatter_rent(out_dir, posted=None):
+    """Dec 14 (Jarvis weekly review): typical worker pay vs typical rent, every state. Second Thursday scatter (the
+    income-vs-home one did 2.7K views, 3x the old maps). 'Pays more' / 'rent is cheaper' = above / below the U.S. median
+    earnings per worker / median gross rent, both from the same ACS release and both matched against the data profile."""
+    name = "scatter_rent"
+    rep, year, got = _acs_edition(name, posted, ["earnings", "rent"])
+    (pay, us_pay), (rent, us_rent) = got["earnings"], got["rent"]
+    both = [f for f in D.STATES if f in pay and f in rent]
+    rep.require(len(both) == 51, f"{name}: all 50 states + DC have earnings and rent", f"{len(both)}")
+
+    def quad(f):
+        hi_pay, cheap = pay[f] >= us_pay, rent[f] <= us_rent
+        return "far" if hi_pay and cheap else "costly" if hi_pay else "cheap" if cheap else "squeeze"
+    q = {f: quad(f) for f in both}
+    groups = {k: sorted((f for f in both if q[f] == k), key=lambda f: D.STATES[f][0]) for k in QUAD}
+    rep.require(sum(len(v) for v in groups.values()) == 51, f"{name}: every state in exactly one corner", "")
+    n = len(groups["far"])
+    rep.require(1 <= n <= 25, f"{name}: a sensible number of 'pay more AND rent less' states", f"{n}")
+    if not rep.ok:
+        raise DataError("Scatter checks failed: " + "; ".join(i["detail"] for i in rep.blocked))
+    k_ = lambda v: f"${v / 1e3:,.1f}K"
+    r_ = lambda v: f"${v:,.0f}/mo"
+    # replies: states ranked by months of rent a typical worker's yearly pay covers
+    order = sorted(both, key=lambda f: -pay[f] / rent[f])
+    save_ranks(out_dir, "worker pay vs rent", f"{k_(us_pay)} pay, {r_(us_rent)} rent",
+               [(f, f"{k_(pay[f])} typical worker pay, {r_(rent[f])} typical rent: {QUAD[q[f]][0]}") for f in order],
+               norank=True)
+    pts = [{"x": pay[f] / 1e3, "y": rent[f], "abbr": D.STATES[f][1], "color": QUAD[q[f]][1]} for f in both]
+    st = lambda f: D.STATES[f][0]
+    title = ("Only {hl} State Pays More\nAND Rents Cheaper" if n == 1 else
+             ("Only {hl} States Pay More\nAND Rent Cheaper" if n <= 8 else "{hl} States Pay More\nAND Rent Cheaper"))
+    note = f"Dashed lines = U.S. typical: {k_(us_pay)} worker pay, {r_(us_rent)} rent"
+    mp4, cover = make_reel(out_dir, f"reel_{name}", ("Find your state", "Where your paycheck beats the rent"), lambda p: L.scatter(
+        title, str(n), f"Typical worker pay vs typical rent · every state ({year})", pts, "Typical yearly pay per worker →",
+        "Typical monthly rent (cheaper = higher) →", f"Census ACS {year}", (us_pay / 1e3, us_rent),
+        tuple(QUAD[k][0] for k in ("far", "cheap", "costly", "squeeze")), p=p, flip_y=True,
+        xfmt=lambda v: f"${v:g}K", yfmt=lambda v: f"${v:,.0f}", r=26, cta=SCATTER_CTA, note=note,
+        hl_color=QUAD["far"][1]), "Find your state", f"{name}-{year}", hold=8.0)
+    lines = []
+    for k in ("far", "squeeze", "costly", "cheap"):
+        label, _, dot = QUAD[k]
+        extra = {"far": " (pay above typical, rent below)", "squeeze": " (pay below typical, rent above)"}.get(k, "")
+        lines.append(f"{dot} {label}{extra}: " + ", ".join(st(f) for f in groups[k]))
+    caption = "\n".join([
+        f"{'Only ' if n <= 8 else ''}{n} state{'s' if n != 1 else ''} pay workers more than the U.S. typical AND have "
+        f"cheaper-than-typical rent: {', '.join(st(f) for f in groups['far'])} 🏠💵", "",
+        *[l + "\n" for l in lines],
+        f"U.S. typical: {k_(us_pay)} a year per worker, {r_(us_rent)} rent ({year}).", "",
+        "💬 Comment your state and we'll reply with its numbers. Is your rent worth it? 👇",
+        "📤 Send this to the friend who keeps saying they're moving.",
+        f"🔁 A new state ranking every {DAYS}. Follow so you don't miss yours.", "",
+        "Source: " + ACS_SRC.format(year) + " Median earnings for workers (everyone 16+ with earnings, full- and part-time, "
+        "before taxes) and median gross rent (rent plus utilities), every value matched against the Census data profile. "
+        "Dashed lines = the U.S. medians.",
+        DISCLAIMER, "👉 Follow @paycheck_math", "#rent #moving " + TAGS])
+    return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
+
+
+SCATTER_EDITIONS = [_scatter_home, _scatter_rent]   # Dec 14: rent scatter queued for Thu Dec 17
 
 
 def reel_scatter(out_dir, posted=None):

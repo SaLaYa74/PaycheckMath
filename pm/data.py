@@ -411,6 +411,11 @@ SHARES = {
     "million": ("B25075", lambda lab: _low(lab) >= 1_000_000, None,
                 [("DP04_0088PE", "$1,000,000 or more")], (0, 60)),
     "own": ("B25003", ("Owner occupied",), None, [("DP04_0046PE", "Owner-occupied")], (30, 85)),
+    # Dec 14 (Jarvis): six-figure households (Find Your State board). Income bins of $100,000+ ÷ all households; the
+    # profile publishes the three bins separately ($100-150K, $150-200K, $200K+), so the check sums them.
+    "sixfig": ("B19001", lambda lab: _low(lab) >= 100_000, None,
+               [("DP03_0059PE", "$100,000 to $149,999"), ("DP03_0060PE", "$150,000 to $199,999"),
+                ("DP03_0061PE", "$200,000 or more")], (15, 75)),
     "rent30": ("B25070", ("30.0 to 34.9 percent", "35.0 to 39.9 percent", "40.0 to 49.9 percent", "50.0 percent or more"),
                "Not computed", [("DP04_0141PE", "30.0 to 34.9 percent"), ("DP04_0142PE", "35.0 percent or more")], (25, 75)),
 }

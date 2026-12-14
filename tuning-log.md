@@ -355,3 +355,29 @@ tucked behind PA/TX, still readable). Census API was not answering from this Mac
 hand-check was skipped; the build's own check matches every value against the Census data profile.
 **Watch Mon Dec 14:** tonight's scatter vs the old maps (~800 avg reach) and the boards (~5K); whether it gets replies;
 rentwage (Sat) and the BEA "$100 is worth" board (Mon).
+
+## 2026-12-14 (Mon, Jarvis weekly review)
+
+**Numbers:** followers **35** (30 on Thu Dec 10). 7 days: power board (Wed Dec 9) 40.6K views / 19K reach / 36 saves /
+11 shares / 14.1 s watch (now the page's #2 ever); minimum-wage-hours (Mon) 3.1K; income-vs-home scatter (Thu, first)
+2.7K views / 1,454 reach / 2 comments (vs ~800 reach for the old maps); rentwage (Sat) 2.5K; BLS Reels 80-107 reach,
+2-3 s watch. 30 days by slot (4 boards each): Wed 15.9K avg views, Mon 10.9K, **Sat 1.9K**. Account reach 75K / 28 days.
+Replies: still 1 sent; recent boards got 0-2 comments.
+**Health:** no errors or blocks. CPI skips are correct (no October 2025 CPI because of the 2025 shutdown).
+**Queue problem found:** after tonight only one Find Your State edition was left unposted, and the Thursday scatter list
+had nothing after scatter_home (posted Dec 10), so Thu Dec 17 would have skipped.
+
+**Changed:**
+1. New Thursday scatter edition `_scatter_rent`: typical worker pay (ACS median earnings, B20017 = DP03_0092E) vs typical
+   rent (B25064 = DP04_0134E), every state, same four corners and reply file. Test build: 0 blocking; 9 states "pay more
+   AND rent cheaper". Hand-checked vs Census: Alaska $50,219 pay / $1,500 rent (both sides of the U.S. $49,040 / $1,557
+   -> green), Arizona $47,456 / $1,698 (red), detailed table = profile for each. Queued for Thu Dec 17.
+2. New Find Your State edition `_find_sixfig`: share of households making $100K+ (B19001 bins of $100K+ ÷ all
+   households), checked against the profile's three published $100K+ bins for every state. Test build: 0 blocking;
+   NJ 53.56% (profile 18.1 + 12.5 + 23.0 = 53.6), WV 27.78% (6.3 + 6.9 + 14.5 = 27.7, rounding). Queue after tonight:
+   2 editions (thennow/dollar remainder + sixfig). Next ideas: BLS state unemployment, Jan 1 2027 minimum wages (late Dec).
+3. Saturday board moved to **Sunday** 5pm PT (Sat avg 1.9K vs Mon 10.9K / Wed 15.9K over 4 boards each). DAYS text and
+   the comment-reply tail now say Mon, Wed & Sun. Judge after 3-4 Sundays; move back if not better.
+
+**Watch Thu Dec 17:** rent scatter vs the home scatter (2.7K); Sunday Dec 20 board vs the old Saturday avg. Need 2+ more
+editions by Mon Dec 21 to keep 4 queued.
