@@ -21,6 +21,14 @@ from datetime import date, datetime
 
 UA = {"User-Agent": "PaycheckMath/1.0 (public-data charts; contact via instagram @paycheck_math)"}
 BLS_API = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+# Dec 14: v1 (no key) allows 25 requests a day PER IP ADDRESS, and GitHub's runners share addresses with everyone, so
+# strangers used up "our" 25 (Dec 10 and 13: "daily threshold... reached" on the first run of the day). With a free
+# registration key (GitHub secret BLS_KEY) the v2 API allows 500 a day for our key alone and 50 series per request.
+BLS_API_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+
+
+class BLSRateLimited(ConnectionError):
+    """BLS's daily request limit was hit: the runner treats this like a network blip (waits, retries quietly)."""
 PMMS_CSV = "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
 
 # id: (label, unit, source, max_age_days, plausible (lo, hi), max realistic one-period move as a fraction)
@@ -87,13 +95,43 @@ def _plain_get(url, tries=3, timeout=45):
 _cache = {}
 
 
+def bls_key():
+    """BLS_KEY env var (GitHub secret) or the Mac Keychain item 'paycheckmath-bls'. Never printed. '' if none."""
+    k = os.environ.get("BLS_KEY", "").strip()
+    if not k:
+        try:
+            k = subprocess.run(["security", "find-generic-password", "-s", "paycheckmath-bls", "-a", "bls", "-w"],
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            k = ""
+    return k
+
+
+def bls_request(series, start, end):
+    """One BLS timeseries request: v2 with our key when there is one, else the keyless v1. A hit daily limit raises
+    BLSRateLimited (retried quietly); any other refusal raises RuntimeError."""
+    q = {"seriesid": series, "startyear": str(start), "endyear": str(end)}
+    key = bls_key()
+    if key:
+        q["registrationkey"] = key
+    d = json.loads(_get(BLS_API_V2 if key else BLS_API, data=json.dumps(q).encode()))
+    if d.get("status") != "REQUEST_SUCCEEDED":
+        msg = " ".join(d.get("message", []))
+        if "threshold" in msg.lower():
+            raise BLSRateLimited(f"BLS API daily limit reached ({'our key' if key else 'shared keyless limit'}); will retry")
+        raise RuntimeError(f"BLS API: {d.get('status')}: {msg}")
+    return d
+
+
+def bls_batch():
+    """Series per request: 50 with a key (v2), 25 without (v1)."""
+    return 50 if bls_key() else 25
+
+
 def _load_bls():
     """One request for every BLS series (the free API allows 25 series and 10 years per request)."""
     year = date.today().year
-    body = json.dumps({"seriesid": BLS_IDS, "startyear": str(year - 9), "endyear": str(year)}).encode()
-    d = json.loads(_get(BLS_API, data=body))
-    if d.get("status") != "REQUEST_SUCCEEDED":
-        raise RuntimeError(f"BLS API: {d.get('status')}: {' '.join(d.get('message', []))}")
+    d = bls_request(BLS_IDS, year - 9, year)
     for s in d["Results"]["series"]:
         pts = []
         for p in s["data"]:
@@ -347,12 +385,10 @@ def state_weekly_pay():
         return _state_cache
     year = date.today().year
     fips = list(STATES)
-    for i in range(0, len(fips), 25):
-        ids = [STATE_WEEKLY.format(f) for f in fips[i:i + 25]]
-        body = json.dumps({"seriesid": ids, "startyear": str(year - 2), "endyear": str(year)}).encode()
-        d = json.loads(_get(BLS_API, data=body))
-        if d.get("status") != "REQUEST_SUCCEEDED":
-            raise RuntimeError(f"BLS API: {d.get('status')}: {' '.join(d.get('message', []))}")
+    n = bls_batch()
+    for i in range(0, len(fips), n):
+        ids = [STATE_WEEKLY.format(f) for f in fips[i:i + n]]
+        d = bls_request(ids, year - 2, year)
         for s in d["Results"]["series"]:
             pts, prelim = [], set()
             for p in s["data"]:

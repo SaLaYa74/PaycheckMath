@@ -35,6 +35,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           CENSUS_KEY: ${{ secrets.CENSUS_KEY }}
+          BLS_KEY: ${{ secrets.BLS_KEY }}            # Dec 14: free BLS v2 key (500/day for us alone)
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}          
