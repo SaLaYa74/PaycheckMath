@@ -1,0 +1,313 @@
+{
+ "what": "years of pay to buy a home, 2000 vs now",
+ "us": "2.7 \u2192 4.4 years",
+ "norank": false,
+ "rows": [
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 1,
+   "value": "5.0 \u2192 8.6 years (+3.6)"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 2,
+   "value": "4.2 \u2192 7.5 years (+3.4)"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 3,
+   "value": "2.7 \u2192 5.4 years (+2.7)"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 4,
+   "value": "3.8 \u2192 6.5 years (+2.7)"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 5,
+   "value": "2.9 \u2192 5.5 years (+2.6)"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 6,
+   "value": "2.4 \u2192 4.9 years (+2.5)"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 7,
+   "value": "3.5 \u2192 5.9 years (+2.5)"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 8,
+   "value": "2.7 \u2192 5.2 years (+2.5)"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 9,
+   "value": "3.0 \u2192 5.4 years (+2.4)"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 10,
+   "value": "3.1 \u2192 5.5 years (+2.4)"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 11,
+   "value": "3.4 \u2192 5.7 years (+2.3)"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 12,
+   "value": "3.6 \u2192 5.8 years (+2.3)"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 13,
+   "value": "3.6 \u2192 5.9 years (+2.3)"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 14,
+   "value": "3.1 \u2192 5.3 years (+2.2)"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 15,
+   "value": "2.4 \u2192 4.5 years (+2.1)"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 16,
+   "value": "2.4 \u2192 4.4 years (+2.0)"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 17,
+   "value": "2.5 \u2192 4.5 years (+2.0)"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 18,
+   "value": "2.6 \u2192 4.6 years (+2.0)"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 19,
+   "value": "2.4 \u2192 4.4 years (+2.0)"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 20,
+   "value": "2.2 \u2192 4.2 years (+1.9)"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 21,
+   "value": "1.9 \u2192 3.8 years (+1.9)"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 22,
+   "value": "3.0 \u2192 4.9 years (+1.9)"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 23,
+   "value": "3.4 \u2192 5.3 years (+1.9)"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 24,
+   "value": "2.4 \u2192 4.2 years (+1.9)"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 25,
+   "value": "2.5 \u2192 4.3 years (+1.7)"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 26,
+   "value": "2.6 \u2192 4.2 years (+1.7)"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 27,
+   "value": "2.1 \u2192 3.7 years (+1.6)"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 28,
+   "value": "2.0 \u2192 3.5 years (+1.5)"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 29,
+   "value": "2.7 \u2192 4.2 years (+1.5)"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 30,
+   "value": "2.5 \u2192 3.9 years (+1.4)"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 31,
+   "value": "2.7 \u2192 4.1 years (+1.4)"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 32,
+   "value": "2.8 \u2192 4.2 years (+1.4)"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 33,
+   "value": "2.2 \u2192 3.6 years (+1.4)"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 34,
+   "value": "2.0 \u2192 3.4 years (+1.4)"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 35,
+   "value": "2.1 \u2192 3.5 years (+1.4)"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 36,
+   "value": "2.7 \u2192 4.0 years (+1.4)"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 37,
+   "value": "2.5 \u2192 3.8 years (+1.3)"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 38,
+   "value": "2.3 \u2192 3.6 years (+1.3)"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 39,
+   "value": "2.4 \u2192 3.6 years (+1.3)"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 40,
+   "value": "3.0 \u2192 4.2 years (+1.3)"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 41,
+   "value": "2.0 \u2192 3.2 years (+1.3)"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 42,
+   "value": "2.4 \u2192 3.6 years (+1.2)"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 43,
+   "value": "2.2 \u2192 3.4 years (+1.2)"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 44,
+   "value": "2.2 \u2192 3.4 years (+1.2)"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 45,
+   "value": "2.1 \u2192 3.2 years (+1.2)"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 46,
+   "value": "2.4 \u2192 3.6 years (+1.2)"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 47,
+   "value": "2.5 \u2192 3.6 years (+1.1)"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 48,
+   "value": "2.1 \u2192 3.1 years (+1.0)"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 49,
+   "value": "2.5 \u2192 3.4 years (+0.9)"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 50,
+   "value": "2.7 \u2192 3.4 years (+0.7)"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 51,
+   "value": "2.2 \u2192 2.9 years (+0.7)"
+  }
+ ]
+}

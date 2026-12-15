@@ -1,0 +1,1995 @@
+{
+  "subject": "find_thennow",
+  "counts": {
+    "pass": 397,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 home: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY home: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 home: detailed and profile tables agree",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 home: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 home: U.S. value between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "home: same ACS year",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 income: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY income: value plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 income: detailed and profile tables agree",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 income: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 income: U.S. value between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "income: same ACS year",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: bracket tables have the expected 24 value / 16 income brackets",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alabama values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alabama home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alabama home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alabama household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alabama household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alaska values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alaska home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alaska home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alaska household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Alaska household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arizona values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arizona home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arizona home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arizona household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arizona household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arkansas values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arkansas home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arkansas home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arkansas household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Arkansas household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: California values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: California home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: California home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: California household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: California household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Colorado values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Colorado home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Colorado home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Colorado household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Colorado household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Connecticut values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Connecticut home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Connecticut home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Connecticut household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Connecticut household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Delaware values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Delaware home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Delaware home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Delaware household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Delaware household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: D.C. values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: D.C. home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: D.C. home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: D.C. household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: D.C. household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Florida values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Florida home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Florida home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Florida household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Florida household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Georgia values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Georgia home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Georgia home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Georgia household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Georgia household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Hawaii values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Hawaii home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Hawaii home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Hawaii household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Hawaii household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Idaho values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Idaho home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Idaho home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Idaho household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Idaho household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Illinois values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Illinois home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Illinois home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Illinois household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Illinois household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Indiana values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Indiana home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Indiana home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Indiana household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Indiana household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Iowa values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Iowa home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Iowa home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Iowa household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Iowa household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kansas values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kansas home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kansas home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kansas household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kansas household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kentucky values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kentucky home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kentucky home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kentucky household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Kentucky household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Louisiana values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Louisiana home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Louisiana home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Louisiana household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Louisiana household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maine values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maine home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maine home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maine household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maine household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maryland values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maryland home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maryland home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maryland household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Maryland household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Massachusetts values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Massachusetts home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Massachusetts home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Massachusetts household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Massachusetts household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Michigan values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Michigan home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Michigan home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Michigan household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Michigan household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Minnesota values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Minnesota home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Minnesota home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Minnesota household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Minnesota household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Mississippi values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Mississippi home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Mississippi home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Mississippi household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Mississippi household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Missouri values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Missouri home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Missouri home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Missouri household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Missouri household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Montana values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Montana home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Montana home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Montana household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Montana household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nebraska values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nebraska home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nebraska home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nebraska household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nebraska household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nevada values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nevada home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nevada home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nevada household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Nevada household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Hampshire values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Hampshire home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Hampshire home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Hampshire household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Hampshire household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Jersey values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Jersey home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Jersey home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Jersey household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Jersey household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Mexico values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Mexico home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Mexico home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Mexico household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New Mexico household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New York values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New York home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New York home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New York household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: New York household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Carolina values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Carolina home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Carolina home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Carolina household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Carolina household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Dakota values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Dakota home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Dakota home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Dakota household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: North Dakota household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Ohio values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Ohio home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Ohio home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Ohio household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Ohio household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oklahoma values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oklahoma home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oklahoma home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oklahoma household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oklahoma household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oregon values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oregon home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oregon home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oregon household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Oregon household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Pennsylvania values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Pennsylvania home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Pennsylvania home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Pennsylvania household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Pennsylvania household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Rhode Island values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Rhode Island home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Rhode Island home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Rhode Island household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Rhode Island household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Carolina values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Carolina home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Carolina home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Carolina household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Carolina household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Dakota values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Dakota home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Dakota home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Dakota household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: South Dakota household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Tennessee values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Tennessee home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Tennessee home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Tennessee household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Tennessee household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Texas values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Texas home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Texas home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Texas household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Texas household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Utah values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Utah home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Utah home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Utah household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Utah household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Vermont values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Vermont home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Vermont home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Vermont household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Vermont household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Virginia values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Virginia home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Virginia home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Virginia household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Virginia household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Washington values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Washington home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Washington home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Washington household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Washington household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: West Virginia values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: West Virginia home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: West Virginia home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: West Virginia household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: West Virginia household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wisconsin values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wisconsin home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wisconsin home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wisconsin household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wisconsin household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wyoming values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wyoming home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wyoming home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wyoming household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: Wyoming household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: U.S. values plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: U.S. home value median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: U.S. home value median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: U.S. household income median sits in its own distribution's middle bracket",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: U.S. household income median matches its brackets within 3%",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "2000: U.S. totals",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "then vs now: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "then vs now: ratios plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_thennow_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
