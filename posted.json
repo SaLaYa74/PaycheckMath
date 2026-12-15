@@ -349,6 +349,16 @@
     "scheduled": "12:00",
     "trial": false
   },
+  "2026-11-reel-groceries": {
+    "images": 1,
+    "job": "monthly_tue",
+    "media": "reel",
+    "media_id": "17916876639604390",
+    "permalink": "https://www.instagram.com/reel/Dg-1p1IhOKv/",
+    "posted_at": "2026-12-15T20:01:37+00:00",
+    "scheduled": "12:00",
+    "trial": false
+  },
   "2026-11-reel-pay_vs_prices": {
     "images": 1,
     "job": "monthly_fri",
