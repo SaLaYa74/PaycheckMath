@@ -1,0 +1,313 @@
+{
+ "what": "what $100 really buys",
+ "us": "$100.00",
+ "norank": false,
+ "rows": [
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 1,
+   "value": "$116.18"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 2,
+   "value": "$114.63"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 3,
+   "value": "$114.45"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 4,
+   "value": "$113.94"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 5,
+   "value": "$113.64"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 6,
+   "value": "$111.59"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 7,
+   "value": "$111.27"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 8,
+   "value": "$110.15"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 9,
+   "value": "$109.83"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 10,
+   "value": "$109.75"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 11,
+   "value": "$109.56"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 12,
+   "value": "$109.35"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 13,
+   "value": "$108.73"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 14,
+   "value": "$108.60"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 15,
+   "value": "$108.46"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 16,
+   "value": "$108.40"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 17,
+   "value": "$108.12"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 18,
+   "value": "$107.37"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 19,
+   "value": "$106.92"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 20,
+   "value": "$106.82"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 21,
+   "value": "$106.60"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 22,
+   "value": "$105.19"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 23,
+   "value": "$104.81"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 24,
+   "value": "$103.36"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 25,
+   "value": "$103.29"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 26,
+   "value": "$102.97"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 27,
+   "value": "$102.63"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 28,
+   "value": "$102.34"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 29,
+   "value": "$102.04"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 30,
+   "value": "$101.76"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 31,
+   "value": "$100.70"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 32,
+   "value": "$100.39"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 33,
+   "value": "$100.27"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 34,
+   "value": "$98.69"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 35,
+   "value": "$98.54"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 36,
+   "value": "$98.28"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 37,
+   "value": "$98.07"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 38,
+   "value": "$97.97"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 39,
+   "value": "$96.57"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 40,
+   "value": "$96.17"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 41,
+   "value": "$96.11"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 42,
+   "value": "$96.10"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 43,
+   "value": "$95.80"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 44,
+   "value": "$94.97"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 45,
+   "value": "$93.69"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 46,
+   "value": "$92.23"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 47,
+   "value": "$92.06"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 48,
+   "value": "$91.88"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 49,
+   "value": "$91.06"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 50,
+   "value": "$90.98"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 51,
+   "value": "$89.81"
+  }
+ ]
+}

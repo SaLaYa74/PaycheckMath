@@ -1,0 +1,865 @@
+{
+  "subject": "find_dollar",
+  "counts": {
+    "pass": 171,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "bea rpp: U.S. = 100 and a national deflator (2025)",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AL in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AL price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AL deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AK in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AK price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AK deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AZ in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AZ price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AZ deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AR in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AR price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: AR deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CO in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CO price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CO deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CT in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CT price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: CT deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: DE in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: DE price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: DE deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: DC in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: DC price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: DC deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: FL in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: FL price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: FL deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: GA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: GA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: GA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: HI in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: HI price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: HI deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ID in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ID price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ID deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IL in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IL price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IL deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IN in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IN price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IN deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: IA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: KS in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: KS price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: KS deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: KY in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: KY price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: KY deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: LA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: LA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: LA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ME in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ME price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ME deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MD in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MD price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MD deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MI in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MI price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MI deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MN in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MN price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MN deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MS in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MS price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MS deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MO in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MO price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MO deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MT in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MT price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: MT deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NE in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NE price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NE deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NV in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NV price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NV deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NH in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NH price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NH deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NJ in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NJ price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NJ deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NM in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NM price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NM deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NY in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NY price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NY deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NC in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NC price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: NC deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ND in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ND price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: ND deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OH in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OH price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OH deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OK in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OK price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OK deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OR in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OR price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: OR deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: PA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: PA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: PA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: RI in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: RI price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: RI deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: SC in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: SC price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: SC deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: SD in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: SD price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: SD deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: TN in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: TN price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: TN deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: TX in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: TX price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: TX deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: UT in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: UT price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: UT deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: VT in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: VT price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: VT deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: VA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: VA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: VA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WA in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WA price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WA deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WV in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WV price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WV deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WI in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WI price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WI deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WY in both tables",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WY price level plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: WY deflator = price level x U.S. deflator",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "bea rpp: 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_dollar_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
