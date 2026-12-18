@@ -1,0 +1,313 @@
+{
+ "what": "worker pay vs rent",
+ "us": "$49.0K pay, $1,557/mo rent",
+ "norank": true,
+ "rows": [
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 1,
+   "value": "$50.2K typical worker pay, $1,071/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 2,
+   "value": "$41.4K typical worker pay, $921/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 3,
+   "value": "$45.9K typical worker pay, $1,026/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 4,
+   "value": "$46.6K typical worker pay, $1,089/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 5,
+   "value": "$46.2K typical worker pay, $1,087/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 6,
+   "value": "$49.4K typical worker pay, $1,219/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 7,
+   "value": "$46.2K typical worker pay, $1,155/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 8,
+   "value": "$45.7K typical worker pay, $1,142/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 9,
+   "value": "$47.3K typical worker pay, $1,194/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 10,
+   "value": "$42.3K typical worker pay, $1,072/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 11,
+   "value": "$44.6K typical worker pay, $1,134/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 12,
+   "value": "$41.5K typical worker pay, $1,055/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 13,
+   "value": "$81.3K typical worker pay, $2,075/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 14,
+   "value": "$52.4K typical worker pay, $1,357/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 15,
+   "value": "$45.3K typical worker pay, $1,187/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 16,
+   "value": "$41.8K typical worker pay, $1,105/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 17,
+   "value": "$50.4K typical worker pay, $1,338/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 18,
+   "value": "$49.8K typical worker pay, $1,329/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 19,
+   "value": "$41.5K typical worker pay, $1,107/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 20,
+   "value": "$45.6K typical worker pay, $1,220/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 21,
+   "value": "$41.9K typical worker pay, $1,121/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 22,
+   "value": "$49.3K typical worker pay, $1,329/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 23,
+   "value": "$38.3K typical worker pay, $1,033/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 24,
+   "value": "$41.0K typical worker pay, $1,145/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 25,
+   "value": "$50.7K typical worker pay, $1,419/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 26,
+   "value": "$42.6K typical worker pay, $1,208/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 27,
+   "value": "$50.2K typical worker pay, $1,500/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 28,
+   "value": "$51.1K typical worker pay, $1,531/mo typical rent: Paycheck goes far"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 29,
+   "value": "$45.0K typical worker pay, $1,356/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 30,
+   "value": "$60.3K typical worker pay, $1,822/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 31,
+   "value": "$55.2K typical worker pay, $1,679/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 32,
+   "value": "$46.1K typical worker pay, $1,412/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 33,
+   "value": "$55.8K typical worker pay, $1,742/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 34,
+   "value": "$51.4K typical worker pay, $1,614/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 35,
+   "value": "$54.1K typical worker pay, $1,734/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 36,
+   "value": "$58.4K typical worker pay, $1,873/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 37,
+   "value": "$60.4K typical worker pay, $1,962/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 38,
+   "value": "$50.0K typical worker pay, $1,629/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 39,
+   "value": "$56.2K typical worker pay, $1,839/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 40,
+   "value": "$46.3K typical worker pay, $1,515/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 41,
+   "value": "$52.0K typical worker pay, $1,704/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 42,
+   "value": "$42.5K typical worker pay, $1,395/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 43,
+   "value": "$56.2K typical worker pay, $1,885/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 44,
+   "value": "$43.4K typical worker pay, $1,462/mo typical rent: Cheap, pays less"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 45,
+   "value": "$46.7K typical worker pay, $1,575/mo typical rent: The squeeze"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 46,
+   "value": "$46.8K typical worker pay, $1,646/mo typical rent: The squeeze"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 47,
+   "value": "$47.5K typical worker pay, $1,698/mo typical rent: The squeeze"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 48,
+   "value": "$46.1K typical worker pay, $1,692/mo typical rent: The squeeze"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 49,
+   "value": "$51.3K typical worker pay, $2,009/mo typical rent: Pays more, costs more"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 50,
+   "value": "$45.5K typical worker pay, $1,866/mo typical rent: The squeeze"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 51,
+   "value": "$51.5K typical worker pay, $2,160/mo typical rent: Pays more, costs more"
+  }
+ ]
+}
