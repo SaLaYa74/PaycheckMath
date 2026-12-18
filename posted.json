@@ -539,6 +539,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "acs2025-reel-scatter_rent": {
+    "images": 1,
+    "job": "scatter_thu",
+    "media": "reel",
+    "media_id": "18664230952048268",
+    "permalink": "https://www.instagram.com/reel/DhEhqOFBqVI/",
+    "posted_at": "2026-12-18T01:02:14+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "bea2025-reel-find_dollar": {
     "images": 1,
     "job": "find_state_wed",
