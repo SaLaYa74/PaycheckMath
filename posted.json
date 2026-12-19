@@ -359,6 +359,16 @@
     "scheduled": "12:00",
     "trial": false
   },
+  "2026-11-reel-minutes": {
+    "images": 1,
+    "job": "monthly_fri",
+    "media": "reel",
+    "media_id": "18120350423030146",
+    "permalink": "https://www.instagram.com/reel/DhG_fP0N4HR/",
+    "posted_at": "2026-12-19T00:01:27+00:00",
+    "scheduled": "16:00",
+    "trial": false
+  },
   "2026-11-reel-pay_vs_prices": {
     "images": 1,
     "job": "monthly_fri",
