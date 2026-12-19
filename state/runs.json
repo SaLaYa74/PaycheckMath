@@ -688,5 +688,10 @@
     "at": "2026-12-18T06:00-08:00",
     "detail": "No fresh jobs report ahead of CPI right now.",
     "status": "skipped"
+  },
+  "2026-12-19:release": {
+    "at": "2026-12-19T06:00-08:00",
+    "detail": "No fresh jobs report ahead of CPI right now.",
+    "status": "skipped"
   }
 }
