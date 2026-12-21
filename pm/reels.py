@@ -1,5 +1,6 @@
 """Paycheck Math Reels. Every number comes from pm.data and passes its checks first."""
 import os
+import urllib.error
 from datetime import date
 
 from . import checks as C
@@ -461,11 +462,19 @@ def reel_find_state(out_dir, posted=None):
     if key in (posted or {}):
         # Jarvis Nov 2: the first Find Your State Reel reached 1,026 (other Reels ~30-120), so the slot no longer idles
         # between BLS releases. Nov 8: the rent edition hit 15,830 views; it now runs Wed + Sat, one Census edition each.
+        outage = None
         for edition in EDITIONS:
             try:
                 return edition(out_dir, posted)
             except NoContent:
                 continue
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                # Dec 21: EIA answered 403, which stopped the ready edition behind it. A site being down only skips its
+                # own edition; failed data checks (DataError) still stop the slot.
+                print(f"{edition.__name__}: source down ({e}); trying the next edition")
+                outage = e
+        if outage:
+            raise outage                      # nothing else to post: retry later instead of "every edition is posted"
         raise NoContent("Every Find Your State edition is posted; waiting for new BLS state pay or a new ACS year.")
     prelim = any(month in D.state_weekly_pay()[r["fips"]]["prelim"] for r in rows)
     items = []
