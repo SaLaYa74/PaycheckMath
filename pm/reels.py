@@ -554,7 +554,8 @@ def _find_rent(out_dir, posted=None):
 CTA = "Comment your state · we'll reply with its rank"
 COMMENT = "💬 Comment your state and we'll reply with its rank! Higher or lower than you expected?"
 # The teaser each edition gets in the caption of the one before it. Series order = EDITIONS (SERIES is set below it).
-DAYS = "Monday, Wednesday and Sunday"   # Dec 14: Saturday board moved to Sunday
+DAYS = "Monday and Wednesday"   # Dec 21: Sunday's board became a second weekly scatter
+SCATTER_DAYS = "Thursday and Sunday"
 NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home?",
            "reel_find_income": "which state has the highest household income?",
            "reel_find_years": "where a home costs the most years of pay.",
@@ -572,24 +573,35 @@ NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home
            # Dec 7: then vs now (years of pay for a home, 2000 vs today) goes between rentwage and dollar
            "reel_find_thennow": "what a home cost in years of pay in 2000 vs. today.",
            "reel_find_dollar": "what $100 is really worth in every state.",
-           "reel_find_sixfig": "how many households make six figures in every state."}
+           "reel_find_sixfig": "how many households make six figures in every state.",
+           "reel_find_commute": "how long the average commute is in every state.",
+           "reel_find_paidoff": "where the most homes have no mortgage.",
+           "reel_find_minwage": "every state's minimum wage on January 1.",
+           "reel_find_under25": "how many households live on under $25K a year."}
 
 
 def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, source, flip, caption_head, us_line,
-                 method, share, tags, seed, what="", us_val="", board_fmt=None, top_label="Highest", bottom_label="Lowest"):
+                 method, share, tags, seed, what="", us_val="", board_fmt=None, top_label="Highest", bottom_label="Lowest", tied_low=""):
     """rows: [(fips, value)] sorted high → low. Top 10 colored red (flip) or green, bottom 10 the other way.
-    what/us_val feed the comment replies (pm/comments.py): '#3 of 51 for <what>, at $X. U.S.: <us_val>'."""
-    save_ranks(out_dir, what or hook_line, us_val, [(f, fmt(v)) for f, v in rows])
+    what/us_val feed the comment replies (pm/comments.py): '#3 of 51 for <what>, at $X. U.S.: <us_val>'.
+    tied_low (Dec 21): many states share the lowest value (minimum wage): ties share a rank, replies give the state's value
+    instead of a rank, and this line replaces the bottom three in the caption."""
+    ask = "rate" if tied_low else "rank"
+    save_ranks(out_dir, what or hook_line, us_val, [(f, fmt(v)) for f, v in rows], norank=bool(tied_low))
     hi, lo = (UP_RED, DOWN_GREEN) if flip else (DOWN_GREEN, UP_RED)
     items = [{"label": D.STATES[f][0], "value_label": (board_fmt or fmt)(v), "note": note(f, v) if note else "",
               "color": hi if k < 10 else (lo if k >= len(rows) - 10 else "#1F2937")} for k, (f, v) in enumerate(rows)]
+    if tied_low:
+        for it, (f, v) in zip(items, rows):
+            it["rank"] = 1 + sum(x > v for _, x in rows)
+            it["color"] = lo if v == rows[-1][1] else hi if it["rank"] <= 10 else "#1F2937"
     mp4, cover = make_reel(out_dir, name, ("Find your state", hook_line), lambda p: L.board(
-        "Find Your {hl}", "State", sub, items, source, p=p, hl_color=UP_RED if flip else BLUE, flip=flip, cta=CTA),
+        "Find Your {hl}", "State", sub, items, source, p=p, hl_color=UP_RED if flip else BLUE, flip=flip, cta=CTA.replace("rank", ask)),
         "Find your state", seed, hold=7.0)
     medal = ["🥇", "🥈", "🥉", "4.", "5."]
     top = "\n".join(f"{medal[k]} {D.STATES[f][0]}: {fmt(v)}" for k, (f, v) in enumerate(rows[:5]))
-    bottom = "\n".join(f"{len(rows) - 2 + k}. {D.STATES[f][0]}: {fmt(v)}" for k, (f, v) in enumerate(rows[-3:]))
-    caption = f"{caption_head}\n\n{top_label}:\n{top}\n\n{bottom_label}:\n{bottom}\n\n{us_line}\n\n{COMMENT}"
+    bottom = "\n".join(f"{len(rows) - 2 + k}. {D.STATES[f][0]}: {fmt(v)}" for k, (f, v) in enumerate(rows[-3:])) if not tied_low else tied_low
+    caption = f"{caption_head}\n\n{top_label}:\n{top}\n\n{bottom_label}:\n{bottom}\n\n{us_line}\n\n{COMMENT.replace('rank', ask)}"
     # Jarvis Nov 9: series cliffhanger (conversion test): name the next edition so there's a reason to follow.
     nxt = SERIES[SERIES.index(name) + 1] if name in SERIES[:-1] else None
     follow = (f"👀 Next in the series: {NEXT_UP[nxt]} New state ranking every {DAYS}. Follow so you don't miss it."
@@ -932,6 +944,92 @@ def _find_thennow(out_dir, posted=None):
         bottom_label="Smallest jumps")
 
 
+def _find_commute(out_dir, posted=None):
+    """Dec 21 (Jarvis): average one-way commute, every state (pm/data.py commute: recomputed and matched to the profile)."""
+    rep = C.Report("find_commute")
+    year = D.acs_year()
+    if year and f"acs{year}-reel-find_commute" in (posted or {}):
+        raise NoContent(f"find_commute already posted for ACS {year}")
+    year, v, us = D.commute(rep)
+    if not v or not rep.ok:
+        raise DataError("Commute checks failed: " + "; ".join(i["detail"] for i in rep.blocked)[:300])
+    rows = sorted(v.items(), key=lambda kv: -kv[1])
+    hrs = lambda m: m * 2 * 250 / 60
+    top = D.STATES[rows[0][0]][0].rstrip(".")
+    return _state_board(
+        out_dir, rep, f"acs{year}-reel-find_commute", "reel_find_commute", "how long your commute really is", rows,
+        lambda x: f"{x:.1f} min", None,
+        f"Average one-way commute to work · {year}", f"Census ACS {year}", True,
+        f"How long the average commute is in every state ({year}) 🚗",
+        f"U.S.: {us:.1f} minutes each way. Both ways, 250 workdays a year, that's about {hrs(us):,.0f} hours a year getting to and from work.",
+        ACS_SRC.format(year) + " Mean travel time to work, one way, workers 16 and over who don't work from home. "
+        "Hours a year = minutes × 2 × 250 workdays ÷ 60.",
+        f"Send this to someone stuck in traffic in {top}.", "#commute #work", f"commute-{year}",
+        what="the longest average commute", us_val=f"{us:.1f} min", top_label="Longest", bottom_label="Shortest")
+
+
+def _find_paidoff(out_dir, posted=None):
+    """Dec 21 (Jarvis): share of owned homes with no mortgage, every state (matches the profile table)."""
+    rep, year, v, us = _share_edition("find_paidoff", "paidoff", posted)
+    rows = sorted(v.items(), key=lambda kv: -kv[1])
+    return _state_board(
+        out_dir, rep, f"acs{year}-reel-find_paidoff", "reel_find_paidoff", "homes with no mortgage", rows,
+        lambda x: f"{x:.1f}%", None, f"Share of owned homes with no mortgage · {year}", f"Census ACS {year}", False,
+        f"Share of homeowners with NO mortgage, by state ({year}) 🏠🔑",
+        f"U.S.: {us:.1f}% of owner-occupied homes have no mortgage.",
+        ACS_SRC.format(year) + " Mortgage status: owner-occupied homes without a mortgage ÷ all owner-occupied homes. "
+        "Matches the Census data profile for every state.",
+        "Send this to someone counting down their last payments.", "#mortgage #homeowner", f"paidoff-{year}",
+        what="the share of owned homes with no mortgage", us_val=f"{us:.1f}%")
+
+
+def _find_minwage(out_dir, posted=None):
+    """Dec 21 (Jarvis): every state's minimum wage on Jan 1, 2027 (pm/data.py minimum_wage_2027). Posts Dec 28 - Jan 31."""
+    key = "minwage2027-reel-find_minwage"
+    if key in (posted or {}):
+        raise NoContent("2027 minimum wage board already posted")
+    if not date(2026, 12, 28) <= date.today() <= date(2027, 1, 31):
+        raise NoContent("The 2027 minimum wage board runs Dec 28 - Jan 31")
+    rep = C.Report("find_minwage")
+    w = D.minimum_wage_2027(rep)
+    if not rep.ok:
+        raise DataError("Minimum wage checks failed: " + "; ".join(i["detail"] for i in rep.blocked)[:300])
+    rows = sorted(((f, n) for f, (_, n) in w.items()), key=lambda kv: (-kv[1], D.STATES[kv[0]][0]))
+    up = [f for f, (o, _) in w.items() if o]
+    big = max(up, key=lambda f: w[f][1] - w[f][0])
+    fed = sum(1 for _, n in w.values() if n == 7.25)
+    post = _state_board(
+        out_dir, rep, key, "reel_find_minwage", f"{len(up)} states get a raise January 1", rows, lambda x: f"${x:,.2f}",
+        lambda f, x: f"+${x - w[f][0]:.2f}" if w[f][0] else "", "Minimum wage on January 1, 2027 · + = raise that day",
+        "State rates via GTM, Nextep", False,
+        f"The minimum wage goes up in {len(up)} states on January 1, 2027 💵",
+        f"Biggest raise: {D.STATES[big][0]}, +${w[big][1] - w[big][0]:.2f} to ${w[big][1]:.2f}. New York City, Long Island and Westchester are $17.00; some other cities are higher too.",
+        "state minimum wage rates in effect January 1, 2027, as listed by GTM Payroll Services and Nextep (both lists must "
+        "match for every state). General statewide rate; small-employer, tipped and local rates can differ. Alaska goes to "
+        "$15.00 on July 1, 2027.",
+        "Send this to someone getting a raise.", "#minimumwage #payraise", "minwage-2027",
+        what="the state minimum wage on January 1, 2027", us_val="$7.25 federal minimum",
+        tied_low=f"{fed} states tied at the federal $7.25")
+    # these rates come from payroll firms' lists, not the usual government releases
+    post.caption = post.caption.replace("Data: official U.S. government & Freddie Mac releases. For information", "For information")
+    return post
+
+
+def _find_under25(out_dir, posted=None):
+    """Dec 21 (Jarvis): share of households living on under $25K a year, every state (matches the profile's three bins)."""
+    rep, year, v, us = _share_edition("find_under25", "under25", posted)
+    rows = sorted(v.items(), key=lambda kv: -kv[1])
+    return _state_board(
+        out_dir, rep, f"acs{year}-reel-find_under25", "reel_find_under25", "households living on under $25K", rows,
+        lambda x: f"{x:.1f}%", None, f"Share of households making under $25K a year · {year}", f"Census ACS {year}", True,
+        f"How many households live on less than $25,000 a year, by state ({year})",
+        f"U.S.: {us:.1f}% of households (income before taxes, everyone in the home combined, retirees included).",
+        ACS_SRC.format(year) + " Household income in the past 12 months: households under $25,000 ÷ all households. "
+        "Matches the Census data profile for every state.",
+        "Send this to someone who'd be surprised by their state.", "#income #budget", f"under25-{year}",
+        what="the share of households making under $25K", us_val=f"{us:.1f}%")
+
+
 # Nov 16: years moved up to keep the promise in Sat Nov 14's caption ("Next: where a home costs the most years of
 # pay"); earnings added at the end. The "Next in the series" teaser follows this order.
 # Nov 24 roundtable (owner: "Apply all"): "your money" topics win (paycheck 49.5K, home salary 29K, rent 28K, years
@@ -940,7 +1038,8 @@ def _find_thennow(out_dir, posted=None):
 # person (the most abstract) goes last.
 EDITIONS = [_find_rent, _find_home, _find_income, _find_years, _find_owncost, _find_burden, _find_proptax,
             _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_thennow, _find_dollar,
-            _find_sixfig]   # Dec 14 (Jarvis): six-figure households queued after dollar
+            _find_sixfig,   # Dec 14 (Jarvis): six-figure households queued after dollar
+            _find_commute, _find_paidoff, _find_minwage, _find_under25]   # Dec 21 (Jarvis): Dec 23, 28, 30, Jan 4
 SERIES = ["reel" + f.__name__ for f in EDITIONS]
 assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition after the first needs a NEXT_UP teaser"
 
@@ -1198,7 +1297,110 @@ def _scatter_rent(out_dir, posted=None):
     return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
 
 
-SCATTER_EDITIONS = [_scatter_home, _scatter_rent]   # Dec 14: rent scatter queued for Thu Dec 17
+def _state_scatter(out_dir, posted, name, load, labels, fmts, axes, text, seed_hook, flip_y=True, explain=None, r=24):
+    """Dec 21 (Jarvis): shared builder for the newer pay-vs-cost scatters. load() -> (rep, year, x vals, us_x, y vals, us_y);
+    top-right = x above the U.S. figure AND y at or below it. Counts, corners and caption lists all come from the data."""
+    rep, year, xv, us_x, yv, us_y = load()
+    both = [f for f in D.STATES if f in xv and f in yv]
+    rep.require(len(both) == 51, f"{name}: all 50 states + DC have both numbers", f"{len(both)}")
+    corner = lambda f: (("far" if yv[f] <= us_y else "costly") if xv[f] >= us_x else ("cheap" if yv[f] <= us_y else "squeeze"))
+    q = {f: corner(f) for f in both}
+    groups = {k: sorted((f for f in both if q[f] == k), key=lambda f: D.STATES[f][0]) for k in QUAD}
+    n = len(groups["far"])
+    rep.require(sum(map(len, groups.values())) == 51, f"{name}: every state in exactly one corner", "")
+    rep.require(2 <= n <= 25, f"{name}: a sensible number of winning states", f"{n}")
+    if not rep.ok:
+        raise DataError("Scatter checks failed: " + "; ".join(i["detail"] for i in rep.blocked))
+    fx, fy = fmts
+    st = lambda f: D.STATES[f][0]
+    save_ranks(out_dir, text["what"], f"{fx(us_x)} {text['x']}, {fy(us_y)} {text['y']}",
+               [(f, f"{fx(xv[f])} {text['x']}, {fy(yv[f])} {text['y']}: {labels[q[f]]}")
+                for f in sorted(both, key=lambda f: -xv[f] / yv[f])], norank=True)
+    pts = [{"x": xv[f] / axes["xdiv"], "y": yv[f], "abbr": D.STATES[f][1], "color": QUAD[q[f]][1]} for f in both]
+    title = ("Only {hl} States " if n <= 8 else "{hl} States ") + text["title"]
+    mp4, cover = make_reel(out_dir, f"reel_{name}", ("Find your state", seed_hook), lambda p: L.scatter(
+        title, str(n), f"{text['sub']} · every state ({year})", pts, axes["xlab"], axes["ylab"], f"Census ACS {year}",
+        (us_x / axes["xdiv"], us_y), tuple(labels[k] for k in ("far", "cheap", "costly", "squeeze")), p=p, flip_y=flip_y,
+        xfmt=lambda v: f"${v:g}K", yfmt=axes["yfmt"], r=r, cta=SCATTER_CTA,
+        note=f"Dashed lines = U.S.: {fx(us_x)} {text['x']}, {fy(us_y)} {text['y']}", hl_color=QUAD["far"][1]),
+        "Find your state", f"{name}-{year}", hold=8.0)
+    lines = [f"{QUAD[k][2]} {labels[k]}{(explain or {}).get(k, '')}: " + ", ".join(st(f) for f in groups[k]) + "\n"
+             for k in ("far", "squeeze", "costly", "cheap") if groups[k]]
+    caption = "\n".join([
+        f"{'Only ' if n <= 8 else ''}{n} states {text['claim']}: {', '.join(st(f) for f in groups['far'])} {text['emoji']}", "",
+        *lines, f"U.S.: {fx(us_x)} {text['x']}, {fy(us_y)} {text['y']} ({year}).", "",
+        f"💬 Comment your state and we'll reply with its numbers. {text['ask']} 👇", f"📤 {text['share']}",
+        f"🔁 A new state chart every {SCATTER_DAYS}. Follow so you don't miss yours.", "",
+        "Source: " + ACS_SRC.format(year) + " " + text["method"] + " Dashed lines = the U.S. figures.",
+        DISCLAIMER, "👉 Follow @paycheck_math", text["tags"] + " " + TAGS])
+    return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
+
+
+_K0, _K1 = (lambda v: f"${v / 1e3:,.0f}K"), (lambda v: f"${v / 1e3:,.1f}K")
+PAY_LABELS = {k: v[0] for k, v in QUAD.items()}
+
+
+def _scatter_owncost(out_dir, posted=None):
+    def load():
+        rep, year, got = _acs_edition("scatter_owncost", posted, ["income", "owncost"])
+        return (rep, year, *got["income"], *got["owncost"])
+    return _state_scatter(
+        out_dir, posted, "scatter_owncost", load, PAY_LABELS, (_K0, lambda v: f"${v:,.0f}/mo"),
+        {"xdiv": 1e3, "xlab": "Typical household income →", "ylab": "Monthly cost with a mortgage (cheaper = higher) →",
+         "yfmt": lambda v: f"${v:,.0f}"},
+        {"what": "income vs the monthly cost of owning", "x": "income", "y": "with a mortgage",
+         "title": "Earn More\nAND Own for Less", "sub": "Typical income vs monthly cost of owning",
+         "claim": "have above-typical income AND below-typical monthly costs for homeowners with a mortgage", "emoji": "🏠💵",
+         "ask": "Is your house payment above or below this?", "share": "Send this to the friend who's house hunting.",
+         "method": "Median household income (before taxes) and median monthly owner costs for homes with a mortgage (mortgage, "
+                   "property tax, insurance, utilities, fees). Every value matches the Census data profile.",
+         "tags": "#mortgage #homebuying"}, "Where owning a home costs less", r=22,
+        explain={"far": " (income above, costs below)", "squeeze": " (income below, costs above)"})
+
+
+def _scatter_commute(out_dir, posted=None):
+    def load():
+        rep, year, got = _acs_edition("scatter_commute", posted, ["earnings"])
+        y2, mins, us = D.commute(rep)
+        rep.require(y2 == year, "commute and pay: same ACS year", f"{y2} vs {year}")
+        return (rep, year, *got["earnings"], mins, us)
+    return _state_scatter(
+        out_dir, posted, "scatter_commute", load,
+        {"far": "Best of both", "cheap": "Quick trip", "costly": "Paid for the trip", "squeeze": "Worst of both"}, (_K1, lambda v: f"{v:.1f} min"),
+        {"xdiv": 1e3, "xlab": "Typical yearly pay per worker →", "ylab": "One-way commute (shorter = higher) →",
+         "yfmt": lambda v: f"{v:g} min"},
+        {"what": "pay vs commute", "x": "typical worker pay", "y": "average commute",
+         "title": "Pay More\nAND Commute Less", "sub": "Typical worker pay vs one-way commute",
+         "claim": "pay workers more than the U.S. typical AND have a shorter-than-average commute", "emoji": "🚗💵",
+         "ask": "How long is yours?", "share": "Send this to the coworker with the worst commute.",
+         "method": "Median earnings for workers (everyone 16+ with earnings, full- and part-time, before taxes) and mean one-way "
+                   "travel time to work (people who don't work from home). Every value matches the Census data profile.",
+         "tags": "#commute #salary"}, "More pay, shorter commute",
+        explain={"far": " (more pay, shorter commute)", "cheap": " (less pay, shorter commute)",
+                 "costly": " (more pay, longer commute)", "squeeze": " (less pay, longer commute)"})
+
+
+def _scatter_proptax(out_dir, posted=None):
+    def load():
+        rep, year, got = _acs_edition("scatter_proptax", posted, ["income", "proptax"])
+        return (rep, year, *got["income"], *got["proptax"])
+    return _state_scatter(
+        out_dir, posted, "scatter_proptax", load,
+        {"far": "Earn more, lower bill", "cheap": "Earn less, lower bill", "costly": "Earn more, higher bill",
+         "squeeze": "Earn less, higher bill"}, (_K0, lambda v: f"${v:,.0f}/yr"),
+        {"xdiv": 1e3, "xlab": "Typical household income →", "ylab": "Typical property tax bill (cheaper = higher) →",
+         "yfmt": lambda v: f"${v / 1e3:g}K"},
+        {"what": "income vs property tax", "x": "income", "y": "property tax",
+         "title": "Earn More\nWith Low Property Tax", "sub": "Typical income vs yearly property tax bill",
+         "claim": "have above-typical household income AND a below-typical property tax bill", "emoji": "🏠🧾",
+         "ask": "Higher or lower than your bill?", "share": "Send this to a homeowner who just got their bill.",
+         "method": "Median household income (before taxes) and median real estate taxes paid by homeowners. Property tax only, "
+                   "not income or sales tax.",
+         "tags": "#propertytax #homeowner"}, "Where the property tax bill is lower")
+
+
+# Dec 21 (Jarvis): Thu Dec 24, Sun Dec 27, Thu Dec 31
+SCATTER_EDITIONS = [_scatter_home, _scatter_rent, _scatter_owncost, _scatter_commute, _scatter_proptax]
 
 
 def reel_scatter(out_dir, posted=None):

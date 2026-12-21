@@ -46,9 +46,10 @@ JOBS = [
     # Find Your State: new BLS state pay month first, otherwise the next Census edition (pm/reels.py EDITIONS).
     Job("find_state_mon", "reel_find_state", (MON,), "17:00", live=True, note="Reel: Find Your State (BLS pay month, else next Census edition)"),
     Job("find_state_wed", "reel_find_state", (WED,), "17:00", live=True, note="Reel: Find Your State (BLS pay month, else next Census edition)"),
-    # Dec 14 (Jarvis weekly review): Saturday -> Sunday, same 5pm PT. 30 days, 4 boards per slot: Wed avg 15.9K views,
-    # Mon 10.9K, Sat 1.9K (every Saturday board under 2.6K). Test for 3-4 Sundays; move back if Sunday isn't better.
-    Job("find_state",  "reel_find_state", (SUN,), "17:00", live=True, note="Reel: Find Your State (BLS pay month, else next Census edition)"),
+    # Dec 14: Saturday board -> Sunday. Dec 21 (Jarvis weekly review): the weekend board is retired (Sat Dec 5 204, Sat Dec 12
+    # 2.6K, Sun Dec 20 158 views) and Sunday becomes a second every-state scatter (2 posts: 2.8K and 27.4K). Judge after 3.
+    # Job("find_state",  "reel_find_state", (SUN,), "17:00", live=True, note="Reel: Find Your State"),
+    Job("scatter_sun", "reel_scatter",  (SUN,), "17:00", live=True, note="Reel: every state on one scatter (second weekly slot)"),
 ]
 # Retired Nov 14: pics_tue / pics_thu / pics_sun (pictures reached ~7 people each) and monthly_mon / wed / sat / sun.
 # Builders still exist (pm/pictures.py, reel_monthly) if we want them back.

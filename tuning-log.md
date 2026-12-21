@@ -381,3 +381,31 @@ had nothing after scatter_home (posted Dec 10), so Thu Dec 17 would have skipped
 
 **Watch Thu Dec 17:** rent scatter vs the home scatter (2.7K); Sunday Dec 20 board vs the old Saturday avg. Need 2+ more
 editions by Mon Dec 21 to keep 4 queued.
+
+## 2026-12-21 (Mon, Jarvis weekly review)
+
+**Numbers:** followers **39** (35 a week ago). The rent scatter (Thu Dec 17) hit 27.4K views / 15.3K reach / 11.7 s watch. This
+week's boards were weak: then-vs-now 731, $100 board 252, November weekly pay (Sun) 158. BLS Reels 68 and 232. 30 days:
+Wed boards 15.7K avg, scatters 15.1K (2 posts: 2.8K and 27.4K), Mon 5.0K, Sat/Sun boards since Dec 5: 204, 2.6K, 158.
+Replies: 3 sent in total. Account reach 54.9K / 28 days, 4 new followers this week.
+**Health:** no errors or blocks. Tonight's six-figure board was fully rendered here: 76 checks, 0 blocking (radar couldn't).
+**Queue problem:** six-figure was the last board, and both scatters were posted, so Wed and Thu would have gone empty.
+
+**Changed:**
+1. Sunday's board is now a second every-state scatter (`scatter_sun`). This ends the Dec 14 Sunday-board test after one post
+   (158 views) instead of 3-4: a bet on the scatter, which has only 2 posts. Reversible.
+2. Three new scatters: income vs monthly cost of owning (Dec 24), worker pay vs commute (Dec 27), income vs property tax (Dec 31).
+3. Four new boards: commute (Dec 23), homes with no mortgage (Dec 28), **minimum wage on Jan 1, 2027** (Dec 30), households under
+   $25K (Jan 4). A new BLS pay month would push these back a slot; the minimum wage board only posts Dec 28 - Jan 31.
+4. Boards where many states tie (minimum wage: 20 at $7.25) now share a rank, and replies give the rate instead of a rank.
+A "renters paying $2,000+" board was built and dropped: CT, DC, MD and NH moved more than the 6-point limit, so the check blocked it.
+
+**How the numbers were checked:** every new post was fully rendered with 0 blocking checks. Commute: total minutes ÷ commuters
+matches Census's published mean in all 51. No mortgage / under $25K: match the Census profile for all 51 (MS 7.1 + 5.2 + 9.1 =
+21.4 vs 21.5, rounding). Delaware $92,520 / $1,960 and Utah $99,311 / $2,738 read from the raw tables. Property tax has no
+second Census table, so it relies on the range and year-over-year checks. Minimum wage: GTM and Nextep are re-read at
+build time and must match for all 51; the 16 raises also matched Workforce.com and WorldatWork (quoting EPI), and the rates
+that don't change matched NLIHC, except Florida ($15 since Sept 30). Alaska stays $14 until July 1. DOL and EPI block automated reads.
+
+**Watch Thu Dec 24:** commute board (Wed) and the owning-cost scatter; three Sundays of scatters vs the old weekend boards. Only one
+board is queued past Dec 30 and no scatter past Dec 31, so build more on Dec 28.

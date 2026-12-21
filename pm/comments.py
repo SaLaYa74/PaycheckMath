@@ -34,7 +34,7 @@ TEMPLATES = [
     "#{rank} of 51! {state} comes in at {value} for {what}.{us}",
     "{state} lands at #{rank} of 51: {value} ({what}).{us}",
 ]
-TAIL = ["", " New state ranking every Mon, Wed & Sun 📊", " Which state should we rank next?"]
+TAIL = ["", " New state chart every Mon, Wed, Thu & Sun 📊", " Which state should we rank next?"]
 # Dec 4 (owner: "never touching politics, no insults or anything heated. If people are acting inappropriately, there's
 # no need to respond"): skip these comments entirely, and stay out of fan-to-fan threads (comments starting with @).
 SKIP = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|dick|cunt\w*|retard\w*|fag\w*|nigg\w*|whore\w*|slut\w*|kys|"

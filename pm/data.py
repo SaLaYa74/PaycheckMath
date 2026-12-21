@@ -452,6 +452,13 @@ SHARES = {
     "sixfig": ("B19001", lambda lab: _low(lab) >= 100_000, None,
                [("DP03_0059PE", "$100,000 to $149,999"), ("DP03_0060PE", "$150,000 to $199,999"),
                 ("DP03_0061PE", "$200,000 or more")], (15, 75)),
+    # Dec 21 (Jarvis): homes owned with no mortgage; households living on less than $25,000 a year. (Renters paying $2,000+
+    # was tried and dropped: four states moved more than the 6-point limit in one year, so it blocks.)
+    "paidoff": ("B25081", ("Housing units without a mortgage",), None,
+                [("DP04_0092PE", "Housing units without a mortgage")], (15, 70)),
+    "under25": ("B19001", lambda lab: _low(lab) < 25_000, None,
+                [("DP03_0052PE", "Less than $10,000"), ("DP03_0053PE", "$10,000 to $14,999"),
+                 ("DP03_0054PE", "$15,000 to $24,999")], (4, 35)),
     "rent30": ("B25070", ("30.0 to 34.9 percent", "35.0 to 39.9 percent", "40.0 to 49.9 percent", "50.0 percent or more"),
                "Not computed", [("DP04_0141PE", "30.0 to 34.9 percent"), ("DP04_0142PE", "35.0 percent or more")], (25, 75)),
 }
@@ -752,3 +759,90 @@ def census2000(rep):
     rep.require(len(out) == 51, "2000: all 50 states + DC", f"{len(out)}")
     rep.require(us is not None, "2000: U.S. totals", "")
     return out, us
+
+
+# ---------------- commute time (Census ACS) ----------------
+def commute(rep):
+    """Dec 21 (Jarvis): (year, {fips: average one-way commute in minutes}, U.S.). Recomputed as total travel time (B08013)
+    ÷ workers who commute (B08303); must match the data profile's published mean (DP03_0025E) for every state."""
+    if not rep.require(bool(census_key()), "Census API key available", "CENSUS_KEY not set"):
+        return None, {}, None
+    year = acs_year()
+    if not rep.require(year is not None, "Census ACS data reachable", "no recent ACS 1-year release found"):
+        return None, {}, None
+    label = json.loads(_plain_get(VARS.format(year, "/profile", "DP03_0025E"))).get("label", "")
+    rep.require("Mean travel time to work" in label, "commute: profile variable is the mean travel time", label)
+    agg, n = _acs(year, "B08013_001E", "state:*"), _acs(year, "B08303_001E", "state:*")
+    pub = {f: v for f, v in _acs(year, "DP03_0025E", "state:*", profile=True).items() if f in STATES}
+    rep.require(len(pub) == 51, f"ACS {year} commute: all 50 states + DC", f"{len(pub)}")
+    bad = [STATES[f][1] for f, v in pub.items() if f not in agg or not n.get(f) or abs(agg[f] / n[f] - v) > 0.06]
+    rep.require(not bad, f"ACS {year} commute: total minutes ÷ commuters matches the published mean", f"differ for {bad[:6]}")
+    rep.require(all(10 <= v <= 45 for v in pub.values()), "commute: minutes plausible (10-45)", "")
+    prev = year - 1 if year - 1 != 2020 else 2019
+    before = _acs(prev, "DP03_0025E", "state:*", profile=True)
+    jumpy = [STATES[f][1] for f, v in pub.items() if f in before and abs(v - before[f]) > 3 * (year - prev)]
+    rep.require(not jumpy, f"commute: realistic change vs. {prev}", f"{jumpy}")
+    us = _acs(year, "DP03_0025E", "us:1", profile=True).get("1")
+    rep.require(us is not None and min(pub.values()) <= us <= max(pub.values()), "commute: U.S. between the states", f"{us}")
+    return year, pub, us
+
+
+# ---------------- state minimum wages on January 1, 2027 ----------------
+# Dec 21 (Jarvis), hand-checked: general statewide rate in effect on Jan 1, 2027 (federal $7.25 where the state has none or
+# a lower one). (old, new): old = 2026 rate for the 16 states whose rate rises on Jan 1; None = no change that day.
+# Raises checked in 4 places that agree (GTM, Nextep, Workforce.com, WorldatWork quoting EPI's table); the rest match
+# NLIHC's state pages (2026) or, for Florida ($15 since Sept 30, 2026), GTM + Nextep. Alaska is $14 until July 1, 2027.
+# minimum_wage_2027() re-reads GTM and Nextep at build time and blocks if either page disagrees for any state.
+MINWAGE_2027 = {
+    "AL": (None, 7.25), "AK": (None, 14.00), "AZ": (15.15, 15.65), "AR": (None, 11.00), "CA": (16.90, 17.40),
+    "CO": (15.16, 15.71), "CT": (16.94, 17.48), "DE": (None, 15.00), "DC": (None, 18.40), "FL": (None, 15.00),
+    "GA": (None, 7.25), "HI": (None, 16.00), "ID": (None, 7.25), "IL": (None, 15.00), "IN": (None, 7.25),
+    "IA": (None, 7.25), "KS": (None, 7.25), "KY": (None, 7.25), "LA": (None, 7.25), "ME": (15.10, 15.70),
+    "MD": (None, 15.00), "MA": (None, 15.00), "MI": (13.73, 15.00), "MN": (11.41, 11.87), "MS": (None, 7.25),
+    "MO": (None, 15.00), "MT": (10.85, 11.20), "NE": (15.00, 15.26), "NV": (None, 12.00), "NH": (None, 7.25),
+    "NJ": (15.92, 16.48), "NM": (None, 12.00), "NY": (None, 16.00), "NC": (None, 7.25), "ND": (None, 7.25),
+    "OH": (11.00, 11.40), "OK": (None, 7.25), "OR": (None, 15.55), "PA": (None, 7.25), "RI": (16.00, 17.00),
+    "SC": (None, 7.25), "SD": (11.85, 12.30), "TN": (None, 7.25), "TX": (None, 7.25), "UT": (None, 7.25),
+    "VT": (14.42, 14.91), "VA": (12.77, 13.75), "WA": (17.13, 17.73), "WV": (None, 8.75), "WI": (None, 7.25),
+    "WY": (None, 7.25)}
+MINWAGE_GTM = "https://gtm.com/household/2027-minimum-wage-rates-by-state/"
+MINWAGE_NEXTEP = "https://www.nextep.com/blog/2027-minimum-wage-increases-for-states-and-cities/"
+
+
+def minimum_wage_2027(rep):
+    """{fips: (old or None, new)}; every state's Jan 1, 2027 rate must match two published lists, read fresh."""
+    import html as _html
+    import re as _re
+    clean = lambda s: _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(
+        r"<(script|style)\b.*?</\1>", " ", s, flags=_re.S)))).strip()
+    gtm = {}
+    for row in _re.findall(r"<tr.*?</tr>", _get(MINWAGE_GTM).decode("utf-8", "replace"), _re.S):
+        c = [clean(x) for x in _re.findall(r"<t[dh].*?</t[dh]>", row, _re.S)]
+        if len(c) >= 3 and c[0]:
+            gtm[c[0]] = (c[1], c[2])
+    nx = clean(_get(MINWAGE_NEXTEP).decode("utf-8", "replace"))
+    i = nx.find("Alabama $")
+    j = nx.find("Local Minimum Wage Increases", max(i, 0))    # the phrase is also in the page's contents list
+    rep.require(0 <= i < j, "minimum wage: Nextep's state list found", f"{i}, {j}")
+    nx = nx[i:j]
+    out = {}
+    for f, (n, ab) in STATES.items():
+        old, new = MINWAGE_2027[ab]
+        full = "District of Columbia" if ab == "DC" else n
+        rate, when = gtm.get(full, ("", ""))
+        nums = [float(x) for x in _re.findall(r"\$(\d+(?:\.\d+)?)", rate)]
+        jan = _re.sub(r"\s", "", when) == "Jan.1,2027"
+        if ab == "AK":       # GTM lists the next raise ($15 on July 1, 2027), so it must still show that later date
+            ok = "July 1" in when and nums[:1] == [15.0]
+        elif ab == "NY":     # statewide rate; New York City, Long Island and Westchester are $17
+            ok = new in nums and not jan
+        else:
+            ok = nums[:1] == [new] and jan == (old is not None)
+        rep.require(ok, f"minimum wage: {ab} matches GTM", f"{new} vs {rate} ({when})")
+        m = _re.search(r"(?<!West )" + _re.escape(full) + r"(?: \(Washington DC\))? \$(\d+\.\d\d)", nx)
+        rep.require(bool(m) and float(m.group(1)) == new, f"minimum wage: {ab} matches Nextep", f"{new} vs {m and m.group(1)}")
+        rep.require(old is None or 0 < new - old <= 2, f"minimum wage: {ab} raise plausible", f"{old} -> {new}")
+        out[f] = (old, new)
+    raised = sum(1 for o, _ in out.values() if o)
+    rep.require(len(out) == 51 and raised == 16, "minimum wage: 50 states + DC, 16 raises on Jan 1 (EPI's count)", f"{len(out)}, {raised}")
+    return out

@@ -152,7 +152,7 @@ def board(title, highlight, subtitle, rows, source, tall=True, p=1.0, hl_color="
             note = (f'<div class="nt" style="color:{r.get("note_color", "#6B7280")}">{escape(r["note"])}</div>'
                     if r.get("note") else "")
             tint = ramp(n - 1 - k if flip else k, n)
-            cells.append(f'''<div class="row" style="opacity:{op:.2f};background:{tint}1A;box-shadow:inset 7px 0 0 {tint}"><div class="rk" style="background:{tint}">{k + 1}</div>
+            cells.append(f'''<div class="row" style="opacity:{op:.2f};background:{tint}1A;box-shadow:inset 7px 0 0 {tint}"><div class="rk" style="background:{tint}">{r.get("rank", k + 1)}</div>
   <div class="nm">{escape(r["label"])}</div>{note}
   <div class="vl" style="color:{r.get("color", "#1F2937")}">{escape(r["value_label"])}</div></div>''')
         html_cols.append(f'<div class="bcol">{"".join(cells)}</div>')
