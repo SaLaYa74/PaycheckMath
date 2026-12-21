@@ -1,0 +1,313 @@
+{
+ "what": "average weekly pay (November 2026)",
+ "us": "",
+ "norank": false,
+ "rows": [
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 1,
+   "value": "$2,177/week"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 2,
+   "value": "$1,571/week"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 3,
+   "value": "$1,501/week"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 4,
+   "value": "$1,453/week"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 5,
+   "value": "$1,388/week"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 6,
+   "value": "$1,378/week"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 7,
+   "value": "$1,376/week"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 8,
+   "value": "$1,370/week"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 9,
+   "value": "$1,367/week"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 10,
+   "value": "$1,364/week"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 11,
+   "value": "$1,356/week"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 12,
+   "value": "$1,335/week"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 13,
+   "value": "$1,317/week"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 14,
+   "value": "$1,314/week"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 15,
+   "value": "$1,301/week"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 16,
+   "value": "$1,297/week"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 17,
+   "value": "$1,282/week"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 18,
+   "value": "$1,280/week"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 19,
+   "value": "$1,279/week"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 20,
+   "value": "$1,267/week"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 21,
+   "value": "$1,262/week"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 22,
+   "value": "$1,261/week"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 23,
+   "value": "$1,243/week"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 24,
+   "value": "$1,240/week"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 25,
+   "value": "$1,235/week"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 26,
+   "value": "$1,211/week"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 27,
+   "value": "$1,208/week"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 28,
+   "value": "$1,203/week"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 29,
+   "value": "$1,197/week"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 30,
+   "value": "$1,189/week"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 31,
+   "value": "$1,183/week"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 32,
+   "value": "$1,180/week"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 33,
+   "value": "$1,174/week"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 34,
+   "value": "$1,174/week"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 35,
+   "value": "$1,173/week"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 36,
+   "value": "$1,163/week"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 37,
+   "value": "$1,162/week"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 38,
+   "value": "$1,157/week"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 39,
+   "value": "$1,155/week"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 40,
+   "value": "$1,139/week"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 41,
+   "value": "$1,139/week"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 42,
+   "value": "$1,138/week"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 43,
+   "value": "$1,137/week"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 44,
+   "value": "$1,125/week"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 45,
+   "value": "$1,118/week"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 46,
+   "value": "$1,105/week"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 47,
+   "value": "$1,100/week"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 48,
+   "value": "$1,097/week"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 49,
+   "value": "$1,084/week"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 50,
+   "value": "$1,075/week"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 51,
+   "value": "$1,038/week"
+  }
+ ]
+}
