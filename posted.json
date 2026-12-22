@@ -359,6 +359,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "2026-11-reel-gas": {
+    "images": 1,
+    "job": "monthly_tue",
+    "media": "reel",
+    "media_id": "18118959346863471",
+    "permalink": "https://www.instagram.com/reel/DhQ3OKJolHA/",
+    "posted_at": "2026-12-22T20:01:29+00:00",
+    "scheduled": "12:00",
+    "trial": false
+  },
   "2026-11-reel-groceries": {
     "images": 1,
     "job": "monthly_tue",
