@@ -1,0 +1,313 @@
+{
+ "what": "the longest average commute",
+ "us": "27.4 min",
+ "norank": false,
+ "rows": [
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 1,
+   "value": "33.7 min"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 2,
+   "value": "33.5 min"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 3,
+   "value": "32.2 min"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 4,
+   "value": "30.8 min"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 5,
+   "value": "30.1 min"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 6,
+   "value": "29.8 min"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 7,
+   "value": "29.7 min"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 8,
+   "value": "29.3 min"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 9,
+   "value": "28.4 min"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 10,
+   "value": "28.2 min"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 11,
+   "value": "28.2 min"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 12,
+   "value": "27.8 min"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 13,
+   "value": "27.4 min"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 14,
+   "value": "27.3 min"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 15,
+   "value": "27.1 min"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 16,
+   "value": "27.1 min"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 17,
+   "value": "27.1 min"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 18,
+   "value": "27.0 min"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 19,
+   "value": "26.7 min"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 20,
+   "value": "26.6 min"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 21,
+   "value": "26.5 min"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 22,
+   "value": "26.4 min"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 23,
+   "value": "26.4 min"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 24,
+   "value": "26.0 min"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 25,
+   "value": "25.9 min"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 26,
+   "value": "25.8 min"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 27,
+   "value": "25.7 min"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 28,
+   "value": "25.2 min"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 29,
+   "value": "25.0 min"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 30,
+   "value": "24.9 min"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 31,
+   "value": "24.6 min"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 32,
+   "value": "24.5 min"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 33,
+   "value": "24.2 min"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 34,
+   "value": "24.2 min"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 35,
+   "value": "24.1 min"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 36,
+   "value": "24.1 min"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 37,
+   "value": "23.7 min"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 38,
+   "value": "23.6 min"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 39,
+   "value": "23.5 min"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 40,
+   "value": "23.3 min"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 41,
+   "value": "23.2 min"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 42,
+   "value": "23.1 min"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 43,
+   "value": "22.7 min"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 44,
+   "value": "20.5 min"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 45,
+   "value": "20.2 min"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 46,
+   "value": "20.0 min"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 47,
+   "value": "20.0 min"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 48,
+   "value": "19.6 min"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 49,
+   "value": "19.6 min"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 50,
+   "value": "18.1 min"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 51,
+   "value": "17.8 min"
+  }
+ ]
+}
