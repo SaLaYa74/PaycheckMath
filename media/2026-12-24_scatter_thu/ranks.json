@@ -1,0 +1,313 @@
+{
+ "what": "income vs the monthly cost of owning",
+ "us": "$85K income, $2,163/mo with a mortgage",
+ "norank": true,
+ "rows": [
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 1,
+   "value": "$75K income, $1,577/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 2,
+   "value": "$93K income, $1,960/mo with a mortgage: Paycheck goes far"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 3,
+   "value": "$76K income, $1,650/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 4,
+   "value": "$75K income, $1,676/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 5,
+   "value": "$80K income, $1,787/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 6,
+   "value": "$75K income, $1,672/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 7,
+   "value": "$76K income, $1,696/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 8,
+   "value": "$61K income, $1,375/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 9,
+   "value": "$82K income, $1,836/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 10,
+   "value": "$66K income, $1,477/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 11,
+   "value": "$84K income, $1,914/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 12,
+   "value": "$99K income, $2,277/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 13,
+   "value": "$99K income, $2,283/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 14,
+   "value": "$81K income, $1,853/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 15,
+   "value": "$76K income, $1,749/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 16,
+   "value": "$81K income, $1,879/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 17,
+   "value": "$92K income, $2,130/mo with a mortgage: Paycheck goes far"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 18,
+   "value": "$107K income, $2,492/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 19,
+   "value": "$78K income, $1,818/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 20,
+   "value": "$81K income, $1,896/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 21,
+   "value": "$68K income, $1,588/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 22,
+   "value": "$82K income, $1,916/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 23,
+   "value": "$70K income, $1,654/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 24,
+   "value": "$66K income, $1,564/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 25,
+   "value": "$74K income, $1,736/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 26,
+   "value": "$108K income, $2,548/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 27,
+   "value": "$86K income, $2,044/mo with a mortgage: Paycheck goes far"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 28,
+   "value": "$82K income, $1,957/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 29,
+   "value": "$85K income, $2,042/mo with a mortgage: Paycheck goes far"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 30,
+   "value": "$78K income, $1,864/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 31,
+   "value": "$95K income, $2,291/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 32,
+   "value": "$83K income, $2,010/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 33,
+   "value": "$87K income, $2,129/mo with a mortgage: Paycheck goes far"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 34,
+   "value": "$82K income, $2,037/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 35,
+   "value": "$68K income, $1,709/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 36,
+   "value": "$59K income, $1,499/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 37,
+   "value": "$77K income, $1,984/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 38,
+   "value": "$100K income, $2,580/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 39,
+   "value": "$65K income, $1,708/mo with a mortgage: Cheap, pays less"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 40,
+   "value": "$100K income, $2,623/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 41,
+   "value": "$102K income, $2,715/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 42,
+   "value": "$87K income, $2,343/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 43,
+   "value": "$107K income, $2,884/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 44,
+   "value": "$91K income, $2,481/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 45,
+   "value": "$108K income, $2,970/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 46,
+   "value": "$81K income, $2,265/mo with a mortgage: The squeeze"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 47,
+   "value": "$83K income, $2,345/mo with a mortgage: The squeeze"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 48,
+   "value": "$105K income, $3,025/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 49,
+   "value": "$110K income, $3,256/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 50,
+   "value": "$102K income, $3,080/mo with a mortgage: Pays more, costs more"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 51,
+   "value": "$89K income, $2,703/mo with a mortgage: Pays more, costs more"
+  }
+ ]
+}
