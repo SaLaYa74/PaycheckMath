@@ -577,7 +577,8 @@ NEXT_UP = {"reel_find_home": "which state needs the biggest salary to buy a home
            "reel_find_commute": "how long the average commute is in every state.",
            "reel_find_paidoff": "where the most homes have no mortgage.",
            "reel_find_minwage": "every state's minimum wage on January 1.",
-           "reel_find_under25": "how many households live on under $25K a year."}
+           "reel_find_under25": "how many households live on under $25K a year.",
+           "reel_find_ownrent": "how much more owning costs than renting."}
 
 
 def _state_board(out_dir, rep, key, name, hook_line, rows, fmt, note, sub, source, flip, caption_head, us_line,
@@ -1030,6 +1031,30 @@ def _find_under25(out_dir, posted=None):
         what="the share of households making under $25K", us_val=f"{us:.1f}%")
 
 
+def _find_ownrent(out_dir, posted=None):
+    """Dec 29 (Jarvis): monthly cost of owning with a mortgage minus rent, every state. Spin-off of the Dec 24 owning-cost
+    scatter (291K views). Both medians match the Census profile (acs_states)."""
+    rep, year, got = _acs_edition("find_ownrent", posted, ["owncost", "rent"])
+    (own, us_own), (rent, us_rent) = got["owncost"], got["rent"]
+    gap = {f: own[f] - rent[f] for f in own if f in rent}
+    rep.require(len(gap) == 51, "owning minus rent: all 50 states + DC", f"{len(gap)}")
+    rep.require(all(v > 0 for v in gap.values()), "owning costs more than renting in every state (the hook says so)", "")
+    if not rep.ok:
+        raise DataError("Owning vs rent checks failed: " + "; ".join(i["detail"] for i in rep.blocked)[:300])
+    rows = sorted(gap.items(), key=lambda kv: -kv[1])
+    return _state_board(
+        out_dir, rep, f"acs{year}-reel-find_ownrent", "reel_find_ownrent", "how much more owning costs than renting", rows,
+        lambda x: f"+${x:,.0f}/mo", None, f"Extra monthly cost: mortgage home vs renting · {year}", f"Census ACS {year}", True,
+        f"How much more a home with a mortgage costs each month than renting, by state ({year}) 🏠",
+        f"U.S.: ${us_own:,.0f} a month to own with a mortgage vs ${us_rent:,.0f} to rent. That's ${us_own - us_rent:,.0f} more.",
+        ACS_SRC.format(year) + " Median monthly owner costs for homes with a mortgage (mortgage, property tax, insurance, "
+        "utilities, fees) minus median gross rent (rent plus utilities). Owned homes are often bigger than rentals, and part "
+        "of a mortgage payment builds equity, so this compares monthly bills, not which is the better deal.",
+        "Send this to someone deciding whether to rent or buy.", "#renting #homebuying", f"ownrent-{year}",
+        what="the extra monthly cost of owning with a mortgage vs renting", us_val=f"+${us_own - us_rent:,.0f}/mo",
+        top_label="Biggest gap", bottom_label="Smallest gap")
+
+
 # Nov 16: years moved up to keep the promise in Sat Nov 14's caption ("Next: where a home costs the most years of
 # pay"); earnings added at the end. The "Next in the series" teaser follows this order.
 # Nov 24 roundtable (owner: "Apply all"): "your money" topics win (paycheck 49.5K, home salary 29K, rent 28K, years
@@ -1039,7 +1064,8 @@ def _find_under25(out_dir, posted=None):
 EDITIONS = [_find_rent, _find_home, _find_income, _find_years, _find_owncost, _find_burden, _find_proptax,
             _find_paygap, _find_earnings, _find_homevalue, _find_percapita, _find_minhours, _find_power, _find_rentwage, _find_thennow, _find_dollar,
             _find_sixfig,   # Dec 14 (Jarvis): six-figure households queued after dollar
-            _find_commute, _find_paidoff, _find_minwage, _find_under25]   # Dec 21 (Jarvis): Dec 23, 28, 30, Jan 4
+            _find_commute, _find_paidoff, _find_minwage, _find_under25,   # Dec 21 (Jarvis): Dec 23, 28, 30, Jan 4
+            _find_ownrent]   # Dec 29 (Jarvis): Jan 6
 SERIES = ["reel" + f.__name__ for f in EDITIONS]
 assert all(n in NEXT_UP for n in SERIES[1:]), "every Find Your State edition after the first needs a NEXT_UP teaser"
 
@@ -1297,13 +1323,14 @@ def _scatter_rent(out_dir, posted=None):
     return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
 
 
-def _state_scatter(out_dir, posted, name, load, labels, fmts, axes, text, seed_hook, flip_y=True, explain=None, r=24):
+def _state_scatter(out_dir, posted, name, load, labels, fmts, axes, text, seed_hook, flip_y=True, explain=None, r=24, high=False):
     """Dec 21 (Jarvis): shared builder for the newer pay-vs-cost scatters. load() -> (rep, year, x vals, us_x, y vals, us_y);
-    top-right = x above the U.S. figure AND y at or below it. Counts, corners and caption lists all come from the data."""
+    top-right = x above the U.S. figure AND y at or below it (high=True: at or above it, for homeownership). Counts, corners and caption lists all come from the data."""
     rep, year, xv, us_x, yv, us_y = load()
     both = [f for f in D.STATES if f in xv and f in yv]
     rep.require(len(both) == 51, f"{name}: all 50 states + DC have both numbers", f"{len(both)}")
-    corner = lambda f: (("far" if yv[f] <= us_y else "costly") if xv[f] >= us_x else ("cheap" if yv[f] <= us_y else "squeeze"))
+    good = lambda f: yv[f] >= us_y if high else yv[f] <= us_y
+    corner = lambda f: (("far" if good(f) else "costly") if xv[f] >= us_x else ("cheap" if good(f) else "squeeze"))
     q = {f: corner(f) for f in both}
     groups = {k: sorted((f for f in both if q[f] == k), key=lambda f: D.STATES[f][0]) for k in QUAD}
     n = len(groups["far"])
@@ -1313,25 +1340,27 @@ def _state_scatter(out_dir, posted, name, load, labels, fmts, axes, text, seed_h
         raise DataError("Scatter checks failed: " + "; ".join(i["detail"] for i in rep.blocked))
     fx, fy = fmts
     st = lambda f: D.STATES[f][0]
-    save_ranks(out_dir, text["what"], f"{fx(us_x)} {text['x']}, {fy(us_y)} {text['y']}",
-               [(f, f"{fx(xv[f])} {text['x']}, {fy(yv[f])} {text['y']}: {labels[q[f]]}")
+    both_txt = lambda a, b: f"{fx(a)} {text['x']}, {fy(b)} {text['y']}".rstrip()
+    save_ranks(out_dir, text["what"], both_txt(us_x, us_y),
+               [(f, f"{both_txt(xv[f], yv[f])}: {labels[q[f]]}")
                 for f in sorted(both, key=lambda f: -xv[f] / yv[f])], norank=True)
     pts = [{"x": xv[f] / axes["xdiv"], "y": yv[f], "abbr": D.STATES[f][1], "color": QUAD[q[f]][1]} for f in both]
     title = ("Only {hl} States " if n <= 8 else "{hl} States ") + text["title"]
     mp4, cover = make_reel(out_dir, f"reel_{name}", ("Find your state", seed_hook), lambda p: L.scatter(
-        title, str(n), f"{text['sub']} · every state ({year})", pts, axes["xlab"], axes["ylab"], f"Census ACS {year}",
+        title, str(n), f"{text['sub']} · every state ({year})", pts, axes["xlab"], axes["ylab"], axes.get("source", "Census ACS {}").format(year),
         (us_x / axes["xdiv"], us_y), tuple(labels[k] for k in ("far", "cheap", "costly", "squeeze")), p=p, flip_y=flip_y,
         xfmt=lambda v: f"${v:g}K", yfmt=axes["yfmt"], r=r, cta=SCATTER_CTA,
-        note=f"Dashed lines = U.S.: {fx(us_x)} {text['x']}, {fy(us_y)} {text['y']}", hl_color=QUAD["far"][1]),
+        note=f"Dashed lines = U.S.: {both_txt(us_x, us_y)}", hl_color=QUAD["far"][1]),
         "Find your state", f"{name}-{year}", hold=8.0)
     lines = [f"{QUAD[k][2]} {labels[k]}{(explain or {}).get(k, '')}: " + ", ".join(st(f) for f in groups[k]) + "\n"
              for k in ("far", "squeeze", "costly", "cheap") if groups[k]]
     caption = "\n".join([
         f"{'Only ' if n <= 8 else ''}{n} states {text['claim']}: {', '.join(st(f) for f in groups['far'])} {text['emoji']}", "",
-        *lines, f"U.S.: {fx(us_x)} {text['x']}, {fy(us_y)} {text['y']} ({year}).", "",
+        *lines, f"U.S.: {both_txt(us_x, us_y)} ({year}).", "",
         f"💬 Comment your state and we'll reply with its numbers. {text['ask']} 👇", f"📤 {text['share']}",
         f"🔁 A new state chart every {SCATTER_DAYS}. Follow so you don't miss yours.", "",
-        "Source: " + ACS_SRC.format(year) + " " + text["method"] + " Dashed lines = the U.S. figures.",
+        "Source: " + ACS_SRC.format(year) + " " + text["method"] + " Dashed lines = the U.S. figures. "
+        "Dots that would overlap are nudged slightly apart.",
         DISCLAIMER, "👉 Follow @paycheck_math", text["tags"] + " " + TAGS])
     return _post(f"acs{year}-reel-{name}", mp4, cover, caption, rep)
 
@@ -1399,8 +1428,60 @@ def _scatter_proptax(out_dir, posted=None):
          "tags": "#propertytax #homeowner"}, "Where the property tax bill is lower")
 
 
-# Dec 21 (Jarvis): Thu Dec 24, Sun Dec 27, Thu Dec 31
-SCATTER_EDITIONS = [_scatter_home, _scatter_rent, _scatter_owncost, _scatter_commute, _scatter_proptax]
+def _price_gap(v):
+    """BEA price level (U.S. = 100) in words: 93.4 -> 'prices 6.6% below average'."""
+    g = round(v - 100, 1)
+    return "average prices" if g == 0 else f"prices {abs(g):.1f}% {'above' if g > 0 else 'below'} average"
+
+
+def _scatter_prices(out_dir, posted=None):
+    """Dec 29 (Jarvis): household income (Census) vs the overall price level (BEA regional price parities, U.S. = 100)."""
+    def load():
+        rep, year, got = _acs_edition("scatter_prices", posted, ["income"])
+        y2, lvl = D.price_parities(rep)
+        rep.require(y2 == year, "income and price levels: same year", f"{y2} vs {year}")
+        return (rep, year, *got["income"], lvl, 100.0)
+    post = _state_scatter(
+        out_dir, posted, "scatter_prices", load, PAY_LABELS, (_K0, _price_gap),
+        {"xdiv": 1e3, "xlab": "Typical household income →", "ylab": "Overall prices vs U.S. (cheaper = higher) →",
+         "yfmt": lambda v: f"{v - 100:+g}%" if v != 100 else "avg", "source": "Census ACS + BEA {}"},
+        {"what": "income vs cost of living", "x": "income", "y": "",
+         "title": "Earn More\nAND Cost Less", "sub": "Typical income vs overall prices",
+         "claim": "have above-typical income AND below-average prices", "emoji": "🛒💵",
+         "ask": "Does it feel that way where you live?", "share": "Send this to the friend who keeps saying they're moving.",
+         "method": "Median household income (before taxes; matches the Census data profile). Overall prices: U.S. Bureau of "
+                   "Economic Analysis, Regional Price Parities, all items (housing, goods and services), U.S. = 100, checked "
+                   "against BEA's price deflator table.",
+         "tags": "#moving #salary"}, "Where your paycheck goes furthest", r=22,
+        explain={"far": " (income above, prices below)", "squeeze": " (income below, prices above)"})
+    return post
+
+
+def _scatter_own(out_dir, posted=None):
+    """Dec 29 (Jarvis): household income vs homeownership rate (pm/data.py acs_share 'own', matched to the profile)."""
+    def load():
+        rep, year, got = _acs_edition("scatter_own", posted, ["income"])
+        y2, own, us = D.acs_share(rep, "own")
+        rep.require(y2 == year, "income and homeownership: same ACS year", f"{y2} vs {year}")
+        return (rep, year, *got["income"], own, us)
+    return _state_scatter(
+        out_dir, posted, "scatter_own", load,
+        {"far": "Earn more, own more", "cheap": "Earn less, own more", "costly": "Earn more, own less",
+         "squeeze": "Earn less, own less"}, (_K0, lambda v: f"{v:.1f}%"),
+        {"xdiv": 1e3, "xlab": "Typical household income →", "ylab": "Households that own their home →",
+         "yfmt": lambda v: f"{v:g}%"},
+        {"what": "income vs homeownership", "x": "income", "y": "own their home",
+         "title": "Earn More\nAND Own More", "sub": "Typical income vs homeownership rate",
+         "claim": "have above-typical income AND above-average homeownership", "emoji": "🏠🔑",
+         "ask": "Do you own or rent?", "share": "Send this to someone trying to buy their first home.",
+         "method": "Median household income (before taxes) and the share of occupied homes lived in by their owner. Every value "
+                   "matches the Census data profile.",
+         "tags": "#homeownership #homebuying"}, "Where more people own their home", flip_y=False, r=22, high=True)
+
+
+# Dec 21 (Jarvis): Thu Dec 24, Sun Dec 27, Thu Dec 31. Dec 29 (Jarvis): prices Sun Jan 3, own Thu Jan 7
+SCATTER_EDITIONS = [_scatter_home, _scatter_rent, _scatter_owncost, _scatter_commute, _scatter_proptax,
+                    _scatter_prices, _scatter_own]
 
 
 def reel_scatter(out_dir, posted=None):

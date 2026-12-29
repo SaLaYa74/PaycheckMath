@@ -409,3 +409,28 @@ that don't change matched NLIHC, except Florida ($15 since Sept 30). Alaska stay
 
 **Watch Thu Dec 24:** commute board (Wed) and the owning-cost scatter; three Sundays of scatters vs the old weekend boards. Only one
 board is queued past Dec 30 and no scatter past Dec 31, so build more on Dec 28.
+
+## 2026-12-29 (Tue; Monday's Jarvis weekly review, run a day late)
+
+**Numbers (7 days):** followers **63** (39 a week ago, the best week yet), account reach 141K, about 0.17 new followers per 1K reach.
+Income vs monthly cost of owning (scatter, Thu Dec 24): **291.5K views / 134K reach / 101 saves / 103 shares / 36 comments / 14.9 s
+watch**, the page's best ever by about 6x. Pay vs commute (scatter, Sun) 13.2K; no-mortgage board (Mon) 2.7K after a day; commute
+board (Wed) 2.3K; gas Reel (Tue) 117 views / 81 reach. The four scatters so far: 2.8K, 27.6K, 291.5K, 13.2K.
+**Health:** no errors or blocks. The radar fixed tomorrow's minimum wage board (one source went behind a bot check; b4aeaf0). I rebuilt it: 0 blocking.
+
+**Fixed (an accuracy problem in the drawing):** dots nudged apart to avoid overlaps could drift over a dashed U.S. line. On the Dec 24
+chart Idaho and Arizona (income just under the U.S. figure) were drawn inside the green corner, and Nevada just outside it. Their
+colors, the "5 states" count, the caption and the replies were right. All four posted scatters had 1-3 such dots (ME, WY / ME / AZ, ID, NV /
+HI, PA, WI). Now a dot can't cross a line, the build stops if one does, and the caption says dots are nudged apart.
+
+**Changed:**
+1. Two new scatters: income vs overall prices (BEA price levels; Sun Jan 3) and income vs homeownership (Thu Jan 7).
+2. New board: how much more owning with a mortgage costs per month than renting (Wed Jan 6), a spin-off of the 291K chart.
+3. monthly_tue retired: its Reels reached 69-88 people (groceries, gas). Friday's rotation and the daily release job stay.
+
+**How the numbers were checked:** all built with 0 blocking (prices 227 checks, homeownership 130, own-vs-rent 128; property tax also rebuilt). By hand
+from the raw files: Virginia price level 99.307 and Florida 102.074; New Jersey $2,970 - $1,885 = $1,085; Virginia 2,362,907 owners of
+3,480,219 homes = 67.9%.
+
+**Watch Thu Dec 31:** minimum wage board (Wed): did its sources load from GitHub? Property tax scatter Thu. Queue: scatters run out after
+Jan 7, boards after Jan 6, so build more on Mon Jan 4 (need 2+ of each).

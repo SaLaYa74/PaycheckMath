@@ -41,7 +41,9 @@ JOBS = [
     # Nov 14 (owner + Claude, 14-day numbers): Find Your State boards reach 13-16K people each (~28K views, 10-16 saves);
     # every other Reel ~17-88 people, pictures ~7. So: Find Your State three times a week, the monthly BLS rotation
     # trimmed from 6 slots to 2 (still never repeats a format per data month), pictures retired.
-    Job("monthly_tue", "reel_monthly",  (TUE,), "12:00", live=True, note="Reel: monthly rotation"),
+    # RETIRED Dec 29 (Jarvis weekly review): the Tuesday BLS Reel reached 69-88 people (groceries 69, gas 81, 2-4 s watch) while
+    # every-state charts reach 1.4K-134K. Friday keeps the monthly rotation.
+    # Job("monthly_tue", "reel_monthly",  (TUE,), "12:00", live=True, note="Reel: monthly rotation"),
     Job("monthly_fri", "reel_monthly",  (FRI,), "16:00", live=True, note="Reel: monthly rotation (7pm ET)"),
     # Find Your State: new BLS state pay month first, otherwise the next Census edition (pm/reels.py EDITIONS).
     Job("find_state_mon", "reel_find_state", (MON,), "17:00", live=True, note="Reel: Find Your State (BLS pay month, else next Census edition)"),

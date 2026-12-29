@@ -307,8 +307,11 @@ def _ticks(lo, hi, n=5):
     return out
 
 
-def _spread(xs, ys, gap=54, limit=30, rounds=200):
-    """Nudge dots apart so none hides another, moving none more than `limit` px from its true spot (layout only)."""
+def _spread(xs, ys, gap=54, limit=30, rounds=200, lines=None):
+    """Nudge dots apart so none hides another, moving none more than `limit` px from its true spot (layout only).
+    lines=(ax, ay), Dec 29 (Jarvis): no dot may cross a dashed line. On Dec 24 Idaho and Arizona (income just under the
+    U.S. figure) were nudged over the line into the green corner, so their spot disagreed with their color."""
+    side = lambda v, true, line: max(v, line + min(true - line, 8)) if true >= line else min(v, line - min(line - true, 8))
     ox, oy, xs, ys = list(xs), list(ys), list(xs), list(ys)
     for _ in range(rounds):
         moved = False
@@ -324,6 +327,8 @@ def _spread(xs, ys, gap=54, limit=30, rounds=200):
                 xs[i] -= dx * push; ys[i] -= dy * push; xs[j] += dx * push; ys[j] += dy * push
                 moved = True
         for i in range(len(xs)):
+            if lines:      # before the limit below: that one only moves a dot back toward its true spot, so it stays put
+                xs[i], ys[i] = side(xs[i], ox[i], lines[0]), side(ys[i], oy[i], lines[1])
             ddx, ddy = xs[i] - ox[i], ys[i] - oy[i]
             dd = (ddx * ddx + ddy * ddy) ** .5
             if dd > limit:
@@ -368,7 +373,11 @@ def scatter(title, highlight, subtitle, points, xlab, ylab, source, avg, quads, 
              f'fill="#1F2937">{escape(ylab)}</text>')
     cx, cy = (L0 + W - R0) / 2, (T0 + H - B0) / 2
     pts = sorted(points, key=lambda q: q["abbr"])
-    fx, fy = _spread([X(q["x"]) for q in pts], [Y(q["y"]) for q in pts], gap=2 * r + 2)
+    tx, ty = [X(q["x"]) for q in pts], [Y(q["y"]) for q in pts]
+    fx, fy = _spread(tx, ty, gap=2 * r + 2, lines=(ax, ay))
+    crossed = [q["abbr"] for q, a, b, c, d in zip(pts, tx, fx, ty, fy) if (a >= ax) != (b >= ax) or (c >= ay) != (d >= ay)]
+    if crossed:            # a dot on the wrong side of a dashed line is a wrong chart: never publish it
+        raise ValueError(f"scatter: dots drawn on the wrong side of a dashed line: {crossed}")
     n = len(pts)
     for i, q in enumerate(pts):
         k = max(0.0, min(1.0, (p - i / n * .45) / .55))
