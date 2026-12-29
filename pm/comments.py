@@ -3,8 +3,8 @@
 Find Your State Reels ask people to comment their state. Anyone who does gets a reply with that state's rank and
 value, read from ranks.json: the exact verified numbers the Reel showed, saved next to its video when it was built.
 
-Rules: replies only on Find Your State Reels from the last 14 days, only to comments that name a state, one reply per
-comment (tracked in state/replies.json and double-checked against the comment's existing replies), never to our own
+Rules: replies only on Find Your State Reels from the last 14 days, only to simple comments that name a state ("Texas",
+"What about Ohio?"; see is_simple), one reply per comment (tracked in state/replies.json and double-checked against the comment's existing replies), never to our own
 comments, at most MAX_PER_RUN per run. Any API error is logged and skipped: this never fails a run.
 """
 import hashlib
@@ -40,6 +40,28 @@ TAIL = ["", " New state chart every Mon, Wed, Thu & Sun 📊", " Which state sho
 SKIP = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|dick|cunt\w*|retard\w*|fag\w*|nigg\w*|whore\w*|slut\w*|kys|"
                   r"trump\w*|biden\w*|harris|democrat\w*|republican\w*|liberal\w*|conservative\w*|maga|woke|"
                   r"leftist\w*|libtard\w*|politic\w*|blue states?|red states?|dumb\w*|stupid\w*|idiot\w*|moron\w*)\b", re.I)
+
+
+# Dec 29 (owner: "often times people will comment on things outside of the scope of the state name and they dont get a response. I
+# want us to remain flexible and respond to those comments also"): "I lived in Illinois and had to move because I couldn't afford
+# the taxes" got a line of numbers back. Only a plain shout-out of a state gets the automatic numbers; anything with a thought in
+# it is left for the comment desk (comment_desk.py), which answers what the person actually said.
+FILLER = set("""a an and the of in on at to from for or vs versus is are am i im we my our you me us it its this that here there
+    what whats about where wheres hows show do please pls plz can see rank ranking number numbers state states home love go hey hi hello
+    yo live lives living lived born raised represent checking resident native""".split())
+TALK = set("""wrong inaccurate accurate incorrect false fake lie lies lying not no never isnt aint doesnt dont cant wont missing misleading
+    why because but doubt cap bs trash worst terrible sucks""".split())
+MAX_EXTRA = 1          # words left once the state and the filler are taken out: "Texas baby!" is simple, "Idaho got expensive fast" isn't
+
+
+def is_simple(text):
+    """True if a comment only names its state(s), so the state's numbers are a full answer."""
+    low = re.sub(r"@\S+", " ", text.lower().replace("\u2019", "'"))
+    rest = _NAME_RE.sub(" ", low).replace("'", "")
+    words = re.findall(r"[a-z0-9$%]+", rest)
+    if len(words) == 1 and words[0] in ABBR:
+        return True
+    return not any(w in TALK for w in words) and sum(w not in FILLER for w in words) <= MAX_EXTRA
 
 
 def states_in(text):
@@ -139,6 +161,8 @@ def run(posted, log=print):
                 replied[cid] = {"key": key, "at": "already replied"}
                 continue
             if SKIP.search(c.get("text", "")) or c.get("text", "").strip().startswith("@"):
+                continue
+            if not is_simple(c.get("text", "")):      # a real comment: the desk answers it by hand
                 continue
             fips = states_in(c.get("text", ""))
             text = reply_text(ranks, fips, cid) if fips else ""
