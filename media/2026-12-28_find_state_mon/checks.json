@@ -1,0 +1,380 @@
+{
+  "subject": "find_paidoff",
+  "counts": {
+    "pass": 74,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "Census API key available",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "Census ACS data reachable",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 paidoff: all 50 states + DC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AL paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AK paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AZ paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "AR paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CO paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "CT paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DE paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "DC paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "FL paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "GA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "HI paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ID paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IL paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IN paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "IA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KS paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "KY paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "LA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ME paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MD paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MI paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MN paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MS paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MO paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "MT paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NE paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NV paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NH paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NJ paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NM paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NY paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "NC paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ND paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OH paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OK paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "OR paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "PA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "RI paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SC paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "SD paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TN paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "TX paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "UT paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VT paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "VA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WA paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WV paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WI paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "WY paidoff: share plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 profile DP04_0092PE is 'Housing units without a mortgage'",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 paidoff: matches the profile table's published % for every state",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 paidoff: realistic change vs. 2024",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "ACS 2025 paidoff: U.S. between the states",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_paidoff_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
