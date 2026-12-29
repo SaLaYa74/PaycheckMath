@@ -434,3 +434,22 @@ from the raw files: Virginia price level 99.307 and Florida 102.074; New Jersey 
 
 **Watch Thu Dec 31:** minimum wage board (Wed): did its sources load from GitHub? Property tax scatter Thu. Queue: scatters run out after
 Jan 7, boards after Jan 6, so build more on Mon Jan 4 (need 2+ of each).
+
+## 2026-12-29 (Tue, with the owner): clearer charts + a Reel ending
+
+**Owner:** "some of the posts are confusing people as you can see by the comments... I dont want any ambiguity in them to leave any room for debate on
+whether its right or wrong"; and yes to a Reel ending. Rules for every new state chart from now on (all enforced in `_state_scatter` / `BOARDS`):
+1. Axes are never flipped: up and right always mean a bigger number.
+2. Corners state facts ("Higher income, lower rent"), never verdicts ("Paycheck goes far").
+3. A state inside the Census margin of error of the U.S. figure is gray and never counted in the headline (`acs_moe`, `too_close`).
+   The Dec 24 chart's "5 states" would have been 3: Vermont and Nevada were ties on income.
+4. The card says what is counted (cost = mortgage + property tax + insurance + utilities). D.C. is shown but not counted as a state.
+5. Boards: the big title says what is ranked; "Find your state" is now the small pill. Every edition needs a BOARDS entry.
+6. No chip may hide another (chips shrink until all are readable, or the build stops).
+
+**New board, Mon Jan 4:** share of income that goes to owning a home (`_find_bite`), the fix the most-liked critique asked for. under25 moves to
+Jan 6, own-vs-rent to Jan 11.
+**Ending:** the last 2 seconds show Penny, the page name, the next chart and "Follow so you don't miss it" (`up_next` reads the schedule).
+
+**Baseline to beat** (posts with 1,000+ reach, through Dec 29): 1.3 likes and 0.6 shares per 1K reach; about 0.2 new followers per 1K reach;
+114 profile visits in 21 days on 170K reach. Compare after four Reels with the ending (about Jan 6), and count confused comments.

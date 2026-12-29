@@ -137,7 +137,7 @@ def line(title, highlight, subtitle, pts, fmt, source, color="#3B82F6", marker=N
     return _page(body, tall, source)
 
 
-def board(title, highlight, subtitle, rows, source, tall=True, p=1.0, hl_color="#3B82F6", flip=False, cta=""):
+def board(title, highlight, subtitle, rows, source, tall=True, p=1.0, hl_color="#3B82F6", flip=False, cta="", pill="", notes=()):
     """'Find your state' board: every row on one screen, two columns, highest → lowest.
     flip=True runs the rank colors red → green (for boards where the top is the bad end, e.g. rent).
     rows: [dict(label, value_label, note?, note_color?, color?)] in display order. Rows fade in top-down with p."""
@@ -156,8 +156,10 @@ def board(title, highlight, subtitle, rows, source, tall=True, p=1.0, hl_color="
   <div class="nm">{escape(r["label"])}</div>{note}
   <div class="vl" style="color:{r.get("color", "#1F2937")}">{escape(r["value_label"])}</div></div>''')
         html_cols.append(f'<div class="bcol">{"".join(cells)}</div>')
-    t = escape(title).replace("{hl}", f"<em>{escape(highlight)}</em>")
-    css = f"""<style>.board{{flex:1;display:flex;gap:22px;margin-top:24px;min-height:0}}
+    fs, t = fit(title, highlight, size=104 if not pill else 84)
+    tag = (f'<div style="align-self:center;background:#1F2937;color:#FDE047;font-family:\'Baloo 2\';font-weight:800;font-size:28px;'
+           f'letter-spacing:2px;border-radius:999px;padding:4px 26px;margin-bottom:14px">{escape(pill)}</div>' if pill else "")
+    css = f"""<style>.board{{flex:1;display:flex;gap:22px;margin-top:18px;min-height:0}}
 .bcol{{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}}
 .row{{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 14px 0 6px;
      box-shadow:0 3px 0 rgba(0,0,0,.06);height:{92 / half:.2f}%}}
@@ -166,7 +168,7 @@ def board(title, highlight, subtitle, rows, source, tall=True, p=1.0, hl_color="
 .nm{{flex:1;font-weight:800;font-size:26px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
 .nt{{font-size:18px;font-weight:800;white-space:nowrap}}
 .vl{{font-family:"Baloo 2";font-weight:800;font-size:30px;line-height:1;white-space:nowrap;min-width:92px;text-align:right}}</style>"""
-    body = f'''{css}<div class="t" style="--hl:{hl_color}">{t}</div><div class="s">{escape(subtitle)}</div>
+    body = f'''{css}{tag}<div class="t" style="--hl:{hl_color};font-size:{fs}px">{t}</div><div class="s">{escape(subtitle)}</div>{_notes(notes)}
 <div class="board">{"".join(html_cols)}</div>'''
     if cta:      # Nov 8: the board Reels reach thousands but convert ~0 to follows; say what following gets you
         body += (f'<div style="align-self:center;margin-top:18px;background:#1F2937;color:#fff;font-family:\'Baloo 2\';'
@@ -338,43 +340,73 @@ def _spread(xs, ys, gap=54, limit=30, rounds=200, lines=None):
     return xs, ys
 
 
-def scatter(title, highlight, subtitle, points, xlab, ylab, source, avg, quads, tall=True, p=1.0, hl_color="#16A34A",
-            flip_y=False, xfmt=None, yfmt=None, r=27, cta="", note=""):
-    """Every state as a colored chip. points: [dict(x, y, abbr, color)]. avg: (x, y) dashed lines (e.g. the U.S.).
-    quads: labels (top-right, top-left, bottom-right, bottom-left); top-right is shaded green, bottom-left red.
-    flip_y: low y values on top (e.g. home prices, where cheaper is better)."""
-    W, H, L0, R0, T0, B0 = 960, 1180, 132, 24, 24, 92
+def fit(title, highlight, size=88, width=930):
+    """Title HTML plus a font size at which its longest line fits (Baloo 2 averages about half an em per character)."""
+    lines = title.replace("{hl}", highlight).split("\n")
+    fs = min(size, int(width / (0.5 * max(len(x) for x in lines))))
+    return fs, escape(title).replace("{hl}", f"<em>{escape(highlight)}</em>").replace("\n", "<br>")
+
+
+def _notes(lines):
+    return "".join(f'<div style="text-align:center;font-size:25px;font-weight:800;color:#6B7280;margin-top:7px;line-height:1.15">'
+                   f'{escape(x)}</div>' for x in lines if x)
+
+
+GRAY = "#9CA3AF"
+
+
+def scatter(title, highlight, subtitle, points, xlab, ylab, source, avg, corners, good="br", tall=True, p=1.0,
+            hl_color="#16A34A", xfmt=None, yfmt=None, r=25, cta="", notes=(), legend=""):
+    """Every state as a colored chip. points: [dict(x, y, abbr, color)]. avg: (x, y) dashed lines (the U.S. figures).
+    Dec 29 (owner: "make sure our graphs are clear, I dont want any ambiguity"): the axes are never flipped, so up always
+    means a bigger number and right always means a bigger number (a commenter called the flipped version "misleading").
+    corners: dict tr/tl/br/bl -> label (two lines, split on a newline), plain facts and no verdicts. good: the corner
+    shaded green ('br' when a lower y is better); the opposite corner is shaded red. legend: what the gray chips mean."""
+    W, H, L0, R0, T0, B0 = 960, 985, 132, 6, 8, 88
     xfmt, yfmt = xfmt or (lambda v: f"{v:g}"), yfmt or (lambda v: f"{v:g}")
     xs, ys = [q["x"] for q in points], [q["y"] for q in points]
     padx = (max(xs) - min(xs)) * .07 or 1
-    dpp = (max(ys) - min(ys)) / (H - T0 - B0 - 170) or .01
-    x0, x1, y0, y1 = min(xs) - padx, max(xs) + padx, min(ys) - 85 * dpp, max(ys) + 85 * dpp
+    dpp = (max(ys) - min(ys)) / (H - T0 - B0 - 230) or .01
+    x0, x1, y0, y1 = min(xs) - padx, max(xs) + padx, min(ys) - 115 * dpp, max(ys) + 115 * dpp
     X = lambda v: L0 + (v - x0) / (x1 - x0) * (W - L0 - R0)
-    Y = lambda v: T0 + ((v - y0) if flip_y else (y1 - v)) / (y1 - y0) * (H - T0 - B0)
-    ax, ay = X(avg[0]), Y(avg[1])
-    g = [f'<rect x="{ax:.0f}" y="{T0}" width="{W - R0 - ax:.0f}" height="{ay - T0:.0f}" fill="#16A34A" opacity=".10"/>',
-         f'<rect x="{L0}" y="{ay:.0f}" width="{ax - L0:.0f}" height="{H - B0 - ay:.0f}" fill="#DC2626" opacity=".09"/>']
+    Y = lambda v: T0 + (y1 - v) / (y1 - y0) * (H - T0 - B0)
+    ax, ay, right, bot = X(avg[0]), Y(avg[1]), W - R0, H - B0
+    box = {"tr": (ax, T0, right - ax, ay - T0), "tl": (L0, T0, ax - L0, ay - T0),
+           "br": (ax, ay, right - ax, bot - ay), "bl": (L0, ay, ax - L0, bot - ay)}
+    bad = {"tr": "bl", "bl": "tr", "br": "tl", "tl": "br"}[good]
+    g = [f'<rect x="{a:.0f}" y="{b:.0f}" width="{w:.0f}" height="{h:.0f}" fill="{c}" opacity=".10"/>'
+         for (a, b, w, h), c in ((box[good], "#16A34A"), (box[bad], "#DC2626"))]
     for v in _ticks(x0, x1, 4):
-        g.append(f'<line x1="{X(v):.0f}" y1="{T0}" x2="{X(v):.0f}" y2="{H - B0}" stroke="#EDE7DA" stroke-width="2"/>'
-                 f'<text x="{X(v):.0f}" y="{H - B0 + 40}" text-anchor="middle" font-size="28" font-weight="800" fill="#6B7280">{escape(xfmt(v))}</text>')
+        g.append(f'<line x1="{X(v):.0f}" y1="{T0}" x2="{X(v):.0f}" y2="{bot}" stroke="#EDE7DA" stroke-width="2"/>'
+                 f'<text x="{X(v):.0f}" y="{bot + 40}" text-anchor="middle" font-size="28" font-weight="800" fill="#6B7280">{escape(xfmt(v + 0))}</text>')
     for v in _ticks(y0, y1, 5):
-        g.append(f'<line x1="{L0}" y1="{Y(v):.0f}" x2="{W - R0}" y2="{Y(v):.0f}" stroke="#EDE7DA" stroke-width="2"/>'
-                 f'<text x="{L0 - 12}" y="{Y(v) + 10:.0f}" text-anchor="end" font-size="26" font-weight="800" fill="#6B7280">{escape(yfmt(v))}</text>')
-    g.append(f'<rect x="{L0}" y="{T0}" width="{W - L0 - R0}" height="{H - T0 - B0}" fill="none" stroke="#1F2937" stroke-width="4"/>')
-    g.append(f'<line x1="{ax:.0f}" y1="{T0}" x2="{ax:.0f}" y2="{H - B0}" stroke="#1F2937" stroke-width="3" stroke-dasharray="12 10" opacity=".5"/>'
-             f'<line x1="{L0}" y1="{ay:.0f}" x2="{W - R0}" y2="{ay:.0f}" stroke="#1F2937" stroke-width="3" stroke-dasharray="12 10" opacity=".5"/>')
-    qc = ("#15803D", "#6B7280", "#6B7280", "#DC2626")
-    for (tx, ty, anchor), text, col in zip(((W - R0 - 16, T0 + 42, "end"), (L0 + 16, T0 + 42, "start"),
-                                            (W - R0 - 16, H - B0 - 18, "end"), (L0 + 16, H - B0 - 18, "start")), quads, qc):
-        g.append(f'<text x="{tx}" y="{ty}" text-anchor="{anchor}" font-family="Baloo 2" font-size="34" font-weight="800" '
-                 f'fill="{col}">{escape(text)}</text>')
-    g.append(f'<text x="{(L0 + W - R0) / 2:.0f}" y="{H - 6}" text-anchor="middle" font-size="31" font-weight="800" fill="#1F2937">{escape(xlab)}</text>'
-             f'<text transform="translate(26 {(T0 + H - B0) / 2:.0f}) rotate(-90)" text-anchor="middle" font-size="30" font-weight="800" '
+        g.append(f'<line x1="{L0}" y1="{Y(v):.0f}" x2="{right}" y2="{Y(v):.0f}" stroke="#EDE7DA" stroke-width="2"/>'
+                 f'<text x="{L0 - 12}" y="{Y(v) + 10:.0f}" text-anchor="end" font-size="26" font-weight="800" fill="#6B7280">{escape(yfmt(v + 0))}</text>')
+    g.append(f'<rect x="{L0}" y="{T0}" width="{right - L0}" height="{bot - T0}" fill="none" stroke="#1F2937" stroke-width="4"/>')
+    g.append(f'<line x1="{ax:.0f}" y1="{T0}" x2="{ax:.0f}" y2="{bot}" stroke="#1F2937" stroke-width="3" stroke-dasharray="12 10" opacity=".5"/>'
+             f'<line x1="{L0}" y1="{ay:.0f}" x2="{right}" y2="{ay:.0f}" stroke="#1F2937" stroke-width="3" stroke-dasharray="12 10" opacity=".5"/>')
+    for c, text in corners.items():
+        col = "#15803D" if c == good else "#DC2626" if c == bad else "#6B7280"
+        x, anchor = (right - 16, "end") if c[1] == "r" else (L0 + 16, "start")
+        rows = text.split("\n")
+        y = T0 + 38 if c[0] == "t" else bot - 18 - 30 * (len(rows) - 1)
+        g += [f'<text x="{x}" y="{y + 30 * n}" text-anchor="{anchor}" font-family="Baloo 2" font-size="30" font-weight="800" '
+              f'fill="{col}">{escape(t)}</text>' for n, t in enumerate(rows)]
+    g.append(f'<text x="{(L0 + right) / 2:.0f}" y="{H - 6}" text-anchor="middle" font-size="31" font-weight="800" fill="#1F2937">{escape(xlab)}</text>'
+             f'<text transform="translate(26 {(T0 + bot) / 2:.0f}) rotate(-90)" text-anchor="middle" font-size="30" font-weight="800" '
              f'fill="#1F2937">{escape(ylab)}</text>')
-    cx, cy = (L0 + W - R0) / 2, (T0 + H - B0) / 2
+    cx, cy = (L0 + right) / 2, (T0 + bot) / 2
     pts = sorted(points, key=lambda q: q["abbr"])
     tx, ty = [X(q["x"]) for q in pts], [Y(q["y"]) for q in pts]
-    fx, fy = _spread(tx, ty, gap=2 * r + 2, lines=(ax, ay))
+    # Everyone must be able to find their state: use the largest chip at which no chip hides another (centers at least 1.7
+    # radii apart, so every label stays readable), rather than pushing dots farther from their true spots.
+    for r in range(r, 15, -1):
+        fx, fy = _spread(tx, ty, gap=2 * r + 2, lines=(ax, ay))
+        near = min(((fx[a] - fx[b]) ** 2 + (fy[a] - fy[b]) ** 2) ** .5 for a in range(len(pts)) for b in range(a))
+        if near >= 1.7 * r:
+            break
+    else:
+        raise ValueError(f"scatter: chips overlap too much to read (closest pair {near:.0f}px apart)")
     crossed = [q["abbr"] for q, a, b, c, d in zip(pts, tx, fx, ty, fy) if (a >= ax) != (b >= ax) or (c >= ay) != (d >= ay)]
     if crossed:            # a dot on the wrong side of a dashed line is a wrong chart: never publish it
         raise ValueError(f"scatter: dots drawn on the wrong side of a dashed line: {crossed}")
@@ -384,15 +416,38 @@ def scatter(title, highlight, subtitle, points, xlab, ylab, source, avg, quads, 
         e = 1 - (1 - k) ** 3
         px, py = cx + (fx[i] - cx) * e, cy + (fy[i] - cy) * e
         g.append(f'<g opacity="{min(1, k * 1.8):.2f}"><circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{q["color"]}" '
-                 f'stroke="#1F2937" stroke-width="2.5"/><text x="{px:.1f}" y="{py + 8:.1f}" text-anchor="middle" '
-                 f'font-family="Baloo 2" font-size="23" font-weight="800" fill="#fff">{escape(q["abbr"])}</text></g>')
-    t = escape(title).replace("{hl}", f"<em>{escape(highlight)}</em>").replace("\n", "<br>")
-    nt = (f'<div style="text-align:center;font-size:25px;font-weight:800;color:#6B7280;margin-top:8px">{escape(note)}</div>'
-          if note else "")
-    body = f'''<div class="t" style="--hl:{hl_color};font-size:88px">{t}</div><div class="s">{escape(subtitle)}</div>{nt}
+                 f'stroke="#1F2937" stroke-width="2.5"/><text x="{px:.1f}" y="{py + r * .33:.1f}" text-anchor="middle" '
+                 f'font-family="Baloo 2" font-size="{r * .95:.0f}" font-weight="800" fill="#fff">{escape(q["abbr"])}</text></g>')
+    fs, t = fit(title, highlight)
+    chip = (f'<span style="width:28px;height:28px;border-radius:50%;background:{GRAY};border:2.5px solid #1F2937;margin-left:22px"></span>'
+            f'{escape(legend)}' if legend else "")
+    key = ('<div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:800;color:#4B5563">'
+           f'<span style="width:44px;border-top:4px dashed #6B7280"></span>U.S. as a whole{chip}</div>')
+    body = f'''<div class="t" style="--hl:{hl_color};font-size:{fs}px">{t}</div><div class="s" style="font-size:30px;margin-top:12px">{escape(subtitle)}</div>{_notes(notes)}
 <div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:0">
-<svg viewBox="0 0 {W} {H}" style="width:100%;height:100%" font-family="Nunito, Arial, sans-serif">{"".join(g)}</svg></div>'''
+<svg viewBox="0 0 {W} {H}" style="width:100%;height:100%" font-family="Nunito, Arial, sans-serif">{"".join(g)}</svg></div>{key}'''
     if cta:
-        body += (f'<div style="align-self:center;margin-top:14px;background:#1F2937;color:#fff;font-family:\'Baloo 2\';'
+        body += (f'<div style="align-self:center;margin-top:12px;background:#1F2937;color:#fff;font-family:\'Baloo 2\';'
                  f'font-weight:800;font-size:30px;padding:8px 28px;border-radius:999px">{escape(cta)}</div>')
     return _page(body, tall, source)
+
+
+def ending(topic, days, p=1.0):
+    """The Reel's last beat (Dec 29, owner: "still struggling to convert views into likes and followers"; "Yes, build both").
+    Until now the only branding was a small gray handle. Who we are, what's next, why to follow. p: 0 -> 1 slides in."""
+    from .templates import mascot_svg
+    e = 1 - (1 - p) ** 3
+    return f'''<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}
+.e{{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 70px 60px;
+   background:radial-gradient(1100px 900px at 50% 35%,#FFF4DC 0%,#FFFDF7 65%);text-align:center}}
+.e .n{{font-family:"Baloo 2";font-weight:800;font-size:104px;line-height:1;margin-top:26px}}
+.e .h{{font-size:40px;font-weight:800;color:#6B7280;margin-top:8px}}
+.e .u{{margin-top:70px;background:#fff;border-radius:34px;padding:34px 44px 40px;box-shadow:0 10px 0 rgba(0,0,0,.06);width:100%}}
+.e .u small{{font-family:"Baloo 2";font-weight:800;font-size:36px;letter-spacing:3px;color:#16A34A}}
+.e .u div{{font-family:"Baloo 2";font-weight:800;font-size:70px;line-height:1.05;margin-top:6px;text-wrap:balance}}
+.e .b{{margin-top:56px;background:#1F2937;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:58px;border-radius:999px;padding:16px 60px}}
+.e .d{{font-size:36px;font-weight:800;color:#6B7280;margin-top:24px}}</style></head>
+<body><div class="e"><div style="opacity:{e:.2f};transform:translateY({(1 - e) * 90:.0f}px);width:100%;display:flex;flex-direction:column;align-items:center">
+{mascot_svg(300)}<div class="n">Paycheck Math</div><div class="h">{HANDLE}</div>
+<div class="u"><small>UP NEXT</small><div>{escape(topic)}</div></div>
+<div class="b">+ Follow so you don’t miss it</div><div class="d">{escape(days)}</div></div></div></body></html>'''

@@ -45,10 +45,14 @@ def _ease(x):
 START_P = 0.35  # frame 1 already shows bars + numbers mid-motion (viewers leave around 3s)
 
 
-def make_reel(out_dir, name, hook, chart_html, tag, seed, hold=4.0):
+END_SECONDS = 2.0       # Dec 29: the closing beat (light.ending): who we are, what's next, why to follow
+
+
+def make_reel(out_dir, name, hook, chart_html, tag, seed, hold=4.0, end_html=None):
     """Motion from frame 1: the chart is already a third built and moving under the hook headline,
     finishes fast, holds so it can be read (~4.8s total). chart_html(p) -> HTML.
-    `hook` and `tag` are baked into chart_html by the caller. Returns (mp4, cover_jpg)."""
+    `hook` and `tag` are baked into chart_html by the caller. end_html(p) -> HTML adds a closing beat after the hold; the
+    cover stays the finished chart. Returns (mp4, cover_jpg)."""
     os.makedirs(out_dir, exist_ok=True)
     work = tempfile.mkdtemp(prefix="reel_")
     steps = 24                                               # 0.8s build-in at 30 fps, starting at t=0
@@ -56,6 +60,10 @@ def make_reel(out_dir, name, hook, chart_html, tag, seed, hold=4.0):
     seq = [(f, STEP) for f in frames]  # (png, seconds)
     last_chart = seq[-1][0]
     seq.append((last_chart, hold))                           # hold long enough to read
+    if end_html:
+        os.makedirs(os.path.join(work, "end"), exist_ok=True)
+        ends = _render_all([end_html((i + 1) / 8) for i in range(8)], os.path.join(work, "end"))
+        seq += [(f, STEP) for f in ends[:-1]] + [(ends[-1], END_SECONDS)]
     total = sum(s for _, s in seq)
     audio = os.path.join(work, "beat.wav")
     # TEST Oct 31: reach fell from ~110 to 2-49 per Reel starting with the first jazz Reel (Oct 26 4:12pm), with

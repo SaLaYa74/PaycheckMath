@@ -289,6 +289,8 @@ ACS = {
     "burden": ("B25071_001E", None, (20, 45), 0.15),                    # median rent as % of renters' income
     # Nov 14: more Find Your State editions
     "owncost": ("B25088_002E", "DP04_0101E", (700, 4500), 0.15),         # median monthly owner costs, with a mortgage
+    # Dec 29: housing's share of income for owners with a mortgage (a commenter's fix for the 291K-view chart; see bite_check)
+    "bite": ("B25092_002E", None, (12, 40), 0.15),
     "proptax": ("B25103_001E", None, (300, 15_000), 0.25),               # median real estate taxes paid, $/year
     "percapita": ("B19301_001E", "DP03_0088E", (20_000, 130_000), 0.15),  # per capita income, $/year
     # Nov 16: median earnings for workers 16+ with earnings (B20017 total = DP03 "Median earnings for workers")
@@ -862,3 +864,44 @@ def minimum_wage_2027(rep):
     raised = sum(1 for o, _ in out.values() if o)
     rep.require(len(out) == 51 and raised == 16, "minimum wage: 50 states + DC, 16 raises on Jan 1 (EPI's count)", f"{len(out)}, {raised}")
     return out
+
+
+# ---------------- margins of error (Dec 29) ----------------
+# Owner, Dec 29: "I dont want any ambiguity in them to leave any room for debate on whether its right or wrong." The Dec 24
+# scatter called Vermont and Nevada winners on incomes inside the Census's own margin of error of the U.S. figure. A state
+# is only put in a corner when its gap from the U.S. is bigger than the combined 90% margin of error on both numbers.
+def acs_moe(rep, year, var, profile=False):
+    """({fips: margin}, U.S. margin) for an estimate variable ('..._001E' -> '..._001M'). Negative codes mean 'no margin
+    needed' (a controlled count) and count as 0."""
+    mv = var[:-1] + "M"
+    st = {f: max(0.0, v) for f, v in _acs(year, mv, "state:*", profile=profile).items() if f in STATES}
+    us = max(0.0, _acs(year, mv, "us:1", profile=profile).get("1", 0.0))
+    rep.require(len(st) == 51, f"ACS {year} {mv}: margins of error for all 50 states + DC", f"{len(st)}")
+    return st, us
+
+
+def too_close(vals, us, moe, us_moe):
+    """States whose difference from the U.S. figure is within the combined margin of error."""
+    return {f for f, v in vals.items() if abs(v - us) <= (moe.get(f, 0.0) ** 2 + us_moe ** 2) ** 0.5}
+
+
+BITE_BINS = [("B25091_%03dE" % (3 + i), lo, hi) for i, (lo, hi) in enumerate(
+    ((0, 10), (10, 15), (15, 20), (20, 25), (25, 30), (30, 35), (35, 40), (40, 50), (50, 101)))]
+
+
+def bite_check(rep, year, vals):
+    """Second check for 'bite': each state's median must sit in the bracket where its own distribution (B25091, homes with
+    a mortgage) crosses 50%."""
+    label = json.loads(_plain_get(VARS.format(year, "", BITE_BINS[0][0]))).get("label", "")
+    rep.require("with a mortgage" in label and "Less than 10.0 percent" in label, "bite: B25091 brackets are homes with a mortgage", label)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(5) as ex:
+        cols = list(ex.map(lambda b: _acs(year, b[0], "state:*"), BITE_BINS))
+    for f, v in vals.items():
+        n = [c.get(f, 0.0) for c in cols]
+        half, cum = sum(n) / 2, 0.0
+        for x, (_, lo, hi) in zip(n, BITE_BINS):
+            cum += x
+            if cum >= half:
+                rep.require(lo - 0.05 <= v <= hi + 0.05, f"{STATES[f][1]} bite: median sits in its middle bracket", f"{v} vs {lo}-{hi}%")
+                break
