@@ -1001,11 +1001,11 @@ def _find_minwage(out_dir, posted=None):
     post = _state_board(
         out_dir, rep, key, "reel_find_minwage", f"{len(up)} states get a raise January 1", rows, lambda x: f"${x:,.2f}",
         lambda f, x: f"+${x - w[f][0]:.2f}" if w[f][0] else "", "Minimum wage on January 1, 2027 · + = raise that day",
-        "State rates via GTM, Nextep", False,
+        "EPI, NLIHC, Nextep", False,
         f"The minimum wage goes up in {len(up)} states on January 1, 2027 💵",
         f"Biggest raise: {D.STATES[big][0]}, +${w[big][1] - w[big][0]:.2f} to ${w[big][1]:.2f}. New York City, Long Island and Westchester are $17.00; some other cities are higher too.",
-        "state minimum wage rates in effect January 1, 2027, as listed by GTM Payroll Services and Nextep (both lists must "
-        "match for every state). General statewide rate; small-employer, tipped and local rates can differ. Alaska goes to "
+        "state minimum wage rates in effect January 1, 2027, as listed by Nextep and checked for every state against a second "
+        "source: the Economic Policy Institute's list of raises, NLIHC or Paycom. General statewide rate; small-employer, tipped and local rates can differ. Alaska goes to "
         "$15.00 on July 1, 2027.",
         "Send this to someone getting a raise.", "#minimumwage #payraise", "minwage-2027",
         what="the state minimum wage on January 1, 2027", us_val="$7.25 federal minimum",

@@ -792,7 +792,10 @@ def commute(rep):
 # a lower one). (old, new): old = 2026 rate for the 16 states whose rate rises on Jan 1; None = no change that day.
 # Raises checked in 4 places that agree (GTM, Nextep, Workforce.com, WorldatWork quoting EPI's table); the rest match
 # NLIHC's state pages (2026) or, for Florida ($15 since Sept 30, 2026), GTM + Nextep. Alaska is $14 until July 1, 2027.
-# minimum_wage_2027() re-reads GTM and Nextep at build time and blocks if either page disagrees for any state.
+# minimum_wage_2027() re-reads the sources at build time and blocks if any state disagrees. Dec 29 (Jarvis): GTM now sits
+# behind a bot check, so each state's second source (besides Nextep) is: the 16 raises = EPI's table as printed by
+# WorldatWork and/or Workforce.com's table; the other 34 = NLIHC's state pages; Florida = Paycom (NLIHC still has the
+# rate from before Sept 30, 2026).
 MINWAGE_2027 = {
     "AL": (None, 7.25), "AK": (None, 14.00), "AZ": (15.15, 15.65), "AR": (None, 11.00), "CA": (16.90, 17.40),
     "CO": (15.16, 15.71), "CT": (16.94, 17.48), "DE": (None, 15.00), "DC": (None, 18.40), "FL": (None, 15.00),
@@ -805,21 +808,44 @@ MINWAGE_2027 = {
     "SC": (None, 7.25), "SD": (11.85, 12.30), "TN": (None, 7.25), "TX": (None, 7.25), "UT": (None, 7.25),
     "VT": (14.42, 14.91), "VA": (12.77, 13.75), "WA": (17.13, 17.73), "WV": (None, 8.75), "WI": (None, 7.25),
     "WY": (None, 7.25)}
-MINWAGE_GTM = "https://gtm.com/household/2027-minimum-wage-rates-by-state/"
+MINWAGE_RAISES = {"EPI via WorldatWork": "https://worldatwork.org/publications/worldatwork-today/16-u-s-states-raising-minimum-wage-rates-on-jan-1",
+                  "Workforce.com": "https://www.workforce.com/news/minimum-wage-in-2027"}
+MINWAGE_FL = "https://www.paycom.com/resources/blog/minimum-wage-rate-by-state/"
 MINWAGE_NEXTEP = "https://www.nextep.com/blog/2027-minimum-wage-increases-for-states-and-cities/"
 
 
 def minimum_wage_2027(rep):
-    """{fips: (old or None, new)}; every state's Jan 1, 2027 rate must match two published lists, read fresh."""
+    """{fips: (old or None, new)}; every state's Jan 1, 2027 rate must match Nextep and a second source, read fresh."""
     import html as _html
     import re as _re
+    from concurrent.futures import ThreadPoolExecutor
     clean = lambda s: _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(
         r"<(script|style)\b.*?</\1>", " ", s, flags=_re.S)))).strip()
-    gtm = {}
-    for row in _re.findall(r"<tr.*?</tr>", _get(MINWAGE_GTM).decode("utf-8", "replace"), _re.S):
-        c = [clean(x) for x in _re.findall(r"<t[dh].*?</t[dh]>", row, _re.S)]
-        if len(c) >= 3 and c[0]:
-            gtm[c[0]] = (c[1], c[2])
+    want = {STATES[f][0]: MINWAGE_2027[ab] for f, (_, ab) in STATES.items() if MINWAGE_2027[ab][0]}
+    read = 0
+    for src, url in MINWAGE_RAISES.items():
+        try:
+            x = clean(_get(url).decode("utf-8", "replace"))
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            rep.expect(False, f"minimum wage: {src} reachable", f"{e}")      # one down is fine: the other must match
+            continue
+        read += 1
+        i = x.find("Arizona $")
+        table = x[i:x.find("Washington $", i) + 40] if i >= 0 else ""
+        got = {m.group(1): (float(m.group(2)), float(m.group(3))) for m in _re.finditer(
+            r"([A-Z][a-z]+(?: [A-Z][a-z]+)?) \$(\d+(?:\.\d\d)?) \$(\d+(?:\.\d\d)?)", table)}
+        rep.require(got == want, f"minimum wage: {src} lists the same raises, old and new",
+                    f"{sorted(set(got.items()) ^ set(want.items()))[:4]}")
+    if not read:
+        raise urllib.error.URLError("neither list of the Jan 1 raises could be read")
+    same = [ab for ab, (old, _) in MINWAGE_2027.items() if old is None and ab != "FL"]
+    with ThreadPoolExecutor(3) as ex:
+        oor = dict(zip(same, ex.map(lambda ab: _oor_page(OOR_STATE.format(ab.lower()))["minwage"], same)))
+    for ab in same:
+        rep.require(oor[ab] == MINWAGE_2027[ab][1], f"minimum wage: {ab} matches NLIHC", f"{MINWAGE_2027[ab][1]} vs {oor[ab]}")
+    fl = clean(_get(MINWAGE_FL).decode("utf-8", "replace"))
+    m = _re.search(r"On Sept\. 30, 2026, the minimum wage in Florida will rise to \$(\d+\.\d\d)", fl)
+    rep.require(bool(m) and float(m.group(1)) == MINWAGE_2027["FL"][1], "minimum wage: FL matches Paycom", f"{m and m.group(1)}")
     nx = clean(_get(MINWAGE_NEXTEP).decode("utf-8", "replace"))
     i = nx.find("Alabama $")
     j = nx.find("Local Minimum Wage Increases", max(i, 0))    # the phrase is also in the page's contents list
@@ -829,16 +855,6 @@ def minimum_wage_2027(rep):
     for f, (n, ab) in STATES.items():
         old, new = MINWAGE_2027[ab]
         full = "District of Columbia" if ab == "DC" else n
-        rate, when = gtm.get(full, ("", ""))
-        nums = [float(x) for x in _re.findall(r"\$(\d+(?:\.\d+)?)", rate)]
-        jan = _re.sub(r"\s", "", when) == "Jan.1,2027"
-        if ab == "AK":       # GTM lists the next raise ($15 on July 1, 2027), so it must still show that later date
-            ok = "July 1" in when and nums[:1] == [15.0]
-        elif ab == "NY":     # statewide rate; New York City, Long Island and Westchester are $17
-            ok = new in nums and not jan
-        else:
-            ok = nums[:1] == [new] and jan == (old is not None)
-        rep.require(ok, f"minimum wage: {ab} matches GTM", f"{new} vs {rate} ({when})")
         m = _re.search(r"(?<!West )" + _re.escape(full) + r"(?: \(Washington DC\))? \$(\d+\.\d\d)", nx)
         rep.require(bool(m) and float(m.group(1)) == new, f"minimum wage: {ab} matches Nextep", f"{new} vs {m and m.group(1)}")
         rep.require(old is None or 0 < new - old <= 2, f"minimum wage: {ab} raise plausible", f"{old} -> {new}")
