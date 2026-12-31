@@ -453,3 +453,16 @@ Jan 6, own-vs-rent to Jan 11.
 
 **Baseline to beat** (posts with 1,000+ reach, through Dec 29): 1.3 likes and 0.6 shares per 1K reach; about 0.2 new followers per 1K reach;
 114 profile visits in 21 days on 170K reach. Compare after four Reels with the ending (about Jan 6), and count confused comments.
+
+## 2026-12-31 (Thu, Jarvis check-in: no changes to posts)
+
+**Numbers:** followers **63** (same as Tuesday). Pay vs commute scatter (Sun) 13.3K views / 7.1K reach / 11.3 s; no-mortgage board (Mon) 3.0K / 1.6K;
+minimum wage board (Wed) 1.5K / 1.2K / 6.8 s in its first hours. The Dec 24 owning-cost scatter has stopped growing at 291.7K views / 134K reach.
+**Health:** no errors or blocks. The minimum wage sources loaded from GitHub, so that open question is closed.
+**Checked:** tonight's income vs property tax scatter built with 0 blocking and the cover is clean.
+**Not changed:** Fri Jan 1 will probably be empty (every November BLS format has run; December's jobs report isn't out). Not filled with a scatter because only
+three are left (tonight, Jan 3, Jan 7).
+**Tooling:** insights.py asks for six numbers at once instead of one, so reports take seconds.
+
+**Watch Mon Jan 4:** build 2+ scatters and 2+ boards (scatters run out after Jan 7, boards after Jan 11). The minimum wage board is the first Reel with the new
+ending; judge follows per 1K reach after four of them (about Jan 6).

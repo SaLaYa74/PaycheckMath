@@ -17,6 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -127,20 +128,29 @@ def main(days=30):
         pass
 
     rows = []
-    for m in media:
-        ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
-        if ts < since:
-            continue
+    # Dec 31 (Jarvis): same requests, six at a time; one by one, 30 days took 20+ minutes on battery
+    def kind(m):
         product = m.get("media_product_type") or "FEED"
-        mtype = "REELS" if product == "REELS" else "STORY" if product == "STORY" else (
+        return "REELS" if product == "REELS" else "STORY" if product == "STORY" else (
             "CAROUSEL_ALBUM" if m.get("media_type") == "CAROUSEL_ALBUM" else "FEED")
-        vals = {}
-        for metric in METRICS[mtype]:
-            try:
-                d = call(f"{m['id']}/insights", token, metric=metric)
-                vals[metric] = d["data"][0]["values"][0]["value"] if d.get("data") else None
-            except RuntimeError:
-                vals[metric] = None
+
+    def fetch(job):
+        mid, metric = job
+        try:
+            d = call(f"{mid}/insights", token, metric=metric)
+            return mid, metric, d["data"][0]["values"][0]["value"] if d.get("data") else None
+        except RuntimeError:
+            return mid, metric, None
+
+    recent = [m for m in media if datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")) >= since]
+    got = {m["id"]: {} for m in recent}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for mid, metric, value in pool.map(fetch, [(m["id"], x) for m in recent for x in METRICS[kind(m)]]):
+            got[mid][metric] = value
+    for m in recent:
+        ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
+        mtype = kind(m)
+        vals = got[m["id"]]
         meta = index.get(m["id"], {})
         rows.append({"id": m["id"], "ts": ts.isoformat(), "when": ts.astimezone().strftime("%a %m/%d %H:%M"), "type": mtype,
                      "kind": kind_of(meta.get("key"), meta.get("job")), "permalink": m.get("permalink"), **vals})
