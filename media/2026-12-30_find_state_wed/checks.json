@@ -1,0 +1,795 @@
+{
+  "subject": "find_minwage",
+  "counts": {
+    "pass": 157,
+    "warn": 0,
+    "block": 0
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "check": "minimum wage: EPI via WorldatWork lists the same raises, old and new",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: Workforce.com lists the same raises, old and new",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AL matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AK matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AR matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: DE matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: DC matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: GA matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: HI matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ID matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IL matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IN matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IA matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: KS matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: KY matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: LA matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MD matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MA matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MS matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MO matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NV matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NH matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NM matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NY matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NC matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ND matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OK matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OR matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: PA matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: SC matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: TN matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: TX matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: UT matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WV matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WI matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WY matches NLIHC",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: FL matches Paycom",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: Nextep's state list found",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AL matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AL raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AK matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AK raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AZ matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AZ raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AR matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: AR raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: CA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: CA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: CO matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: CO raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: CT matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: CT raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: DE matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: DE raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: DC matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: DC raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: FL matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: FL raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: GA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: GA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: HI matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: HI raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ID matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ID raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IL matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IL raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IN matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IN raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: IA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: KS matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: KS raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: KY matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: KY raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: LA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: LA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ME matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ME raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MD matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MD raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MI matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MI raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MN matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MN raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MS matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MS raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MO matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MO raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MT matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: MT raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NE matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NE raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NV matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NV raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NH matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NH raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NJ matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NJ raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NM matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NM raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NY matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NY raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NC matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: NC raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ND matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: ND raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OH matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OH raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OK matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OK raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OR matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: OR raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: PA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: PA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: RI matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: RI raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: SC matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: SC raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: SD matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: SD raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: TN matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: TN raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: TX matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: TX raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: UT matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: UT raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: VT matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: VT raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: VA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: VA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WA matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WA raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WV matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WV raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WI matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WI raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WY matches Nextep",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: WY raise plausible",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "minimum wage: 50 states + DC, 16 raises on Jan 1 (EPI's count)",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage.mp4: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage.mp4: file size",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage.mp4: duration",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage.mp4: 1080x1920",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage.mp4: has audio",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage.mp4: H.264 video",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage_cover.jpg: rendered",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage_cover.jpg: dimensions",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage_cover.jpg: not empty",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "reel_find_minwage_cover.jpg: has visible content",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: length",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: hashtag limit",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: not-financial-advice line",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: cites its source",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: brand language",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "check": "caption: no missing values",
+      "detail": ""
+    }
+  ]
+}
