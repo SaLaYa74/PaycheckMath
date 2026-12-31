@@ -1,9 +1,16 @@
 """Render HTML templates to PNG with headless Google Chrome."""
+import base64
+import functools
+import html as H
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
+import urllib.request
 
 from PIL import Image
 
@@ -23,7 +30,44 @@ SIZES = {
 }
 
 
+# Dec 31 (Jarvis): every frame used to fetch its fonts from Google again, so one dropped connection put a frame (or a whole Reel)
+# in Arial/Times and nothing noticed. Now fonts are downloaded once per run and built into the page; if they can't be
+# loaded the build stops and the next run tries again.
+_FONT_LINK = re.compile(r'<link\s+href="(https://fonts\.googleapis\.com/css2\?[^"]+)"[^>]*>')
+_FONT_LOCK = threading.Lock()          # frames render several at a time
+
+
+def _get(url):
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return r.read()
+        except OSError as e:
+            err = e
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Fonts didn't load: {err}")
+
+
+@functools.lru_cache(maxsize=None)
+def _font_css(url):
+    css = _get(url).decode()
+    files = sorted(set(re.findall(r"url\((https://fonts\.gstatic\.com/[^)]+)\)", css)))
+    if not files:
+        raise RuntimeError("Fonts didn't load: no font files in Google's answer")
+    for f in files:
+        css = css.replace(f, "data:font/" + f.rsplit(".", 1)[-1] + ";base64," + base64.b64encode(_get(f)).decode())
+    return "<style>" + css + "</style>"
+
+
+def inline_fonts(html):
+    def swap(m):
+        with _FONT_LOCK:
+            return _font_css(H.unescape(m.group(1)))
+    return _FONT_LINK.sub(swap, html)
+
+
 def html_to_png(html, out_path, size="feed"):
+    html = inline_fonts(html)
     w, h = SIZES[size]
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:

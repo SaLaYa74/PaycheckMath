@@ -462,6 +462,8 @@ minimum wage board (Wed) 1.5K / 1.2K / 6.8 s in its first hours. The Dec 24 owni
 **Checked:** tonight's income vs property tax scatter built with 0 blocking and the cover is clean.
 **Not changed:** Fri Jan 1 will probably be empty (every November BLS format has run; December's jobs report isn't out). Not filled with a scatter because only
 three are left (tonight, Jan 3, Jan 7).
+**Fixed (render.py, all three repos):** every frame fetched its fonts from Google again, and a SharpCharts test build came out in Arial and Times
+with nothing noticing. Fonts are now downloaded once per run and built into the page; if they can't load, the build stops and the next run tries again.
 **Tooling:** insights.py asks for six numbers at once instead of one, so reports take seconds.
 
 **Watch Mon Jan 4:** build 2+ scatters and 2+ boards (scatters run out after Jan 7, boards after Jan 11). The minimum wage board is the first Reel with the new
