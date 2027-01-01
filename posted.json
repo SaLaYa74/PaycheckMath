@@ -619,6 +619,16 @@
     "scheduled": "17:00",
     "trial": false
   },
+  "acs2025-reel-scatter_proptax": {
+    "images": 1,
+    "job": "scatter_thu",
+    "media": "reel",
+    "media_id": "18099778694271708",
+    "permalink": "https://www.instagram.com/reel/DhommD-tS8K/",
+    "posted_at": "2027-01-01T01:18:07+00:00",
+    "scheduled": "17:00",
+    "trial": false
+  },
   "acs2025-reel-scatter_rent": {
     "images": 1,
     "job": "scatter_thu",
