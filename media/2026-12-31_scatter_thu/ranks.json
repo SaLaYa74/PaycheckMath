@@ -1,0 +1,313 @@
+{
+ "what": "higher household income than the U.S. AND a lower property tax bill",
+ "us": "$84,780 income, $3,344/yr property tax",
+ "norank": true,
+ "rows": [
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "rank": 1,
+   "value": "$67,663 income, $946/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "rank": 2,
+   "value": "$95,220 income, $4,067/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "rank": 3,
+   "value": "$82,940 income, $1,894/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "rank": 4,
+   "value": "$65,588 income, $1,142/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "rank": 5,
+   "value": "$102,159 income, $5,537/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "rank": 6,
+   "value": "$99,729 income, $2,945/yr property tax: higher income, lower property tax than the U.S"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "rank": 7,
+   "value": "$100,056 income, $6,725/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "rank": 8,
+   "value": "$92,520 income, $1,911/yr property tax: higher income, lower property tax than the U.S"
+  },
+  {
+   "fips": "11",
+   "state": "D.C.",
+   "rank": 9,
+   "value": "$109,505 income, $4,805/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "rank": 10,
+   "value": "$80,846 income, $3,180/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "rank": 11,
+   "value": "$81,847 income, $2,680/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "rank": 12,
+   "value": "$105,013 income, $2,387/yr property tax: higher income, lower property tax than the U.S"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "rank": 13,
+   "value": "$84,234 income, $1,924/yr property tax: too close to the U.S. figure to call"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "rank": 14,
+   "value": "$86,676 income, $5,655/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "rank": 15,
+   "value": "$74,516 income, $1,884/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "rank": 16,
+   "value": "$76,483 income, $3,014/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "rank": 17,
+   "value": "$77,824 income, $3,144/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "rank": 18,
+   "value": "$66,447 income, $1,734/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "rank": 19,
+   "value": "$65,139 income, $1,268/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "rank": 20,
+   "value": "$81,760 income, $3,404/yr property tax: lower income, higher property tax than the U.S"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "rank": 21,
+   "value": "$107,700 income, $4,368/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "rank": 22,
+   "value": "$106,539 income, $6,345/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "rank": 23,
+   "value": "$75,832 income, $3,163/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "rank": 24,
+   "value": "$92,297 income, $3,682/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "rank": 25,
+   "value": "$59,346 income, $1,248/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "rank": 26,
+   "value": "$75,485 income, $2,145/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "rank": 27,
+   "value": "$77,099 income, $2,947/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "rank": 28,
+   "value": "$81,614 income, $3,665/yr property tax: lower income, higher property tax than the U.S"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "rank": 29,
+   "value": "$85,198 income, $2,172/yr property tax: too close to the U.S. figure to call"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "rank": 30,
+   "value": "$106,759 income, $6,983/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "rank": 31,
+   "value": "$107,797 income, $9,648/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "rank": 32,
+   "value": "$70,342 income, $1,856/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "rank": 33,
+   "value": "$89,210 income, $6,706/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "rank": 34,
+   "value": "$77,638 income, $2,177/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "rank": 35,
+   "value": "$81,545 income, $2,600/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "rank": 36,
+   "value": "$74,804 income, $3,107/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "rank": 37,
+   "value": "$68,441 income, $1,781/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "rank": 38,
+   "value": "$86,953 income, $4,009/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "rank": 39,
+   "value": "$81,473 income, $3,288/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "rank": 40,
+   "value": "$91,039 income, $4,901/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "rank": 41,
+   "value": "$73,672 income, $1,367/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "rank": 42,
+   "value": "$80,506 income, $3,098/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "rank": 43,
+   "value": "$75,875 income, $1,558/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "rank": 44,
+   "value": "$82,625 income, $4,205/yr property tax: lower income, higher property tax than the U.S"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "rank": 45,
+   "value": "$99,311 income, $2,738/yr property tax: higher income, lower property tax than the U.S"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "rank": 46,
+   "value": "$86,018 income, $5,418/yr property tax: too close to the U.S. figure to call"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "rank": 47,
+   "value": "$99,322 income, $3,003/yr property tax: higher income, lower property tax than the U.S"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "rank": 48,
+   "value": "$101,946 income, $4,911/yr property tax: higher income, higher property tax than the U.S"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "rank": 49,
+   "value": "$61,340 income, $904/yr property tax: lower income, lower property tax than the U.S"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "rank": 50,
+   "value": "$80,213 income, $3,810/yr property tax: lower income, higher property tax than the U.S"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "rank": 51,
+   "value": "$80,894 income, $1,987/yr property tax: lower income, lower property tax than the U.S"
+  }
+ ]
+}

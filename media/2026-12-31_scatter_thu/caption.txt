@@ -1,0 +1,23 @@
+Only 5 states have higher household income than the U.S. AND a lower property tax bill: Colorado, Delaware, Hawaii, Utah, Virginia 🏠🧾
+
+🟢 Higher income, lower property tax: Colorado, Delaware, Hawaii, Utah, Virginia
+
+🔴 Lower income, higher property tax: Maine, Nebraska, Texas, Wisconsin
+
+🟠 Higher income, higher property tax: Alaska, California, Connecticut, D.C., Illinois, Maryland, Massachusetts, Minnesota, New Hampshire, New Jersey, New York, Oregon, Rhode Island, Washington
+
+🔵 Lower income, lower property tax: Alabama, Arizona, Arkansas, Florida, Georgia, Indiana, Iowa, Kansas, Kentucky, Louisiana, Michigan, Mississippi, Missouri, Montana, New Mexico, North Carolina, North Dakota, Ohio, Oklahoma, Pennsylvania, South Carolina, South Dakota, Tennessee, West Virginia, Wyoming
+
+⚪ Too close to the U.S. figure to call: Idaho, Nevada, Vermont
+
+How to read it: each dot is a state (plus D.C.). Farther right = higher income. Farther up = higher property tax. Dashed lines = the U.S.: $84,780 income, $3,344/yr property tax (2025).
+
+💬 Comment your state and we'll reply with its numbers. Higher or lower than your bill? 👇
+📤 Send this to a homeowner who just got their bill.
+🔁 A new state chart every Thursday and Sunday. Follow so you don't miss yours.
+
+What's counted: household income before taxes, and the yearly property tax bill homeowners pay, in dollars (not the tax rate). Income and sales taxes aren't included. "Typical" means the middle: half are higher, half are lower. These are statewide figures, so cities can differ a lot. Dots that would overlap are nudged slightly apart.
+
+Source: U.S. Census Bureau, American Community Survey 2025 1-year estimates (50 states + DC).
+Data: official U.S. government & Freddie Mac releases. For information only, not financial advice.
+#propertytax #homeowner #personalfinance #costofliving #money #inflation
