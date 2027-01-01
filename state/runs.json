@@ -798,5 +798,10 @@
     "at": "2026-12-31T06:00-08:00",
     "detail": "No fresh jobs report ahead of CPI right now.",
     "status": "skipped"
+  },
+  "2026-12-31:scatter_thu": {
+    "at": "2026-12-31T17:00-08:00",
+    "detail": "Data source temporarily unavailable (The read operation timed out); will retry",
+    "status": "waiting"
   }
 }
