@@ -21,8 +21,10 @@ JOBS = [
     # Moments, not the calendar: BLS posts CPI and the jobs report at 8:30am ET (5:30 PT). This checks every
     # morning and posts "just released" the day new numbers land (idles otherwise). Listed first so it beats
     # the monthly rotation to a brand-new month.
-    Job("release",     "reel_release",  (MON, TUE, WED, THU, FRI, SAT, SUN), "06:00", live=True,
-        note="Reel: just-released inflation / jobs-report numbers"),
+    # RETIRED Jan 1, 2027 (owner, on a clearer theme: "Yes, build it"): this page is "your state vs. every other state". National posts reached
+    # a median of 88 people (the Dec 10 release-day Reel: 30 views); every-state scatters 7,086 and boards 1,421. Builders kept in pm/reels.py.
+    # Job("release",     "reel_release",  (MON, TUE, WED, THU, FRI, SAT, SUN), "06:00", live=True,
+    #     note="Reel: just-released inflation / jobs-report numbers"),
     # Weekly: Freddie Mac publishes Thursdays at noon ET (9am PT)
     # Nov 20 (owner: "maps of the US... color coded"): the Thursday mortgage-rate Reel (~120 views) is replaced by a
     # US map Reel at the evening slot that works (5pm PT / 8pm ET). Housing measures, pm/reels.py MAP_EDITIONS.
@@ -44,7 +46,8 @@ JOBS = [
     # RETIRED Dec 29 (Jarvis weekly review): the Tuesday BLS Reel reached 69-88 people (groceries 69, gas 81, 2-4 s watch) while
     # every-state charts reach 1.4K-134K. Friday keeps the monthly rotation.
     # Job("monthly_tue", "reel_monthly",  (TUE,), "12:00", live=True, note="Reel: monthly rotation"),
-    Job("monthly_fri", "reel_monthly",  (FRI,), "16:00", live=True, note="Reel: monthly rotation (7pm ET)"),
+    # RETIRED Jan 1, 2027: same reason as the release-day Reel above.
+    # Job("monthly_fri", "reel_monthly",  (FRI,), "16:00", live=True, note="Reel: monthly rotation (7pm ET)"),
     # Find Your State: new BLS state pay month first, otherwise the next Census edition (pm/reels.py EDITIONS).
     Job("find_state_mon", "reel_find_state", (MON,), "17:00", live=True, note="Reel: Find Your State (BLS pay month, else next Census edition)"),
     Job("find_state_wed", "reel_find_state", (WED,), "17:00", live=True, note="Reel: Find Your State (BLS pay month, else next Census edition)"),

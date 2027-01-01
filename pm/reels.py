@@ -10,6 +10,7 @@ from . import templates as T
 from .core import DISCLAIMER, DataError, NoContent, Post, with_question
 from .comments import save_ranks
 from .video import make_reel, video_checks
+from .render import outside_grid
 
 GREEN, RED, GOLD = "#3DDC84", "#FF5A5F", "#E8B84A"
 UP_RED, DOWN_GREEN, BLUE = "#EF4444", "#16A34A", "#3B82F6"
@@ -36,6 +37,7 @@ def heat(values):
 def _post(key, mp4, cover, caption, rep):
     video_checks(rep, mp4)
     C.image(rep, cover, "reel")
+    rep.expect(not outside_grid(cover), "cover: headline fits the profile grid", "text or logos in the strips the grid cuts off")
     return Post(key=key, caption=caption, images=[{"reel": mp4, "cover": cover}], media="reel", checks=rep)
 
 

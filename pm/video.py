@@ -9,7 +9,7 @@ import tempfile
 from PIL import Image
 
 from .music import make_beat, make_pm
-from .render import html_to_png
+from .render import cover_jpg, html_to_png
 
 FPS = 30
 
@@ -81,7 +81,7 @@ def make_reel(out_dir, name, hook, chart_html, tag, seed, hold=4.0, end_html=Non
                     "-crf", "14", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
                     "-shortest", "-movflags", "+faststart", mp4], check=True)
     cover = os.path.join(out_dir, f"{name}_cover.jpg")
-    Image.open(last_chart).convert("RGB").save(cover, "JPEG", quality=95, subsampling=0)
+    cover_jpg(chart_html(1.0), cover)                        # drawn to fit the profile grid (render.grid_safe)
     shutil.rmtree(work, ignore_errors=True)
     return mp4, cover
 

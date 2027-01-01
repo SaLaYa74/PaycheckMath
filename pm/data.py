@@ -86,8 +86,9 @@ def _plain_get(url, tries=3, timeout=45):
         try:
             with urllib.request.urlopen(url, timeout=timeout) as r:
                 return r.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, http.client.IncompleteRead):
-            if attempt == tries - 1:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, http.client.IncompleteRead) as e:
+            # Jan 1, 2027: "not found" won't change on a retry. Every January the Census year check asks for a year that isn't out yet.
+            if attempt == tries - 1 or getattr(e, "code", None) == 404:
                 raise
             time.sleep(3 * (attempt + 1))
 
@@ -320,9 +321,12 @@ def _acs(year, var, geo, profile=False):
 
 def acs_year():
     """Newest ACS 1-year release (the Census publishes each year's in September of the next year)."""
+    if "acs_year" in _cache:                      # one answer per run: the queue asks once for every chart it has already posted
+        return _cache["acs_year"]
     for y in (date.today().year - 1, date.today().year - 2, date.today().year - 3):
         try:
             if _acs(y, "B25064_001E", "us:1"):
+                _cache["acs_year"] = y
                 return y
         except (urllib.error.HTTPError, ValueError):
             continue

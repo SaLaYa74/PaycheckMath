@@ -468,3 +468,13 @@ with nothing noticing. Fonts are now downloaded once per run and built into the 
 
 **Watch Mon Jan 4:** build 2+ scatters and 2+ boards (scatters run out after Jan 7, boards after Jan 11). The minimum wage board is the first Reel with the new
 ending; judge follows per 1K reach after four of them (about Jan 6).
+
+## 2027-01-01: states only, and covers that fit the grid (owner: "Yes, build it")
+**Why:** the page's promise is "your state vs. every other state". National posts reached a median of 88 people (7 posts; the Dec 10 release-day Reel got 30 views) while
+every-state scatters reached 7,086 and boards 1,421.
+**Changed:** monthly_fri and release are commented out (builders kept). What's left: boards Mon + Wed, scatters Thu + Sun, all 5pm PT. Nothing was added in their place.
+**Covers:** the profile grid only shows rows 240-1680 of a cover, so the first headline line was cut off on every post. Covers are now drawn separately to fit
+(render.cover_jpg); the video is unchanged. A check warns if text lands outside.
+**Judge Fri Jan 22** with SharpCharts: followers per 10,000 reached (baseline about 2).
+**Fixed (New Year slowdown):** acs_year() asks for last year's Census data first. From Jan 1 to September that year isn't out, and _plain_get retried the "not found" twice with
+pauses, once for every chart already posted: a local build went past 100 s. "Not found" is no longer retried and the year is looked up once per run: 24 s. Same data.

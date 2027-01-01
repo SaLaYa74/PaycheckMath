@@ -90,3 +90,36 @@ def html_to_png(html, out_path, size="feed"):
         if im.size != (w, h):
             im.resize((w, h), Image.LANCZOS).save(out_path, optimize=False)
     return out_path
+
+
+# Jan 1, 2027: Instagram's profile grid shows only the middle of a cover (rows 240 to 1680 of 1920), so the first line of every headline was
+# cut off on our page. The cover is now its own picture: same chart, a little smaller and lower. The video is unchanged.
+GRID_TOP, GRID_BOTTOM = 240, 1680
+
+
+def grid_safe(html):
+    """The same page drawn so everything lands inside the part of a cover the profile grid shows."""
+    bg = re.search(r"\.f\{[^}]*?background:([^;}]+)", html)
+    css = ("<style>.f.tall{background:none!important;transform:translateY(20px) scale(.93);transform-origin:50% 50%}"
+           + (f"body{{background:{bg.group(1).strip()}!important}}" if bg else "") + "</style>")
+    return html.replace("</head>", css + "</head>", 1)
+
+
+def cover_jpg(html, path):
+    """Draw a Reel's cover (1080x1920 JPEG) with the headline inside the grid."""
+    tmp = path[:-4] + "_tmp.png"
+    html_to_png(grid_safe(html), tmp, "reel")
+    Image.open(tmp).convert("RGB").save(path, "JPEG", quality=95, subsampling=0)
+    os.unlink(tmp)
+    return path
+
+
+def outside_grid(path):
+    """True if a cover has dark or colorful marks (text, logos) in the strips the grid cuts off."""
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    for box in ((0, 0, w, GRID_TOP), (0, GRID_BOTTOM, w, h)):
+        small = im.crop(box).convert("L")
+        if min(small.getdata()) < 170:
+            return True
+    return False
